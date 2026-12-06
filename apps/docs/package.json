@@ -27,7 +27,7 @@
     "@types/react": "19.2.14",
     "@types/react-dom": "19.2.3",
     "astring": "1.9.0",
-    "astro": "7.3.5",
+    "astro": "7.4.14",
     "estree-util-build-jsx": "3.0.1",
     "oxfmt": "0.50.0",
     "react": "19.2.6",

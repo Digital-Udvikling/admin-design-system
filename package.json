@@ -31,7 +31,7 @@
     "oxfmt": "0.50.0",
     "oxlint": "1.65.0",
     "release-it": "20.2.0",
-    "typescript": "5.8.3"
+    "typescript": "7.1.1-rc"
   },
   "engines": {
     "node": ">=22"

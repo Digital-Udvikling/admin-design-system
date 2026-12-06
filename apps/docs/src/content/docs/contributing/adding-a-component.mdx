@@ -220,7 +220,7 @@ describe("Badge", () => {
 
 `src/test-setup.ts` wires an explicit `afterEach(cleanup)`, because RTL's auto-cleanup hooks vitest at module-load time, before `afterEach` is exposed. Without this the DOM leaks across tests in the same file.
 
-Tests are excluded from the published build via `tsconfig.json` and `vite-plugin-dts`; `tsconfig.test.json` type-checks them as the second half of `pnpm check-types`. `css: false` in `vitest.config.ts` — visual checks belong in the docs.
+The published build only follows imports from `src/index.ts`, so tests never enter it; `tsconfig.json` excludes them and `tsconfig.test.json` type-checks them as the second half of `pnpm check-types`. `css: false` in `vitest.config.ts` — visual checks belong in the docs.
 
 ## 4. Docs page
 

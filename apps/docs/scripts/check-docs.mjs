@@ -24,7 +24,14 @@ import { tmpdir } from "node:os";
 import { basename, dirname, join, relative } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { Window } from "happy-dom";
-import ts from "typescript";
+import { createFileSystemLayer } from "typescript/fs";
+import {
+  API,
+  SignatureKind,
+  SymbolFlags,
+  flattenDiagnosticMessage,
+  isUnionType,
+} from "typescript/sync";
 import { buildPreviewSource, forwardedImports } from "../plugins/example/index.mjs";
 import { bundle } from "./lib/bundle.mjs";
 import {
@@ -272,13 +279,17 @@ for (const example of examples) {
   });
 }
 
-const tsconfigPath = join(SCRIPT_DIR, "..", "tsconfig.json");
-const tsconfig = ts.getParsedCommandLineOfConfigFile(tsconfigPath, undefined, {
-  ...ts.sys,
-  onUnRecoverableConfigFileDiagnostic: (d) => {
-    throw new Error(ts.flattenDiagnosticMessageText(d.messageText, "\n"));
-  },
-});
+// TypeScript's native API: the compiler runs as a child process until `api.close()`.
+const api = new API({ cwd: join(SCRIPT_DIR, "..") });
+const tsconfig = api.parseConfigFile(join(SCRIPT_DIR, "..", "tsconfig.json"));
+const flatten = (d) => flattenDiagnosticMessage(d, " ").replace(/\s+/g, " ");
+// TS18068: tsconfig.json names the `.astro` content mapper, which needs `--runExternalCode`.
+// Only the compiler options are used here, and no `.astro` file enters this program.
+const configErrors = tsconfig.errors.filter((d) => d.code !== 18068);
+if (configErrors.length > 0) {
+  api.close();
+  throw new Error(configErrors.map((d) => flattenDiagnosticMessage(d, "\n")).join("\n"));
+}
 const compilerOptions = {
   ...tsconfig.options,
   noEmit: true,
@@ -289,36 +300,25 @@ const compilerOptions = {
   paths: { "@aortl/admin-react": [REACT_ENTRY] },
 };
 
-const host = ts.createCompilerHost(compilerOptions);
-const { getSourceFile, fileExists, readFile } = host;
-host.getSourceFile = (file, lang, ...rest) =>
-  previews.has(file)
-    ? ts.createSourceFile(file, previews.get(file).source, lang, true, ts.ScriptKind.TSX)
-    : getSourceFile.call(host, file, lang, ...rest);
-host.fileExists = (file) => previews.has(file) || fileExists.call(host, file);
-host.readFile = (file) => previews.get(file)?.source ?? readFile.call(host, file);
-
-const program = ts.createProgram({
-  rootNames: [...previews.keys(), REACT_ENTRY],
-  options: compilerOptions,
-  host,
+// The previews exist only in this layer, over the files on disk.
+const snapshot = api.createSnapshot({
+  fileSystem: createFileSystemLayer([...previews].map(([file, { source }]) => [file, source])),
+  createPrograms: [{ rootFiles: [...previews.keys(), REACT_ENTRY], compilerOptions }],
 });
+const program = snapshot.operation.createdPrograms[0];
 
-const flatten = (d) => ts.flattenDiagnosticMessageText(d.messageText, " ").replace(/\s+/g, " ");
-
-for (const d of [...program.getOptionsDiagnostics(), ...program.getGlobalDiagnostics()]) {
+for (const d of [...program.getProgramDiagnostics(), ...program.getGlobalDiagnostics()]) {
   errors.push(`examples: TS${d.code} ${flatten(d)}`);
 }
 
 const exampleErrors = new Set();
 for (const [file, preview] of previews) {
-  const sourceFile = program.getSourceFile(file);
   const diagnostics = [
-    ...program.getSyntacticDiagnostics(sourceFile),
-    ...program.getSemanticDiagnostics(sourceFile),
+    ...program.getSyntacticDiagnostics(file),
+    ...program.getSemanticDiagnostics(file),
   ];
   for (const d of diagnostics) {
-    const { line } = sourceFile.getLineAndCharacterOfPosition(d.start ?? 0);
+    const line = d.startPosition?.line ?? 0;
     const offset = line - preview.bodyLine;
     // Neither body nor a forwarded import means the wrapper; point at the directive.
     const mdxLine =
@@ -331,7 +331,7 @@ for (const [file, preview] of previews) {
 }
 errors.push(...exampleErrors);
 
-const checker = program.getTypeChecker();
+const { checker } = program.getProject();
 const reactExports = new Map(
   checker
     .getExportsOfModule(checker.getSymbolAtLocation(program.getSourceFile(REACT_ENTRY)))
@@ -346,17 +346,18 @@ function propsOf(part) {
   let symbol = reactExports.get(head);
   let props = null;
   if (symbol) {
-    if (symbol.flags & ts.SymbolFlags.Alias) symbol = checker.getAliasedSymbol(symbol);
+    if (symbol.flags & SymbolFlags.Alias) symbol = checker.getAliasedSymbol(symbol);
     let type = checker.getTypeOfSymbol(symbol);
     for (const segment of path) {
-      const member = type?.getProperty(segment);
+      const member = type && checker.getPropertyOfType(type, segment);
       type = member ? checker.getTypeOfSymbol(member) : undefined;
     }
-    const param = type?.getCallSignatures()[0]?.parameters[0];
+    const signature = type && checker.getSignaturesOfType(type, SignatureKind.Call)[0];
+    const param = signature?.getParameters()[0];
     if (param) {
       const propsType = checker.getTypeOfSymbol(param);
       // A union's own properties are only those common to every branch.
-      const branches = propsType.isUnion() ? propsType.types : [propsType];
+      const branches = isUnionType(propsType) ? propsType.getTypes() : [propsType];
       props = new Set(branches.flatMap((t) => checker.getPropertiesOfType(t)).map((p) => p.name));
     }
   }
@@ -425,6 +426,8 @@ for (const { rel, tree } of pages) {
     }
   }
 }
+
+api.close();
 
 const reactLine =
   `React: ${previews.size} examples type-checked, ${reactRows} Reference props verified ` +

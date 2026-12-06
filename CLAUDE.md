@@ -109,7 +109,7 @@ Dark mode is driven by CSS `color-scheme` on `:root`: `light dark` (OS-driven) b
 
 ### Build pipeline
 
-Workspace order: `admin-css` (Tailwind CLI → `dist/admin.css` + `.min.css`) → `admin-react` (Vite lib mode, ESM only, one `.js` + `.d.ts` per source module, externals everything; then `cp ../admin-css/dist/admin.scoped.css ./dist/admin.scoped.css` for the `./styles.css` subpath export) → `docs`.
+Workspace order: `admin-css` (Tailwind CLI → `dist/admin.css` + `.min.css`) → `admin-react` (Vite lib mode, ESM only, one `.js` per source module and a `.d.ts` for each module the public types reach, externals everything; then `cp ../admin-css/dist/admin.scoped.css ./dist/admin.scoped.css` for the `./styles.css` subpath export) → `docs`.
 
 `apps/docs/src/styles/global.css` imports `admin-css` **source files**, not the built bundle, so docs share Tailwind's single compilation pass — this is what makes editing component CSS hot-reload in dev. It also pre-declares the `@layer` order so the scoped bundle's `admin` layer sits below `components`/`utilities`. **Don't reorder these imports without understanding why.** The scoped bundle for React previews is also compiled from source: `src/layouts/Docs.astro` imports `packages/admin-css/src/admin.css?scoped` after `global.css`, and `apps/docs/plugins/admin-scoped.mjs` runs `wrap()` on Tailwind's output and puts it in `@layer admin`. So `pnpm dev` and the docs build never read `admin-css/dist`.
 
@@ -122,7 +122,7 @@ Two shapes per component:
 1. **Smoke** — one `it("renders", ...)` that mounts the component (with subparts) and asserts the root is queryable. Just "doesn't throw".
 2. **Interactions** — controlled + uncontrolled paths for stateful components (`Input`, `Textarea`, `Checkbox`, `Switch`, `Radio`, `Select`), plus a "parent ignores change → state stays put" case. Use `@testing-library/user-event`, not `fireEvent`.
 
-`src/test-setup.ts` wires an explicit `afterEach(cleanup)` — RTL's auto-cleanup checks for `afterEach` at module-load which vitest doesn't expose that early, so without this the DOM leaks across tests in the same file. Tests are excluded from the published build via `tsconfig.json` and `vite-plugin-dts`; `tsconfig.test.json` type-checks them as the second half of `pnpm check-types`. `css: false` in `vitest.config.ts` — visual checks belong in docs.
+`src/test-setup.ts` wires an explicit `afterEach(cleanup)` — RTL's auto-cleanup checks for `afterEach` at module-load which vitest doesn't expose that early, so without this the DOM leaks across tests in the same file. The published build only follows imports from `src/index.ts`, so tests never enter it; `tsconfig.json` excludes them and `tsconfig.test.json` type-checks them as the second half of `pnpm check-types`. `css: false` in `vitest.config.ts` — visual checks belong in docs.
 
 To see a CSS or component change, run `pnpm render <page>.mdx:<line>` and read the PNG it prints. `--click <selector>` opens dialogs, menus and popovers first; `--hover`, `--focus` (as the keyboard would, so `:focus-visible` applies) and `--scroll <selector>=<x>` put an element in a state, and `--width 390,720` renders a phone beside the default. `--probe <selector> --props width,color` prints computed styles for each cell, which is cheaper than reading an image when you're checking a number. Transitions are captured finished and scroll-timeline animations at their scroll position. What is left for `pnpm dev` and a browser: dragging, anything timed, and Safari and Firefox quirks, since the render is Chromium.
 

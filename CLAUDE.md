@@ -33,13 +33,16 @@ Don't add `framer-motion`, `react-spring`, hand-rolled `requestAnimationFrame` l
 
 ```fish
 pnpm install
-pnpm build           # admin-css → admin-react → docs (order matters)
+pnpm build           # admin-css → admin-react → Storybook → docs (order matters)
 pnpm build:css
 pnpm build:react     # depends on admin-css dist
 pnpm dev             # docs at http://localhost:4321, HMR into source CSS
 pnpm preview         # serve the built docs; search needs the Pagefind index from pnpm build
 pnpm check-types     # tsc on admin-react and on docs (.astro through the content mapper)
 pnpm test            # vitest: admin-react (happy-dom + RTL) + admin-css build scripts
+pnpm storybook       # Storybook at http://localhost:6006
+pnpm build:storybook # static Storybook, published under storybook/ on the docs site
+pnpm test:stories    # every story in Chromium, light and dark
 pnpm lint            # oxlint (NOT eslint)
 pnpm lint:fix
 pnpm format          # oxfmt (NOT prettier)
@@ -52,7 +55,7 @@ pnpm verify          # everything CI runs, in CI's order; stops at the first fai
 pnpm clean
 ```
 
-CI runs `lint`, `format:check`, `build`, the skill drift check (`generate-skill` + `git diff --exit-code -- skills`), `check-docs --require-build --strict-coverage`, `check-types`, `test`. `pnpm verify` is the same list: run it before pushing, and change it together with `.github/workflows/ci.yml`. Its skill drift step fails on any uncommitted change under `skills/`, so stage or commit a regenerated bundle before reading that failure as drift.
+CI runs `lint`, `format:check`, `build`, the skill drift check (`generate-skill` + `git diff --exit-code -- skills`), `check-docs --require-build --strict-coverage`, `check-types`, `test`, `test:stories`. `pnpm verify` is the same list: run it before pushing, and change it together with `.github/workflows/ci.yml`. Its skill drift step fails on any uncommitted change under `skills/`, so stage or commit a regenerated bundle before reading that failure as drift.
 
 ## Architecture
 
@@ -109,7 +112,7 @@ Dark mode is driven by CSS `color-scheme` on `:root`: `light dark` (OS-driven) b
 
 ### Build pipeline
 
-Workspace order: `admin-css` (Tailwind CLI → `dist/admin.css` + `.min.css`) → `admin-react` (Vite lib mode, ESM only, one `.js` per source module and a `.d.ts` for each module the public types reach, externals everything; then `cp ../admin-css/dist/admin.scoped.css ./dist/admin.scoped.css` for the `./styles.css` subpath export) → `docs`.
+Workspace order: `admin-css` (Tailwind CLI → `dist/admin.css` + `.min.css`) → `admin-react` (Vite lib mode, ESM only, one `.js` per source module and a `.d.ts` for each module the public types reach, externals everything; then `cp ../admin-css/dist/admin.scoped.css ./dist/admin.scoped.css` for the `./styles.css` subpath export) → Storybook (`pnpm build:storybook` → `packages/admin-react/storybook-static`) → `docs`, which reads Storybook's `index.json` for its links and copies the static build into `dist/storybook/` (`apps/docs/plugins/storybook.mjs`).
 
 `apps/docs/src/styles/global.css` imports `admin-css` **source files**, not the built bundle, so docs share Tailwind's single compilation pass — this is what makes editing component CSS hot-reload in dev. It also pre-declares the `@layer` order so the scoped bundle's `admin` layer sits below `components`/`utilities`. **Don't reorder these imports without understanding why.** The scoped bundle for React previews is also compiled from source: `src/layouts/Docs.astro` imports `packages/admin-css/src/admin.css?scoped` after `global.css`, and `packages/admin-css/scripts/vite-scoped.mjs` runs `wrap()` on Tailwind's output and puts it in `@layer admin`. So `pnpm dev` and the docs build never read `admin-css/dist`.
 
@@ -129,6 +132,22 @@ To see a CSS or component change, run `pnpm render <page>.mdx:<line>` and read t
 A change made because a consumer's page looked wrong is not checked until the build has been put under that page: `apps/docs/src/content/docs/contributing/trying-in-a-consumer.mdx` has the steps.
 
 A new example can be right at 720px and wrong on a phone or at a realistic size. Render it at `--width 390` as well, and give tables and forms rows and labels of the length real data has. `pnpm visual-diff --width 390` does the same for every example on the site.
+
+### Stories
+
+Storybook 11 lives in `packages/admin-react/.storybook/` with its own Vite config; it compiles `admin-css` from source through the same `?scoped` plugin as the docs. Every component module and hook has `src/<Name>.stories.tsx` (`src/stories.test.ts` fails without one). Stories are for what happy-dom can't check: computed styles, layout, focus, native `<dialog>` and popover behavior.
+
+- CSF factories: `preview.meta({ title, component, args })` and `meta.story({ args, play })`, importing `preview` from `../.storybook/preview`. No `.test()`, no MDX, no autodocs.
+- `title` is the docs page's place in the navigation (`Components/Forms/Selects`), plus the component when the page has several (`Components/Charts/Donut`). `apps/docs/scripts/lib/storybook.mjs` derives the page's "Open in Storybook" link and the story's "Docs" toolbar link from it. `check-docs` fails on a page with a `### React` reference and no story, or a title that matches no page.
+- A `Default` story driven by `args`, then a story per state that needs a browser. Variants and sizes stay in the docs. A `play` function only where there is something to interact with or measure; `waitFor` around an assertion that follows a transition.
+- Play `userEvent` is synthetic. For Escape on a `<dialog>`, `:hover` or `:user-invalid`, `await trustedInput()` from `.storybook/trusted.ts`: Vitest's `userEvent` under test, `null` in the Storybook UI (return early).
+- `addon-a11y` runs with `test: "error"`. Relax one story with `parameters: { a11y: { test: "todo" } }` and a comment naming the rule.
+- Docgen drops props inherited from Base UI (storybookjs/storybook#37952); hand-write `argTypes` for those worth a control.
+- The preview decorator wraps each story in `<AdminRoot>` with padding; page chrome sets `parameters: { padded: false }`. A mobile story sets `globals: { viewport: { value: "mobile1", isRotated: false } }`.
+
+`pnpm test:stories` runs every story as a Vitest browser test in Chromium, once per theme (projects `stories-light` and `stories-dark`; `pnpm test` is the `unit` project). It launches `CHROME_PATH`, else a `chromium` on `PATH`; CI uses Playwright's build. Run one file with `pnpm --filter @aortl/admin-react exec vitest run --project 'stories-*' src/Button.stories.tsx`.
+
+Storybook's own agent skills are vendored in `.claude/skills/` and `.agents/skills/`, pinned by `skills-lock.json`. `/write-stories` and `/test-stories` apply where they don't contradict the rules above; re-run `storybook automigrate skills` after a Storybook upgrade and drop the `AGENTS.md` and `CLAUDE.md` blocks it writes.
 
 ### Docs `:::example` directive
 
@@ -186,7 +205,7 @@ Keep: code examples, a11y hooks, version-pinning, override/escape-hatch APIs, no
 1. `packages/admin-css/src/components/<name>.css` — wrap in `@layer components { ... }`, use `@apply` with semantic tokens (`bg-primary`, `text-text-muted`). If the component might host an icon, lay out the root with flex + gap so a leading `<i>`/`<svg>` works without a wrapper.
 2. Add `@import "./<name>.css";` to `packages/admin-css/src/components/index.css`.
 3. (Optional) `packages/admin-react/src/<Name>.tsx` — wrap a Base UI primitive if applicable, compose classes with `cn` (not bare `clsx`), re-export from `src/index.ts` (component + types). Parts that call hooks or define handlers go in `<Name>.client.tsx` (see [Server Components](#server-components)).
-4. (If React) `packages/admin-react/src/<Name>.test.tsx` — smoke test at minimum; interaction tests for controlled state.
+4. (If React) `packages/admin-react/src/<Name>.test.tsx` — smoke test at minimum; interaction tests for controlled state. `packages/admin-react/src/<Name>.stories.tsx` — `Default` plus the states that need a browser (see [Stories](#stories)).
 5. `apps/docs/src/content/docs/components/<name>.mdx` — `## Examples` (one `###` + `:::example` per variation), then `## Reference` with `### React` and `### Vanilla` tables; the Vanilla table lists every class the CSS defines. Run what CI runs: `pnpm build && pnpm --filter docs check-docs -- --require-build --strict-coverage`.
 6. `pnpm generate-skill` to regenerate the agent-skill bundle from the new MDX. CI verifies the bundle is in sync via `git diff --exit-code -- skills`, so a forgotten regen turns into a red build.
 7. Add a bullet under `## [Unreleased]` in `CHANGELOG.md` (see [Changelog](#changelog)).
@@ -229,7 +248,7 @@ Run `pnpm release` (interactive: pick patch/minor/major; `pnpm release minor` sk
 
 release-it does **not** publish, tag, or create the GitHub release — that stays in CI. On the pushed commit, `.github/workflows/release.yml` triggers on path `packages/*/package.json`, asks npm (`npm view <name>@<version>`) whether each package's version is already published, and for every package that isn't: gates on `grep`-ing the `## [version]` section out of `CHANGELOG.md` (catches a hand-bump that bypassed `pnpm release`, **before** the irreversible publish) alongside lint/format/build/types/test, then builds + `npm publish --provenance`, pushes one shared umbrella `v<version>` tag (the target of the compare links; there are no per-package tags), and cuts a GitHub Release from that version's changelog section. Don't publish manually.
 
-Docs deploy is a separate workflow (`deploy.yml`) — every push to `main` publishes `apps/docs/dist` (including the changelog page) to GitHub Pages.
+Docs deploy is a separate workflow (`deploy.yml`) — every push to `main` publishes `apps/docs/dist` (including the changelog page and Storybook under `storybook/`) to GitHub Pages.
 
 ## Conventions
 

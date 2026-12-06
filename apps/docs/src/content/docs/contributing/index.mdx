@@ -33,10 +33,12 @@ pnpm dev        # docs at http://localhost:4321, HMR into source CSS + React
 ## Commands
 
 ```bash
-pnpm build          # admin-css → admin-react → docs (order matters)
+pnpm build          # admin-css → admin-react → Storybook → docs (order matters)
 pnpm preview        # serve the built docs; search needs the Pagefind index from the build
 pnpm check-types    # tsc on admin-react and on docs (.astro through the content mapper)
 pnpm test           # vitest on admin-react (happy-dom + RTL)
+pnpm storybook      # Storybook at http://localhost:6006
+pnpm test:stories   # every story in Chromium, light and dark
 pnpm lint           # oxlint
 pnpm format         # oxfmt
 pnpm check-docs     # links, anchors, Reference classes/props, tsx type-check, vanilla/React parity
@@ -44,7 +46,7 @@ pnpm generate-skill # regenerate skills/ from docs MDX
 pnpm verify         # everything CI runs, in CI's order
 ```
 
-CI runs `lint`, `format:check`, `build`, `check-docs`, `check-types`, `test`, and verifies `skills/` is in sync via `git diff --exit-code`. `pnpm verify` runs the same list; run it before pushing.
+CI runs `lint`, `format:check`, `build`, `check-docs`, `check-types`, `test`, `test:stories`, and verifies `skills/` is in sync via `git diff --exit-code`. `pnpm verify` runs the same list; run it before pushing.
 
 ## Site layout
 

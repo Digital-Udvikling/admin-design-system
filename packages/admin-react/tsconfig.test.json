@@ -3,7 +3,9 @@
   "compilerOptions": {
     "rootDir": ".",
     "types": ["vite/client", "vitest/globals", "@testing-library/jest-dom"],
-    "noEmit": true
+    "noEmit": true,
+    "declaration": false,
+    "declarationMap": false
   },
   "include": [
     "src/**/*.test.ts",

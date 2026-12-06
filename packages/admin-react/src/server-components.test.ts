@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 // but none runs in CI.
 
 const sources = import.meta.glob<string>(
-  ["./*.{ts,tsx}", "!./*.test.{ts,tsx}", "!./test-setup.ts"],
+  ["./*.{ts,tsx}", "!./*.test.{ts,tsx}", "!./*.stories.tsx", "!./test-setup.ts"],
   { query: "?raw", import: "default", eager: true },
 );
 

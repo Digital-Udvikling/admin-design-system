@@ -9,6 +9,7 @@ import changelogTags from "./plugins/changelog-tags.mjs";
 import remarkExample from "./plugins/example/index.mjs";
 import groupTableRows from "./plugins/group-table-rows.mjs";
 import inlineCodeNowrap from "./plugins/inline-code-nowrap.mjs";
+import storybook from "./plugins/storybook.mjs";
 import trimHeadingText from "./plugins/trim-heading-text.mjs";
 import virtualPreviewsPlugin from "./plugins/example/virtual-previews.mjs";
 import { shikiTheme } from "./src/shiki-theme";
@@ -35,7 +36,7 @@ export default defineConfig({
       ],
     },
   },
-  integrations: [react(), mdx()],
+  integrations: [react(), mdx(), storybook()],
   vite: {
     plugins: [
       tailwindcss(),

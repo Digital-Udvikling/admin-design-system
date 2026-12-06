@@ -254,6 +254,10 @@ html {
   text-wrap: pretty;
 }
 
+.docs-storybook {
+  font-size: 0.8125rem;
+}
+
 .docs-edit {
   margin-block-start: 2.5rem;
   font-size: 0.8125rem;

@@ -6,10 +6,12 @@ import { defineConfig, type TestProjectConfiguration } from "vitest/config";
 
 /**
  * The Chromium the story tests launch: `CHROME_PATH`, else one on PATH, else Playwright's own
- * download (undefined). Playwright's build doesn't run on NixOS, hence the lookup.
+ * download (undefined). Playwright's build doesn't run on NixOS, hence the lookup. CI skips it:
+ * the runner image has a Chrome on PATH, and the tests should run in the pinned Playwright build.
  */
 function findChrome(): string | undefined {
   if (process.env.CHROME_PATH) return process.env.CHROME_PATH;
+  if (process.env.CI) return undefined;
   for (const name of ["chromium", "chromium-browser", "google-chrome", "google-chrome-stable"]) {
     try {
       return execFileSync("which", [name], {

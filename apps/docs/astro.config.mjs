@@ -4,7 +4,7 @@ import mdx from "@astrojs/mdx";
 import react from "@astrojs/react";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "astro/config";
-import adminScopedPlugin from "./plugins/admin-scoped.mjs";
+import adminScopedPlugin from "../../packages/admin-css/scripts/vite-scoped.mjs";
 import changelogTags from "./plugins/changelog-tags.mjs";
 import remarkExample from "./plugins/example/index.mjs";
 import groupTableRows from "./plugins/group-table-rows.mjs";
@@ -37,7 +37,13 @@ export default defineConfig({
   },
   integrations: [react(), mdx()],
   vite: {
-    plugins: [tailwindcss(), adminScopedPlugin(), virtualPreviewsPlugin()],
+    plugins: [
+      tailwindcss(),
+      // The docs register the same faces from fonts.css; a copy in the scoped sheet would be
+      // re-parsed on every HMR update and flash fallback text.
+      adminScopedPlugin({ layer: "admin", fontFaces: false }),
+      virtualPreviewsPlugin(),
+    ],
     // The `:::example` previews are virtual modules Vite's cold dep scanner never
     // sees; lazily discovering their deps re-optimizes mid-load, bumping the
     // optimize `browserHash` and invalidating the loaded `react/jsx-dev-runtime`

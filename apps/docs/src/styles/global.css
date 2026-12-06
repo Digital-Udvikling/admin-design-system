@@ -1,5 +1,5 @@
 /*
- * `admin` holds the scoped bundle (plugins/admin-scoped.mjs), below `components`
+ * `admin` holds the scoped bundle (packages/admin-css/scripts/vite-scoped.mjs), below `components`
  * and `utilities` as react.mdx tells Tailwind hosts to. Declared first so the
  * scoped sheet, imported after this one, slots in.
  */

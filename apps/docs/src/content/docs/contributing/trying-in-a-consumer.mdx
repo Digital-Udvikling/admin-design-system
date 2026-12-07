@@ -1,0 +1,48 @@
+---
+title: Trying a change in a consumer
+description: Check an unreleased build on the pages that asked for it.
+sidebar:
+  order: 3
+---
+
+A change made because a consumer's page looked wrong is checked here against the docs' examples, by `pnpm render` and `pnpm visual-diff`. Those are not the pages that had the problem. Before the change is released, put the build under those pages and look.
+
+## Build
+
+```bash
+pnpm build:css      # packages/admin-css/dist: the stylesheets and classes.json
+pnpm build          # also admin-react, when the change has a React side
+```
+
+## A consumer that vendors the stylesheets
+
+A server-rendered app often copies `admin.min.css`, `admin.utilities.min.css`, `classes.json` and `fonts/` into its own static directory. Leave its copies alone. Put the new build in a copy of that directory and screenshot the consumer's pages against it with the skill's `shoot.mjs`:
+
+```bash
+cp -rL path/to/consumer/static /tmp/static-new
+cp packages/admin-css/dist/admin.min.css packages/admin-css/dist/admin.utilities.min.css \
+   packages/admin-css/dist/classes.json /tmp/static-new/vendor/admin-css/
+
+# Pages are files of rendered HTML, saved from the consumer's test client or dev server.
+node skills/admin-design-system/scripts/shoot.mjs pages/*.html \
+  --mount /static=/tmp/static-new --out /tmp/shots
+```
+
+A change that needs new markup, such as a new class on a table, is made in the saved HTML, not in the consumer.
+
+## A consumer that installs from npm
+
+Pack the build and install the tarball on a branch of the consumer that is never pushed:
+
+```bash
+pnpm --filter @aortl/admin-css pack      # and @aortl/admin-react, which needs the same version
+cd path/to/consumer && pnpm add /path/to/aortl-admin-css-<version>.tgz
+```
+
+## What to look at
+
+- The page that had the problem, at the width it had it.
+- The same page at the other widths. A fix for a phone can cost the desktop something: a table kept on one line stops wrapping on a phone, and on a laptop it can become just wide enough to push its last column out of view.
+- A page or two that use the same component for something else.
+
+Say in the pull request which pages you looked at and what they showed.

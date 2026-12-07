@@ -1,4 +1,5 @@
 import { expect, fn, waitFor } from "storybook/test";
+import { iconControl } from "../.storybook/controls";
 import preview from "../.storybook/preview";
 import { ToggleButton } from "./ToggleButton";
 
@@ -7,6 +8,8 @@ const meta = preview.meta({
   component: ToggleButton,
   args: { children: "Auto-refresh", onPressedChange: fn() },
   argTypes: {
+    icon: iconControl,
+    iconTrailing: iconControl,
     variant: {
       control: "select",
       options: ["default", "primary", "ghost", "muted", "danger", "danger-ghost"],

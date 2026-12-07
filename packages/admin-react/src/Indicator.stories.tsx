@@ -1,5 +1,6 @@
 import { IconInbox } from "@tabler/icons-react";
 import { expect } from "storybook/test";
+import { iconControl } from "../.storybook/controls";
 import preview from "../.storybook/preview";
 import { Button } from "./Button";
 import { Indicator } from "./Indicator";
@@ -17,6 +18,7 @@ const meta = preview.meta({
     ),
   },
   argTypes: {
+    icon: iconControl,
     placement: {
       control: "select",
       options: [

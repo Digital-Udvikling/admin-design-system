@@ -1,5 +1,6 @@
 import { IconAlertTriangle, IconInfoCircle } from "@tabler/icons-react";
 import { expect, fn } from "storybook/test";
+import { iconControl } from "../.storybook/controls";
 import preview from "../.storybook/preview";
 import { Alert } from "./Alert";
 import { Button } from "./Button";
@@ -14,6 +15,7 @@ const meta = preview.meta({
     description: "Please fix the issues below before submitting.",
   },
   argTypes: {
+    icon: iconControl,
     variant: { control: "inline-radio", options: ["info", "success", "warning", "danger"] },
   },
 });

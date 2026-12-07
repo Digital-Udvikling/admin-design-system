@@ -1,5 +1,6 @@
 import { IconShoppingCart } from "@tabler/icons-react";
 import { expect } from "storybook/test";
+import { iconControl } from "../.storybook/controls";
 import preview from "../.storybook/preview";
 import { BrandTile } from "./BrandTile";
 
@@ -8,6 +9,7 @@ const meta = preview.meta({
   component: BrandTile,
   args: { monogram: "OR" },
   argTypes: {
+    icon: iconControl,
     variant: {
       control: "select",
       options: ["accent", "info", "success", "warning", "danger"],

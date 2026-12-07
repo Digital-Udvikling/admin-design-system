@@ -1,5 +1,6 @@
 import { IconArrowRight, IconPlus } from "@tabler/icons-react";
 import { expect, fn } from "storybook/test";
+import { iconControl } from "../.storybook/controls";
 import preview from "../.storybook/preview";
 import { Button } from "./Button";
 
@@ -8,6 +9,8 @@ const meta = preview.meta({
   component: Button,
   args: { children: "Save", onClick: fn() },
   argTypes: {
+    icon: iconControl,
+    iconTrailing: iconControl,
     variant: {
       control: "select",
       options: ["default", "primary", "ghost", "muted", "danger", "danger-ghost"],

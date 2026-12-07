@@ -1,5 +1,6 @@
 import { IconDots, IconX } from "@tabler/icons-react";
 import { expect } from "storybook/test";
+import { iconControl } from "../.storybook/controls";
 import preview from "../.storybook/preview";
 import { Button } from "./Button";
 import { Card } from "./Card";
@@ -23,6 +24,7 @@ const meta = preview.meta({
     ),
   },
   argTypes: {
+    icon: iconControl,
     variant: {
       control: "select",
       options: ["default", "muted", "primary", "info", "success", "warning", "danger"],

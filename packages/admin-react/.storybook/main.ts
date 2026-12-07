@@ -1,3 +1,4 @@
+import { fileURLToPath } from "node:url";
 import { defineMain } from "@storybook/react-vite/node";
 import { docsPages } from "../../../apps/docs/scripts/lib/storybook.mjs";
 
@@ -12,6 +13,11 @@ export default defineMain({
   core: { disableTelemetry: true },
   stories: ["../src/**/*.stories.tsx"],
   addons: ["@storybook/addon-vitest", "@storybook/addon-a11y", "@storybook/addon-themes"],
+  // Wraps the React docgen to pick a control for the prop types it can't place.
+  experimental_docgenProvider: (existing = []) => [
+    ...existing,
+    { moduleSpecifier: fileURLToPath(new URL("./docgen-controls.mjs", import.meta.url)) },
+  ],
   // For the toolbar's docs link (manager.ts). The built Storybook is published in `storybook/`
   // under the docs site, so the site root is one level up; `pnpm storybook` points at `pnpm dev`.
   managerHead: (head, { configType }) => {

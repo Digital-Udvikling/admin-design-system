@@ -255,6 +255,7 @@ export const Removable = meta.story({
 - `userEvent` in a play function dispatches synthetic events. Escape closing a `<dialog>`, `:hover` and `:user-invalid` need real input: `await trustedInput()` from `.storybook/trusted.ts` returns Vitest's `userEvent` under test and `null` in the Storybook UI, where the play function returns early.
 - An axe violation fails the story. `parameters: { a11y: { test: "todo" } }` on one story downgrades it to a warning; name the rule in a comment.
 - Docgen drops props inherited from Base UI. Give the ones worth a control a hand-written `argTypes` entry.
+- Controls come from the prop types: `.storybook/docgen-controls.mjs` gives a `ReactNode` a text field and lists refs, `render` and class overrides without a control. An icon prop needs `argTypes: { icon: iconControl }` from `.storybook/controls.ts`, and a prop the story's `render` sets itself gets `control: false`.
 
 ```bash
 pnpm storybook       # http://localhost:6006

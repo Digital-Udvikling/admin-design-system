@@ -1,5 +1,6 @@
 import { IconLink } from "@tabler/icons-react";
 import { expect, fn, waitFor } from "storybook/test";
+import { iconControl } from "../.storybook/controls";
 import preview from "../.storybook/preview";
 import { CopyButton } from "./CopyButton";
 
@@ -10,6 +11,7 @@ const meta = preview.meta({
   component: CopyButton,
   args: { value: "4005176923197", timeout: 400 },
   argTypes: {
+    icon: iconControl,
     variant: {
       control: "select",
       options: ["default", "primary", "ghost", "muted", "danger", "danger-ghost"],

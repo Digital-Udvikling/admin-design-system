@@ -1,5 +1,6 @@
 import { IconCopy, IconSearch } from "@tabler/icons-react";
 import { expect, fn, waitFor } from "storybook/test";
+import { iconControl } from "../.storybook/controls";
 import preview from "../.storybook/preview";
 import { trustedInput } from "../.storybook/trusted";
 import { Input, PasswordInput } from "./Input";
@@ -20,6 +21,8 @@ const meta = preview.meta({
   subcomponents: { "Input.Action": Input.Action },
   args: { "aria-label": "Search", type: "search", placeholder: "Search…", icon: IconSearch },
   argTypes: {
+    icon: iconControl,
+    iconTrailing: iconControl,
     variant: { control: "inline-radio", options: ["bordered", "ghost"] },
     size: { control: "inline-radio", options: ["sm", "md", "lg"] },
     disabled: { control: "boolean" },

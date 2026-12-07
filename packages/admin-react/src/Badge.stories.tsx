@@ -1,4 +1,5 @@
 import { expect, fn } from "storybook/test";
+import { iconControl } from "../.storybook/controls";
 import preview from "../.storybook/preview";
 import { Badge } from "./Badge";
 
@@ -7,6 +8,7 @@ const meta = preview.meta({
   component: Badge,
   args: { children: "Active", variant: "success" },
   argTypes: {
+    icon: iconControl,
     variant: {
       control: "select",
       options: ["neutral", "info", "success", "warning", "danger", "primary"],

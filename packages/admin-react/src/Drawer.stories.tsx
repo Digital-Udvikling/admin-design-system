@@ -1,4 +1,5 @@
 import { expect, fn, waitFor, type within } from "storybook/test";
+import { iconControl } from "../.storybook/controls";
 import preview from "../.storybook/preview";
 import { trustedInput } from "../.storybook/trusted";
 import { Button } from "./Button";
@@ -14,6 +15,9 @@ const meta = preview.meta({
     onOpenChange: fn(),
   },
   argTypes: {
+    icon: iconControl,
+    // The render below sets the footer buttons.
+    actions: { control: false },
     side: { control: "inline-radio", options: ["start", "end", "bottom"] },
     size: { control: "inline-radio", options: ["sm", "md", "lg"] },
     closedby: { control: "inline-radio", options: ["any", "closerequest", "none"] },

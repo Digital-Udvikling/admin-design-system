@@ -1,5 +1,6 @@
 import { IconCopy, IconEye } from "@tabler/icons-react";
 import { expect, fn } from "storybook/test";
+import { iconControl } from "../.storybook/controls";
 import preview from "../.storybook/preview";
 import { Input } from "./Input";
 import { InputAction } from "./InputAction";
@@ -8,6 +9,9 @@ const meta = preview.meta({
   title: "Components/Forms/Inputs/InputAction",
   component: InputAction,
   args: { icon: IconCopy, "aria-label": "Copy", onClick: fn() },
+  argTypes: {
+    icon: iconControl,
+  },
   // The action is absolutely positioned against `.input-icon`, so it only renders inside an Input.
   render: (args) => (
     <Input

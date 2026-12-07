@@ -1,5 +1,6 @@
 import { IconDownload, IconHome } from "@tabler/icons-react";
 import { expect } from "storybook/test";
+import { iconControl } from "../.storybook/controls";
 import preview from "../.storybook/preview";
 import { Link } from "./Link";
 
@@ -7,6 +8,10 @@ const meta = preview.meta({
   title: "Components/Links",
   component: Link,
   args: { href: "#order", children: "View order" },
+  argTypes: {
+    icon: iconControl,
+    iconTrailing: iconControl,
+  },
 });
 
 export const Default = meta.story();

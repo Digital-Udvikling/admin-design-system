@@ -145,6 +145,7 @@ Storybook 11 lives in `packages/admin-react/.storybook/` with its own Vite confi
 - Play `userEvent` is synthetic. For Escape on a `<dialog>`, `:hover` or `:user-invalid`, `await trustedInput()` from `.storybook/trusted.ts`: Vitest's `userEvent` under test, `null` in the Storybook UI (return early).
 - `addon-a11y` runs with `test: "error"`. Relax one story with `parameters: { a11y: { test: "todo" } }` and a comment naming the rule.
 - Docgen drops props inherited from Base UI (storybookjs/storybook#37952); hand-write `argTypes` for those worth a control.
+- Controls come from the prop types: `.storybook/docgen-controls.mjs` (a docgen middleware) gives a `ReactNode` a text field and lists refs, `render` and class overrides without a control. An icon prop needs `argTypes: { icon: iconControl }` from `.storybook/controls.ts`; a prop the story's `render` sets itself gets `control: false`.
 - The preview decorator wraps each story in `<AdminRoot>` with padding; page chrome sets `parameters: { padded: false }`. A mobile story sets `globals: { viewport: { value: "mobile1", isRotated: false } }`.
 
 `pnpm test:stories` runs every story as a Vitest browser test in Chromium, once per theme (projects `stories-light` and `stories-dark`; `pnpm test` is the `unit` project). It launches `CHROME_PATH`, else a `chromium` on `PATH`; CI uses Playwright's build. Run one file with `pnpm --filter @aortl/admin-react exec vitest run --project 'stories-*' src/Button.stories.tsx`.

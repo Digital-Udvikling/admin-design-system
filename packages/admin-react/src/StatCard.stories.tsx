@@ -1,5 +1,6 @@
 import { IconShoppingBag } from "@tabler/icons-react";
 import { expect } from "storybook/test";
+import { iconControl } from "../.storybook/controls";
 import preview from "../.storybook/preview";
 import { StatCard } from "./StatCard";
 
@@ -8,6 +9,7 @@ const meta = preview.meta({
   component: StatCard,
   args: { label: "Total generations", value: "1,234", detail: "42 completed / 12 pending" },
   argTypes: {
+    icon: iconControl,
     variant: {
       control: "select",
       options: ["default", "muted", "primary", "info", "success", "warning", "danger"],

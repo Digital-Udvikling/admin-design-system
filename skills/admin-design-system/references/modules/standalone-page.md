@@ -73,6 +73,8 @@ The page fills at least the viewport's height. The examples below cap it with an
 
 ### Error page
 
+A signed-in user gets a [missing page inside the app shell](../patterns/states.md#page-not-found) instead.
+
 **Example**
 
 ```html

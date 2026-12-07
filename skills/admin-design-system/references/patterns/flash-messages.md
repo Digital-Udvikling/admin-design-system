@@ -66,15 +66,15 @@ For a change to one table row, show the result in that row, such as a status bad
 
 ## Message levels
 
-| Level     | Variant         | `role`   |
-| --------- | --------------- | -------- |
-| `debug`   | `alert-info`    | `status` |
-| `info`    | `alert-info`    | `status` |
-| `success` | `alert-success` | `status` |
-| `warning` | `alert-warning` | `alert`  |
-| `error`   | `alert-danger`  | `alert`  |
+| Level     | Variant         | `role`   | Icon                |
+| --------- | --------------- | -------- | ------------------- |
+| `debug`   | `alert-info`    | `status` | `ti-info-circle`    |
+| `info`    | `alert-info`    | `status` | `ti-info-circle`    |
+| `success` | `alert-success` | `status` | `ti-circle-check`   |
+| `warning` | `alert-warning` | `alert`  | `ti-alert-triangle` |
+| `error`   | `alert-danger`  | `alert`  | `ti-alert-octagon`  |
 
-React's `Alert` picks the same `role` from `variant`. In Django, `MESSAGE_TAGS` maps the two levels whose tag differs from the variant, so `message.tags` is the class suffix:
+React's `Alert` picks the same `role` from `variant`. In Django, `MESSAGE_TAGS` maps the two levels whose tag differs from the variant, so `message.tags` is the class suffix. The icon follows the numeric level:
 
 ```python
 from django.contrib import messages
@@ -87,6 +87,7 @@ MESSAGE_TAGS = {messages.DEBUG: "info", messages.ERROR: "danger"}
   <div class="flex flex-col gap-2">
     {% for message in messages %}
       <div class="alert alert-{{ message.tags }}" role="{% if message.level >= 30 %}alert{% else %}status{% endif %}">
+        <i class="ti {% if message.level >= 40 %}ti-alert-octagon{% elif message.level >= 30 %}ti-alert-triangle{% elif message.level >= 25 %}ti-circle-check{% else %}ti-info-circle{% endif %}" aria-hidden="true"></i>
         {{ message }}
       </div>
     {% endfor %}

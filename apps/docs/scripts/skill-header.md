@@ -150,7 +150,15 @@ Three pure-CSS, JS-free primitives — `<BarChart>`, `<StackedBar>`, `<Donut>` (
 
 ## Check your work
 
-The skill's `scripts/` directory holds tools that need only Node. Run them from the directory this file is in, before handing a page back.
+A page that passes its tests has not been looked at. Tests and code review do not see a table that wraps a word per line, two columns that say the same thing, or a form of ten full-width fields. Before handing a page back, look at it, with rows and labels as long as real data has:
+
+- at a phone width and a desktop width, in the light and the dark theme;
+- in every state it has: empty, after a failed save, with its menu or dialog open;
+- for text cut off or wrapped a word per line, a table wider than its container that does not scroll, two things that read as the same status, and a field far wider than its value.
+
+The skill's `scripts/` directory holds tools for this that need only Node. Run them from the directory this file is in.
+
+- `node scripts/shoot.mjs <page.html>… [--mount /static=<dir>] [--width 390,1360] [--theme light,dark] [--popover <id>]` screenshots rendered pages of your own app with headless Chromium and prints the PNG paths; read them. A page is a file of rendered HTML: save what your test client or dev server returns, one file per page and state. `--mount` serves the stylesheets the page links to. `--help` has the rest.
 
 - `node scripts/check-classes.mjs --classes <classes.json> [--also <your.css>] [--allow <pattern>] <templates>` reports every class name in the templates that no stylesheet defines. `classes.json` ships in `@aortl/admin-css` (`dist/classes.json`); a repo that vendors the stylesheets keeps it beside them. See [Vanilla › Class list](references/getting-started/vanilla.md#class-list).
 

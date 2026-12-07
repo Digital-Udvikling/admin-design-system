@@ -126,6 +126,8 @@ Two shapes per component:
 
 To see a CSS or component change, run `pnpm render <page>.mdx:<line>` and read the PNG it prints. `--click <selector>` opens dialogs, menus and popovers first; `--hover`, `--focus` (as the keyboard would, so `:focus-visible` applies) and `--scroll <selector>=<x>` put an element in a state, and `--width 390,720` renders a phone beside the default. `--probe <selector> --props width,color` prints computed styles for each cell, which is cheaper than reading an image when you're checking a number. Transitions are captured finished and scroll-timeline animations at their scroll position. What is left for `pnpm dev` and a browser: dragging, anything timed, and Safari and Firefox quirks, since the render is Chromium.
 
+A change made because a consumer's page looked wrong is not checked until the build has been put under that page: `apps/docs/src/content/docs/contributing/trying-in-a-consumer.mdx` has the steps.
+
 A new example can be right at 720px and wrong on a phone or at a realistic size. Render it at `--width 390` as well, and give tables and forms rows and labels of the length real data has. `pnpm visual-diff --width 390` does the same for every example on the site.
 
 ### Docs `:::example` directive
@@ -197,7 +199,7 @@ The repo ships an Agent Skill at `skills/admin-design-system/` (see [getting-sta
 
 - **After any change under `apps/docs/src/content/docs/`** (new component page, edited examples, new section): run `pnpm generate-skill` and commit the updated `skills/` alongside your MDX change. Same commit. CI catches it if you forget.
 - **When introducing a new system-wide convention** (a new prop pattern, a new token layer, a new "prefer the platform" rule, a different way to compose primitives): edit `apps/docs/scripts/skill-header.md`. That file is the hand-curated header of `SKILL.md` and holds everything that isn't per-component reference material — frontmatter, "when to use this skill" trigger, conventions, the "When nothing fits" gap procedure. Then run `pnpm generate-skill`.
-- **When a consumer needs a tool, not a page**: put a dependency-free Node script in `apps/docs/scripts/skill-assets/`. The generator copies that directory to `skills/admin-design-system/scripts/` as it is, oxlint and oxfmt cover the source, and `skill-header.md` says when to run it.
+- **When a consumer needs a tool, not a page**: put a dependency-free Node script in `apps/docs/scripts/skill-assets/`. The generator copies that directory to `skills/admin-design-system/scripts/` as it is, oxlint and oxfmt cover the source, and `skill-header.md` says when to run it. `shoot.mjs` there is the consumer's counterpart of `pnpm render`: it screenshots pages of the consumer's own app.
 - **When the transform logic needs to change** (a new MDX directive to handle, a new docs component to flatten, a different output layout): edit `apps/docs/scripts/generate-skill.mjs`. The script is deterministic — no timestamps, sorted file enumeration — so `git diff --exit-code` is a meaningful staleness check.
 
 `skills/` is in `.oxfmtrc.json`'s `ignorePatterns` because it's a generated artifact. `apps/docs/scripts/skill-header.md` is NOT ignored — oxfmt formats it as normal markdown.

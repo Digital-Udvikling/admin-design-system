@@ -39,6 +39,15 @@ Updates land when you push commits to `main`; refresh with `/plugin marketplace 
 
 See [the Claude Code plugins docs](https://docs.claude.com/en/docs/claude-code/plugins) for managing installed plugins.
 
+## Scripts
+
+The bundle's `scripts/` directory holds two tools an agent, or you, can run in a repo that uses the system. They need Node and nothing else; `shoot.mjs` also needs Chromium or Chrome.
+
+- `shoot.mjs` screenshots rendered pages of your own app at several widths and in both themes, so a page is looked at before it is handed back. Save the HTML a test client or dev server returns and pass the files; `--mount /static=<dir>` serves the stylesheets they link to.
+- `check-classes.mjs` reports class names in your templates that no stylesheet defines. See [Vanilla › Class list](vanilla.md#class-list).
+
+Both print their options with `--help`.
+
 ## Keeping the skill current
 
 The bundle is regenerated from this site on every release.

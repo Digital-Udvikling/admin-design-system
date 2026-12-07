@@ -1,8 +1,8 @@
 import { readFileSync } from "node:fs";
 import { isAbsolute, resolve } from "node:path";
 import react from "@vitejs/plugin-react";
+import { dts } from "rolldown-plugin-dts";
 import { defineConfig, type Plugin } from "vite";
-import dts from "vite-plugin-dts";
 
 const USE_CLIENT = /^\s*["']use client["'];?/;
 
@@ -15,7 +15,8 @@ function assertUseClient(): Plugin {
     name: "admin:assert-use-client",
     generateBundle(_options, bundle) {
       for (const chunk of Object.values(bundle)) {
-        if (chunk.type !== "chunk") continue;
+        // Declaration chunks list `.d.ts` module ids that exist only in the dts plugin.
+        if (chunk.type !== "chunk" || !chunk.fileName.endsWith(".js")) continue;
         for (const id of chunk.moduleIds) {
           if (!isAbsolute(id) || !USE_CLIENT.test(readFileSync(id, "utf8"))) continue;
           if (id !== chunk.facadeModuleId || !USE_CLIENT.test(chunk.code)) {
@@ -28,18 +29,13 @@ function assertUseClient(): Plugin {
 }
 
 export default defineConfig({
+  // rolldown-plugin-dts sends `.d.ts` modules through the same graph as the source. Unless
+  // Vite's transform and the React plugin skip them, every type export fails as MISSING_EXPORT.
+  oxc: { exclude: [/\.js$/, /\.d\.[cm]?ts$/] },
   plugins: [
-    react(),
-    dts({
-      tsconfigPath: "./tsconfig.json",
-      include: ["src"],
-      exclude: ["src/**/*.test.ts", "src/**/*.test.tsx", "src/test-setup.ts"],
-      // Source imports are extensionless (bundler resolution); Node ESM resolution needs `.js`.
-      beforeWriteFile: (filePath, content) => ({
-        filePath,
-        content: content.replace(/((?:from|import\()\s*["'])(\.\.?\/[^"']+?)(["'])/g, "$1$2.js$3"),
-      }),
-    }),
+    react({ exclude: [/\.d\.[cm]?ts$/, /\/node_modules\//] }),
+    // Declarations come from TypeScript's native compiler; tsconfig.json excludes the tests.
+    dts({ tsconfig: "./tsconfig.json", generator: "tsgo", sourcemap: true }),
     assertUseClient(),
   ],
   build: {

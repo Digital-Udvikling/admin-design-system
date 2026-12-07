@@ -8,7 +8,7 @@
     "start": "astro dev",
     "build": "astro build && pagefind --site dist",
     "preview": "astro preview",
-    "check-types": "astro check",
+    "check-types": "astro sync && tsc --noEmit --runExternalCode",
     "check-docs": "node scripts/check-docs.mjs",
     "generate-skill": "node scripts/generate-skill.mjs",
     "render": "node scripts/render.mjs",
@@ -17,7 +17,6 @@
   "dependencies": {
     "@aortl/admin-css": "workspace:*",
     "@aortl/admin-react": "workspace:*",
-    "@astrojs/check": "0.9.10",
     "@astrojs/markdown-satteri": "0.4.2",
     "@astrojs/mdx": "8.0.2",
     "@astrojs/react": "7.0.0",
@@ -27,7 +26,7 @@
     "@types/react": "19.2.14",
     "@types/react-dom": "19.2.3",
     "astring": "1.9.0",
-    "astro": "7.3.5",
+    "astro": "7.4.14",
     "estree-util-build-jsx": "3.0.1",
     "oxfmt": "0.50.0",
     "react": "19.2.6",
@@ -35,9 +34,10 @@
     "sharp": "0.34.4",
     "shiki": "4.0.2",
     "tailwindcss": "4.3.0",
-    "typescript": "5.8.3"
+    "typescript": "7.1.1-rc"
   },
   "devDependencies": {
+    "@astrojs/ts-content-mapper": "0.2.0",
     "@base-ui/react": "1.4.1",
     "acorn": "8.16.0",
     "acorn-jsx": "5.3.2",

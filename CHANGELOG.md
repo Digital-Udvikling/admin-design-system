@@ -12,6 +12,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - Visual refresh: light-mode sidebar and navbar hover sits halfway between the background and the current item. (css)
 
+### Fixed
+
+- A disabled `required` control no longer puts an asterisk on its `field-label`. (css)
+
 ## [0.23.0] - 2026-10-15
 
 ### Added

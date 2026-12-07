@@ -187,6 +187,8 @@ describe("Dialog", () => {
       expect(onOpenChange).not.toHaveBeenCalledWith(true);
     });
 
+    // Stays on happy-dom: Chromium has a native `closedBy`, so a story can't reach this
+    // fallback. Dialog.stories.tsx covers the native path.
     describe("without native closedby", () => {
       const descriptor = Object.getOwnPropertyDescriptor(HTMLDialogElement.prototype, "closedBy");
       beforeEach(() => {

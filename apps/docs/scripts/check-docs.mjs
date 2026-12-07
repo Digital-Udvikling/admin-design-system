@@ -12,10 +12,12 @@
 //      type of its part (or, without a Part column, of a component the page imports)
 //   7. every example with both fences uses the same admin classes in each: the
 //      tsx fence is server-rendered and compared against the html fence
+//   8. every page with a `### React` Reference has a story titled after its place in
+//      the navigation, and every story's title leads back to a docs page
 //
-// All but check 2 read source only. Check 2 reads apps/docs/dist, which may be
-// missing or stale, so its problems are warnings unless --require-build is passed
-// (CI builds first, so it does).
+// Checks 2 and 8 read build output (apps/docs/dist, Storybook's static build), which may
+// be missing or stale, so their problems are warnings unless --require-build is passed
+// (CI builds first, so it does). The rest read source only.
 // Check 4 only reports unless --strict-coverage is passed; flip that on once
 // every component page carries a Reference section.
 
@@ -34,6 +36,7 @@ import {
 } from "typescript/sync";
 import { buildPreviewSource, forwardedImports } from "../plugins/example/index.mjs";
 import { bundle } from "./lib/bundle.mjs";
+import { docsPages, isUnder, readStories } from "./lib/storybook.mjs";
 import {
   DOCS_DIR,
   collectExamples,
@@ -429,6 +432,49 @@ for (const { rel, tree } of pages) {
 
 api.close();
 
+// ---------------------------------------------------------------- storybook
+
+let storybookLine;
+{
+  const stories = readStories();
+  // Pages that document React components: a `### React` under `## Reference`.
+  const reactPages = new Set();
+  for (const { rel, tree } of pages) {
+    let inReference = false;
+    for (const node of tree.children) {
+      if (node.type !== "heading") continue;
+      const text = textOf(node).trim();
+      if (node.depth === 2) inReference = text === "Reference";
+      else if (node.depth === 3 && inReference && /^React\b/.test(text)) reactPages.add(rel);
+    }
+  }
+  const docs = docsPages();
+  // The static build may be stale, like dist for the anchors.
+  const report = (msg) =>
+    requireBuild ? errors.push(msg) : warnings.push(`${msg} (Storybook's build may be stale)`);
+  if (stories === null) {
+    report(
+      "Storybook's static build is missing, stories unverified. Run 'pnpm build:storybook' first.",
+    );
+    storybookLine = "Storybook: not built, skipped.";
+  } else {
+    let covered = 0;
+    for (const page of docs) {
+      const rel = `${page.id}.mdx`;
+      if (!reactPages.has(rel)) continue;
+      if (stories.some((story) => isUnder(story, page.prefix))) covered += 1;
+      else report(`${rel}: no story titled "${page.prefix}" or under it`);
+    }
+    const titles = [...new Set(stories.map((story) => story.title))];
+    for (const title of titles) {
+      if (!docs.some((page) => isUnder({ title }, page.prefix))) {
+        report(`story title "${title}" matches no docs page; titles mirror the docs navigation`);
+      }
+    }
+    storybookLine = `Storybook: ${covered} pages with a React Reference have stories, ${titles.length} story titles map to a page.`;
+  }
+}
+
 const reactLine =
   `React: ${previews.size} examples type-checked, ${reactRows} Reference props verified ` +
   `(${Math.round(performance.now() - tsStart)} ms).`;
@@ -594,6 +640,7 @@ if (strictCoverage && uncovered.length > 0) {
 console.log(coverageLine);
 console.log(reactLine);
 console.log(parityLine);
+console.log(storybookLine);
 if (strictCoverage && uncovered.length > 0) {
   console.log(`Undocumented: ${uncovered.join(", ")}`);
 }

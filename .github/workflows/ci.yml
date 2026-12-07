@@ -49,3 +49,9 @@ jobs:
 
       - name: Test (vitest)
         run: pnpm test
+
+      - name: Install Chromium for the story tests
+        run: pnpm --filter @aortl/admin-react exec playwright install --with-deps chromium
+
+      - name: Story tests (Chromium, light and dark)
+        run: pnpm test:stories

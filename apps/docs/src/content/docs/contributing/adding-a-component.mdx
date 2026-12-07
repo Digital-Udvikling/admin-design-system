@@ -10,7 +10,7 @@ Pick a kebab-case name (`badge`, `button-group`, `app-shell`) and reuse it as th
 1. `packages/admin-css/src/components/<name>.css` — base class, variants, sizes, modifiers.
 2. `packages/admin-css/src/components/index.css` — add `@import "./<name>.css";`.
 3. (Optional) `packages/admin-react/src/<Name>.tsx` + re-export from `src/index.ts`.
-4. (If React) `packages/admin-react/src/<Name>.test.tsx` — smoke + interactions.
+4. (If React) `packages/admin-react/src/<Name>.test.tsx` — smoke + interactions; `<Name>.stories.tsx` — the states that need a browser.
 5. `apps/docs/src/content/docs/components/<name>.mdx` — `## Examples`, then a `## Reference` table per flavor.
 6. A bullet under `## [Unreleased]` in `CHANGELOG.md`.
 7. `pnpm generate-skill` — regenerate the bundle and commit it alongside the MDX.
@@ -221,6 +221,47 @@ describe("Badge", () => {
 `src/test-setup.ts` wires an explicit `afterEach(cleanup)`, because RTL's auto-cleanup hooks vitest at module-load time, before `afterEach` is exposed. Without this the DOM leaks across tests in the same file.
 
 The published build only follows imports from `src/index.ts`, so tests never enter it; `tsconfig.json` excludes them and `tsconfig.test.json` type-checks them as the second half of `pnpm check-types`. `css: false` in `vitest.config.ts` — visual checks belong in the docs.
+
+### Stories
+
+Every component module and hook also has `src/<Name>.stories.tsx`; `src/stories.test.ts` fails without one. Stories run in Chromium against the compiled CSS, in light and dark, so they hold what happy-dom can't check: computed styles, layout, focus, and native `<dialog>` and popover behavior.
+
+```tsx
+import { expect, fn } from "storybook/test";
+import preview from "../.storybook/preview";
+import { Badge } from "./Badge";
+
+const meta = preview.meta({
+  title: "Components/Badges",
+  component: Badge,
+  args: { children: "Draft", onRemove: fn() },
+});
+
+export const Default = meta.story();
+
+export const Removable = meta.story({
+  play: async ({ canvas, userEvent, args }) => {
+    await userEvent.tab();
+    await expect(canvas.getByRole("button", { name: "Remove" })).toHaveFocus();
+    await userEvent.keyboard("{Enter}");
+    await expect(args.onRemove).toHaveBeenCalledOnce();
+  },
+});
+```
+
+- `title` is the docs page's place in the navigation: `Components/Badges` for `components/badges.mdx`, with the page's own title as the last segment. A page that documents several components adds the component (`Components/Buttons/ButtonGroup`). The page's "Open in Storybook" link and the story's "Docs" toolbar link both come from it, and `pnpm check-docs` fails on a page with a `### React` reference and no story, or a title that matches no page.
+- A `Default` story driven by `args`, then one story per state that needs a browser. Variants and sizes stay on the docs page.
+- A `play` function only where there is an interaction or a computed value to assert. Wrap an assertion that follows a transition in `waitFor`.
+- `userEvent` in a play function dispatches synthetic events. Escape closing a `<dialog>`, `:hover` and `:user-invalid` need real input: `await trustedInput()` from `.storybook/trusted.ts` returns Vitest's `userEvent` under test and `null` in the Storybook UI, where the play function returns early.
+- An axe violation fails the story. `parameters: { a11y: { test: "todo" } }` on one story downgrades it to a warning; name the rule in a comment.
+- Docgen drops props inherited from Base UI. Give the ones worth a control a hand-written `argTypes` entry.
+
+```bash
+pnpm storybook       # http://localhost:6006
+pnpm test:stories    # every story in Chromium, light and dark
+```
+
+`pnpm test:stories` launches the `chromium` on `PATH`, or the one `CHROME_PATH` names; CI installs Playwright's build.
 
 ## 4. Docs page
 

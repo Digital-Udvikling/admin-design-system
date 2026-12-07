@@ -14,10 +14,12 @@
     "**/dist",
     "**/.astro",
     "**/coverage",
+    "**/storybook-static",
     "**/.turbo",
     "**/.vite",
     "pnpm-lock.yaml",
     "skills",
+    "skills-lock.json",
     "**/CHANGELOG.md"
   ]
 }

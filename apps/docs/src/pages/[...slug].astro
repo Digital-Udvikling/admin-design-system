@@ -6,6 +6,7 @@ import H3 from "../components/H3.astro";
 import Table from "../components/Table.astro";
 import Docs from "../layouts/Docs.astro";
 import { entryPath } from "../nav";
+import { storyHref } from "../storybook";
 
 export async function getStaticPaths() {
   const entries = await getCollection("docs");
@@ -17,6 +18,8 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const { Content, headings } = await render(entry);
+// A section overview has no stories of its own; its title would match the whole section's.
+const isOverview = entry.filePath?.endsWith("index.mdx");
 ---
 
 <Docs
@@ -24,6 +27,7 @@ const { Content, headings } = await render(entry);
   description={entry.data.description}
   headings={headings}
   editPath={entry.filePath}
+  storybook={isOverview ? undefined : storyHref(entry.id, entry.data.title)}
 >
   <Content components={{ h2: H2, h3: H3, pre: Fence, table: Table }} />
 </Docs>

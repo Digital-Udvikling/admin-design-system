@@ -77,6 +77,38 @@ export const CloseButton = meta.story({
   },
 });
 
+// Chromium's own `closedby`. Dialog.test.tsx covers the fallback for a browser without it.
+export const BackdropClickCloses = meta.story({
+  play: async ({ canvas, userEvent, args }) => {
+    const pointer = await trustedInput();
+    if (!pointer) return;
+    await userEvent.click(canvas.getByRole("button", { name: "Open dialog" }));
+    const dialog = canvas.getByRole("dialog");
+    await waitFor(() => expect(dialog).toBeVisible());
+    await pointer.click(canvas.getByText("Pick a role after they accept."));
+    await expect(dialog).toBeVisible();
+    // The backdrop is the dialog's own hit area, outside its box.
+    await pointer.click(dialog, { position: { x: -24, y: -24 } });
+    await waitFor(() => expect(dialog).not.toBeVisible());
+    await expect(args.onOpenChange).toHaveBeenLastCalledWith(false);
+  },
+});
+
+export const CloseRequestIgnoresTheBackdrop = meta.story({
+  args: { closedby: "closerequest" },
+  play: async ({ canvas, userEvent }) => {
+    const pointer = await trustedInput();
+    if (!pointer) return;
+    await userEvent.click(canvas.getByRole("button", { name: "Open dialog" }));
+    const dialog = canvas.getByRole("dialog");
+    await waitFor(() => expect(dialog).toBeVisible());
+    await pointer.click(dialog, { position: { x: -24, y: -24 } });
+    await expect(dialog).toBeVisible();
+    await pointer.keyboard("{Escape}");
+    await waitFor(() => expect(dialog).not.toBeVisible());
+  },
+});
+
 export const NotDismissible = meta.story({
   args: { closedby: "none", dismissible: false },
   play: async ({ canvas, userEvent }) => {

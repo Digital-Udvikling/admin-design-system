@@ -16,6 +16,7 @@
   - [Status gutter](#status-gutter)
   - [Row selection](#row-selection)
   - [Whole-row link](#whole-row-link)
+  - [Row actions](#row-actions)
   - [Footer row](#footer-row)
   - [Empty state](#empty-state)
 - [Reference](#reference)
@@ -985,7 +986,7 @@ Put a [Checkbox](forms/checkboxes.md) in the first cell. Wire the select-all hea
   </thead>
   <tbody>
     <tr class="table-row-link">
-      <td><a href="#1001">#1001</a></td>
+      <th scope="row"><a href="#1001">#1001</a></th>
       <td>Ada Lovelace</td>
       <td class="table-cell-numeric">$129.00</td>
       <td class="table-cell-actions">
@@ -993,7 +994,7 @@ Put a [Checkbox](forms/checkboxes.md) in the first cell. Wire the select-all hea
       </td>
     </tr>
     <tr class="table-row-link">
-      <td><a href="#1002">#1002</a></td>
+      <th scope="row"><a href="#1002">#1002</a></th>
       <td>Grace Hopper</td>
       <td class="table-cell-numeric">$72.50</td>
       <td class="table-cell-actions">
@@ -1001,7 +1002,7 @@ Put a [Checkbox](forms/checkboxes.md) in the first cell. Wire the select-all hea
       </td>
     </tr>
     <tr class="table-row-link">
-      <td><a href="#1003">#1003</a></td>
+      <th scope="row"><a href="#1003">#1003</a></th>
       <td>Alan Turing</td>
       <td class="table-cell-numeric">$310.00</td>
       <td class="table-cell-actions">
@@ -1029,9 +1030,9 @@ Put a [Checkbox](forms/checkboxes.md) in the first cell. Wire the select-all hea
       ["#1003", "Alan Turing", "$310.00"],
     ].map(([id, name, total]) => (
       <Table.Row key={id} asLink>
-        <Table.Cell>
+        <Table.HeaderCell scope="row">
           <a href={id}>{id}</a>
-        </Table.Cell>
+        </Table.HeaderCell>
         <Table.Cell>{name}</Table.Cell>
         <Table.Cell numeric>{total}</Table.Cell>
         <Table.Cell actions>
@@ -1044,6 +1045,145 @@ Put a [Checkbox](forms/checkboxes.md) in the first cell. Wire the select-all hea
 ```
 
 **Caution** — The row-filling hit area is a `::before` on the row's first `<a>` in document order, so a row-actions menu or other control with links goes after the row link. Buttons, form controls and later links in the row sit above it and stay clickable. Keyboard focus on that link rings the row. With `table-pin-col`, put the link in a later column; the pinned cell stays outside the row's hit area.
+
+The cell that names the row is its header, a `<th scope="row">`, and holds the link. A screen reader then announces that name with every other cell of the row.
+
+### Row actions
+
+One action on a row is a button in the actions cell, as above. Two or more go in a menu: text buttons side by side take the width the other columns need.
+
+**Example**
+
+```html
+<table class="table">
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Email</th>
+      <th>Login</th>
+      <th aria-label="Actions"></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr class="table-row-link">
+      <th scope="row"><a href="#ada">Ada Lovelace</a></th>
+      <td>ada@example.com</td>
+      <td><span class="indicator-dot indicator-dot-warning" aria-hidden="true"></span>Invited</td>
+      <td class="table-cell-actions">
+        <div class="menu">
+          <button
+            type="button"
+            class="menu-trigger btn btn-ghost btn-sm btn-square"
+            aria-label="Actions for Ada Lovelace"
+            popovertarget="row-menu-ada"
+          >
+            <i class="ti ti-dots-vertical" aria-hidden="true"></i>
+          </button>
+          <div class="menu-popup" id="row-menu-ada" popover>
+            <button class="menu-item" type="button">
+              <i class="ti ti-send" aria-hidden="true"></i>
+              Send invitation again
+            </button>
+            <button class="menu-item" type="button">
+              <i class="ti ti-eye" aria-hidden="true"></i>
+              View as this user
+            </button>
+          </div>
+        </div>
+      </td>
+    </tr>
+    <tr class="table-row-link">
+      <th scope="row"><a href="#grace">Grace Hopper</a></th>
+      <td>grace@example.com</td>
+      <td>
+        <span class="indicator-dot indicator-dot-success" aria-hidden="true"></span>Can sign in
+      </td>
+      <td class="table-cell-actions">
+        <div class="menu">
+          <button
+            type="button"
+            class="menu-trigger btn btn-ghost btn-sm btn-square"
+            aria-label="Actions for Grace Hopper"
+            popovertarget="row-menu-grace"
+          >
+            <i class="ti ti-dots-vertical" aria-hidden="true"></i>
+          </button>
+          <div class="menu-popup" id="row-menu-grace" popover>
+            <button class="menu-item" type="button">
+              <i class="ti ti-eye" aria-hidden="true"></i>
+              View as this user
+            </button>
+          </div>
+        </div>
+      </td>
+    </tr>
+  </tbody>
+</table>
+```
+
+```tsx
+<Table>
+  <Table.Head>
+    <Table.Row>
+      <Table.HeaderCell>Name</Table.HeaderCell>
+      <Table.HeaderCell>Email</Table.HeaderCell>
+      <Table.HeaderCell>Login</Table.HeaderCell>
+      <Table.HeaderCell aria-label="Actions" />
+    </Table.Row>
+  </Table.Head>
+  <Table.Body>
+    <Table.Row asLink>
+      <Table.HeaderCell scope="row">
+        <a href="#ada">Ada Lovelace</a>
+      </Table.HeaderCell>
+      <Table.Cell>ada@example.com</Table.Cell>
+      <Table.Cell>
+        <StatusDot variant="warning" />
+        Invited
+      </Table.Cell>
+      <Table.Cell actions>
+        <Menu>
+          <Menu.Trigger
+            variant="ghost"
+            size="sm"
+            icon={IconDotsVertical}
+            aria-label="Actions for Ada Lovelace"
+          />
+          <Menu.Popup>
+            <Menu.Item icon={IconSend}>Send invitation again</Menu.Item>
+            <Menu.Item icon={IconEye}>View as this user</Menu.Item>
+          </Menu.Popup>
+        </Menu>
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row asLink>
+      <Table.HeaderCell scope="row">
+        <a href="#grace">Grace Hopper</a>
+      </Table.HeaderCell>
+      <Table.Cell>grace@example.com</Table.Cell>
+      <Table.Cell>
+        <StatusDot variant="success" />
+        Can sign in
+      </Table.Cell>
+      <Table.Cell actions>
+        <Menu>
+          <Menu.Trigger
+            variant="ghost"
+            size="sm"
+            icon={IconDotsVertical}
+            aria-label="Actions for Grace Hopper"
+          />
+          <Menu.Popup>
+            <Menu.Item icon={IconEye}>View as this user</Menu.Item>
+          </Menu.Popup>
+        </Menu>
+      </Table.Cell>
+    </Table.Row>
+  </Table.Body>
+</Table>
+```
+
+Name the trigger after its row (`Actions for Ada Lovelace`), since a screen reader meets every trigger out of its row. A row with nothing to do gets no trigger. In vanilla, an item that changes something is a `<button>` that submits a form through its `form` attribute, so the form can sit outside the popup; see [Menus](menus.md).
 
 ### Footer row
 

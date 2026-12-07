@@ -32,6 +32,8 @@ Pick the flavor from how the repo consumes the system (grep `package.json` and t
 
 Greenfield Digital-Udvikling repo? Add `@aortl/admin-react` and use the React path rather than hand-rolling styles.
 
+Building a whole page? Start from its recipe, not from single components: the [list page](references/modules/list-page.md), the [record page](references/modules/record-page.md) or the [form page](references/patterns/form-page.md). Each is sized for real data (long names, many columns, several row actions) and names the choices it makes.
+
 Many components ship an opinionated default export (shorthand props: `title` / `description` / `actions` / `label`) plus a bare `.Container` primitive. Prefer the default; drop to `.Container` only for multi-body, custom-divider, or per-part layouts (e.g. `Field.Error match=…`).
 
 ## Conventions
@@ -107,7 +109,7 @@ If the host application uses Tailwind v4 — check `package.json` for `tailwindc
 
 With `@aortl/admin-react`, import `styles.css` into a cascade layer below `utilities` first: the scoped bundle is unlayered, so its reset (`:scope * { margin: 0; padding: 0 }`) beats every layered Tailwind utility inside `<AdminRoot>` and `mt-4` silently does nothing. See [React › With Tailwind](references/getting-started/react.md#with-tailwind).
 
-For vanilla / no-build contexts (Jinja, Go templates, plain HTML) the package ships a second pre-built bundle, `@aortl/admin-css/admin.utilities.css`, containing a curated subset of Tailwind-grammar utilities (layout, flex/grid, spacing, sizing, typography, borders, semantic colors). Drop it in alongside `admin.css`. Semantic colors only (`bg-primary`, `text-danger`) — no raw Flexoki tones in utility form. The React package does not consume this bundle: in `@aortl/admin-react` apps, style components through their props and use the host's Tailwind, if any, for layout around them.
+For vanilla / no-build contexts (Jinja, Go templates, plain HTML) the package ships a second pre-built bundle, `@aortl/admin-css/admin.utilities.css`, containing a curated subset of Tailwind-grammar utilities (layout, flex/grid, spacing, sizing, typography, borders, semantic colors). Drop it in alongside `admin.css`. Semantic colors only (`bg-primary`, `text-danger`) — no raw Flexoki tones in utility form. It holds the classes listed under [Vanilla › Utilities](references/getting-started/vanilla.md#utilities-optional) and nothing else: no step between the listed ones and no arbitrary values, so `min-w-72` and `w-[18rem]` do nothing. The React package does not consume this bundle: in `@aortl/admin-react` apps, style components through their props and use the host's Tailwind, if any, for layout around them.
 
 ### Keyboard shortcuts
 
@@ -142,13 +144,17 @@ Three pure-CSS, JS-free primitives — `<BarChart>`, `<StackedBar>`, `<Donut>` (
 - **A hand-rolled copy button.** React has [`<CopyButton value>`](references/components/copy-button.md) and `useCopy()`, which announce the copy to screen readers; a property list value takes `copyable`.
 - **A hand-rolled centred login or error page.** Use [`page-center` / `<PageCenter>`](references/modules/standalone-page.md) outside the app shell.
 - **A bare `<span>` styled as a status dot.** Use `indicator-dot` / [`<StatusDot>`](references/components/indicator.md) next to the status text.
+- **Two badges for two kinds of status on one row.** Keep the badge for the status the list is about and show the other as a status dot with its own words; two columns that both say "Active" read as one fact.
+- **Text buttons side by side in a table row.** One action is a button in `table-cell-actions`; two or more go in a row menu ([Tables › Row actions](references/components/tables.md#row-actions)).
+- **A plain `<td>` for the cell that names the row.** Make it `<th scope="row">` and put the row's link in it ([Tables › Whole-row link](references/components/tables.md#whole-row-link)).
+- **A wide table left to wrap.** A table that can outgrow its container goes in `table-scroll` and takes `table-nowrap` / `<Table nowrap>`; without it the text columns shrink to one word per line before the table scrolls ([Tables › Wide table](references/components/tables.md#wide-table)).
 - **`window.confirm()`, `window.prompt()` or a hand-rolled confirm script.** React has `useConfirm()` and `usePrompt()` ([Dialog](references/components/dialog.md)). A vanilla page puts the POST form inside a `<dialog>` opened with `commandfor` ([confirm before submit](references/patterns/confirm.md)), which needs no JavaScript.
 
 ## When nothing fits
 
 In a consumer repo you use the system; changing it is a separate task in a checkout of [`Digital-Udvikling/admin-design-system`](https://github.com/Digital-Udvikling/admin-design-system).
 
-1. Re-check the index and the component's Reference table: most gaps are a prop, a `.Container`, or a composition. Check the Patterns pages for layouts like empty states, section headers, master-detail, form pages, change histories, confirmations and flash messages.
+1. Re-check the index and the component's Reference table: most gaps are a prop, a `.Container`, or a composition. Check the Modules pages for a whole list or record page, and the Patterns pages for layouts like empty states, section headers, master-detail, form pages, change histories, confirmations and flash messages.
 2. Prefer composition: a prop, `className` / `classNames`, `.Container`, `render` onto your own element (a router link), or in vanilla a documented class on your own element.
 3. Otherwise write the smallest local workaround, either a stand-in built from system primitives and semantic tokens or a narrow override of one system class, and mark it with a comment in the file's own syntax:
    `aortl-gap: <component> — <what the system can't express> — #<issue> | unreported`
@@ -250,4 +256,6 @@ Read references **on demand** — do not pre-load. The index below lists every a
 ### Modules
 
 - [App shell](references/modules/app-shell.md) — Page chrome — navbar, optional sidebar, optional footer — around a main content area.
+- [List page](references/modules/list-page.md) — A page that lists records, sized for real data.
+- [Record page](references/modules/record-page.md) — A page for one record and the records that belong to it.
 - [Standalone page](references/modules/standalone-page.md) — Centre a sign-in or error page outside the app shell.

@@ -197,6 +197,7 @@ The repo ships an Agent Skill at `skills/admin-design-system/` (see [getting-sta
 
 - **After any change under `apps/docs/src/content/docs/`** (new component page, edited examples, new section): run `pnpm generate-skill` and commit the updated `skills/` alongside your MDX change. Same commit. CI catches it if you forget.
 - **When introducing a new system-wide convention** (a new prop pattern, a new token layer, a new "prefer the platform" rule, a different way to compose primitives): edit `apps/docs/scripts/skill-header.md`. That file is the hand-curated header of `SKILL.md` and holds everything that isn't per-component reference material — frontmatter, "when to use this skill" trigger, conventions, the "When nothing fits" gap procedure. Then run `pnpm generate-skill`.
+- **When a consumer needs a tool, not a page**: put a dependency-free Node script in `apps/docs/scripts/skill-assets/`. The generator copies that directory to `skills/admin-design-system/scripts/` as it is, oxlint and oxfmt cover the source, and `skill-header.md` says when to run it.
 - **When the transform logic needs to change** (a new MDX directive to handle, a new docs component to flatten, a different output layout): edit `apps/docs/scripts/generate-skill.mjs`. The script is deterministic — no timestamps, sorted file enumeration — so `git diff --exit-code` is a meaningful staleness check.
 
 `skills/` is in `.oxfmtrc.json`'s `ignorePatterns` because it's a generated artifact. `apps/docs/scripts/skill-header.md` is NOT ignored — oxfmt formats it as normal markdown.

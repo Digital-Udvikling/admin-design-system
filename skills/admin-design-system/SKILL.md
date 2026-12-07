@@ -150,6 +150,12 @@ Three pure-CSS, JS-free primitives — `<BarChart>`, `<StackedBar>`, `<Donut>` (
 - **A wide table left to wrap.** A table that can outgrow its container goes in `table-scroll` and takes `table-nowrap` / `<Table nowrap>`; without it the text columns shrink to one word per line before the table scrolls ([Tables › Wide table](references/components/tables.md#wide-table)).
 - **`window.confirm()`, `window.prompt()` or a hand-rolled confirm script.** React has `useConfirm()` and `usePrompt()` ([Dialog](references/components/dialog.md)). A vanilla page puts the POST form inside a `<dialog>` opened with `commandfor` ([confirm before submit](references/patterns/confirm.md)), which needs no JavaScript.
 
+## Check your work
+
+The skill's `scripts/` directory holds tools that need only Node. Run them from the directory this file is in, before handing a page back.
+
+- `node scripts/check-classes.mjs --classes <classes.json> [--also <your.css>] [--allow <pattern>] <templates>` reports every class name in the templates that no stylesheet defines. `classes.json` ships in `@aortl/admin-css` (`dist/classes.json`); a repo that vendors the stylesheets keeps it beside them. See [Vanilla › Class list](references/getting-started/vanilla.md#class-list).
+
 ## When nothing fits
 
 In a consumer repo you use the system; changing it is a separate task in a checkout of [`Digital-Udvikling/admin-design-system`](https://github.com/Digital-Udvikling/admin-design-system).

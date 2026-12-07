@@ -74,6 +74,21 @@ Animations, transitions, filters, backdrop filters, gradient backgrounds, mix-bl
 </div>
 ```
 
+## Class list
+
+`@aortl/admin-css/classes.json` (`dist/classes.json`) lists every class of the version it ships with, unprefixed: `components` from `admin.css` and `utilities` from `admin.utilities.css`. A class that is not in it does nothing. That is how a utility between two steps of the scale fails (`min-w-72`), and an arbitrary value (`w-[18rem]`), and a component class from another version.
+
+The [agent skill](../skill/) carries a script that checks templates against the list. From the directory the skill is installed in:
+
+```sh
+node scripts/check-classes.mjs \
+  --classes path/to/classes.json \
+  --also path/to/your.css --allow ti --allow 'ti-*' \
+  path/to/templates
+```
+
+It reads every `class="…"` and `className="…"`, skips what the template language writes into them (`alert-{{ level }}`), and exits 1 on a name that is in neither the list nor a stylesheet named with `--also`. `--allow` accepts classes from elsewhere, here the Tabler webfont. Run it from a test or in CI. A site that vendors the stylesheets keeps `classes.json` beside them, so the list is the one for the version in use.
+
 ## Next steps
 
 - [Icons](../../basics/icons/#install) — the Tabler webfont, one more `<link>`.

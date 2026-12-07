@@ -8,7 +8,7 @@ import pixelmatch from "pixelmatch";
 import { chromium } from "playwright-core";
 import { PNG } from "pngjs";
 import { BASE_URL } from "./lib/bundle.mjs";
-import { findChrome, pool } from "./lib/browser.mjs";
+import { findChrome, pool, settleAnimations } from "./lib/browser.mjs";
 import {
   THEMES,
   examplePages,
@@ -18,6 +18,7 @@ import {
   sourceLabels,
   tagExamples,
   themeContexts,
+  VIEWPORT,
 } from "./lib/site.mjs";
 
 const HELP = `Usage: pnpm visual-diff <base-dist> <head-dist> [--out <dir>]
@@ -27,16 +28,24 @@ const HELP = `Usage: pnpm visual-diff <base-dist> <head-dist> [--out <dir>]
 Screenshots the preview of every :::example in a built docs site (apps/docs/dist),
 vanilla and React, light and dark, then compares two such captures pixel by pixel.
 
-The default form captures both sites and compares them. capture writes
-<dir>/manifest.json and one PNG per cell; compare reads two of those and writes
-<out>/summary.md plus before/after/diff PNGs of each changed cell under <out>/cells/.
+The default form captures both sites into <out>/base and <out>/head and writes the
+report to <out>/report. capture writes <dir>/manifest.json and one PNG per cell;
+compare reads two of those and writes <out>/summary.md plus before/after/diff PNGs
+of each changed cell under <out>/cells/. Every form prints the summary and its path.
 Examples are matched by page, the heading above them and their position under it.
 Head examples are labelled with their file.mdx:line in this checkout.
+
+Each example is moved onto whole pixels before its capture, so an example inserted
+above it on the page does not change how it is drawn. Animations are brought to
+rest, except those on a scroll timeline, which show the state they are in.
 
 Exits 0 whatever the diff; only errors (a missing dist, a page that fails to load) exit 1.
 
 Options:
   --out <dir>          report directory (default ./visual-diff)
+  --width <px>         viewport width the sites are captured at (default ${VIEWPORT.width}).
+                       390 shows what a change does on a phone; compare two captures
+                       made at the same width
   --concurrency <n>    pages captured in parallel (default 4)
   -h, --help
 
@@ -47,6 +56,7 @@ const { values: opts, positionals } = parseArgs({
   allowPositionals: true,
   options: {
     out: { type: "string", default: "visual-diff" },
+    width: { type: "string", default: String(VIEWPORT.width) },
     concurrency: { type: "string", default: "4" },
     help: { type: "boolean", short: "h" },
   },
@@ -66,10 +76,45 @@ const cwd = process.env.INIT_CWD ?? process.cwd();
 const abs = (p) => resolve(cwd, p);
 const concurrency = Number(opts.concurrency);
 if (!(concurrency > 0)) fail("--concurrency must be a positive number");
+const viewport = { width: Number(opts.width), height: VIEWPORT.height };
+if (!(viewport.width > 0)) fail("--width must be a positive number");
 
 // ---------------------------------------------------------------- capture
 
 const CELL_ORDER = ["vanilla-light", "vanilla-dark", "react-light", "react-dark"];
+
+/**
+ * Puts an example's preview on whole pixels: it starts on a pixel row and is a whole number of
+ * rows tall. Runs in the page, on the preview.
+ *
+ * Content above an example leaves it at a fraction of a pixel, and text and borders are drawn
+ * differently there. Without this, an example inserted higher up the page changes every
+ * capture below it. The whole example block moves, since its border shows at the edges of the
+ * preview's crop, and `top` on a relatively positioned box moves nothing else. A fraction of
+ * a row at the bottom would blend with whatever is below, so padding fills it. The page is
+ * scrolled to the preview by a whole number of pixels for the same reason.
+ *
+ * @param {HTMLElement} preview
+ */
+function snapToPixels(preview) {
+  const block = preview.closest(".example-block") ?? preview;
+  block.style.top = "";
+  preview.style.paddingBottom = "";
+  const { top, height } = preview.getBoundingClientRect();
+  const missing = Math.ceil(height) - height;
+  if (missing >= 0.001) {
+    const padding = Number.parseFloat(getComputedStyle(preview).paddingBottom);
+    preview.style.paddingBottom = `${padding + missing}px`;
+  }
+  const pageTop = top + window.scrollY;
+  const offset = Math.ceil(pageTop) - pageTop;
+  if (offset >= 0.001) {
+    if (getComputedStyle(block).position === "static") block.style.position = "relative";
+    block.style.top = `${offset}px`;
+  }
+  // Scrolled to a whole pixel here, so the screenshot does not centre it on half of one.
+  window.scrollTo(0, Math.max(0, Math.ceil(pageTop) - 16));
+}
 
 /**
  * Captures every example cell of the site at `dist` into `dir`.
@@ -90,7 +135,7 @@ async function capture(dist, dir) {
   /** @type {Manifest} */
   const manifest = { cells: {}, errors: [], warnings: [] };
   try {
-    const contexts = await themeContexts(browser);
+    const contexts = await themeContexts(browser, viewport);
     const tasks = pages.flatMap((path) =>
       THEMES.map((theme) => async () => {
         const page = await contexts[theme].newPage();
@@ -108,11 +153,9 @@ async function capture(dist, dir) {
               const cell = `${variant}-${theme}`;
               const file = `${slug(id)}.${cell}.png`;
               const target = page.locator(`[data-example-index="${ex.index}"]`);
-              await target.screenshot({
-                path: join(dir, file),
-                animations: "disabled",
-                caret: "hide",
-              });
+              await settleAnimations(page);
+              await target.evaluate(snapToPixels);
+              await target.screenshot({ path: join(dir, file), caret: "hide" });
               const entry = (manifest.cells[id] ??= { page: path, index: ex.index, files: {} });
               entry.files[cell] = file;
               entry.files = Object.fromEntries(
@@ -266,6 +309,7 @@ function compare(baseDir, headDir, outDir) {
   const summary = `${lines.join("\n")}\n`;
   writeFileSync(join(outDir, "summary.md"), summary);
   console.log(summary);
+  console.error(`visual-diff: report → ${join(outDir, "summary.md")}`);
   return errors.length === 0;
 }
 

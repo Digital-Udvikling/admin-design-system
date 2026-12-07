@@ -41,9 +41,10 @@ pnpm lint           # oxlint
 pnpm format         # oxfmt
 pnpm check-docs     # links, anchors, Reference classes/props, tsx type-check, vanilla/React parity
 pnpm generate-skill # regenerate skills/ from docs MDX
+pnpm verify         # everything CI runs, in CI's order
 ```
 
-CI runs `lint`, `format:check`, `build`, `check-docs`, `check-types`, `test`, and verifies `skills/` is in sync via `git diff --exit-code`. Replicate locally before pushing.
+CI runs `lint`, `format:check`, `build`, `check-docs`, `check-types`, `test`, and verifies `skills/` is in sync via `git diff --exit-code`. `pnpm verify` runs the same list; run it before pushing.
 
 ## Site layout
 

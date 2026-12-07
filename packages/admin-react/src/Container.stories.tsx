@@ -7,7 +7,6 @@ const meta = preview.meta({
   title: "Components/Container",
   component: Container,
   parameters: { padded: false },
-  argTypes: { size: { control: "inline-radio", options: ["sm", "md", "lg", "fluid"] } },
   render: (args) => (
     <Container {...args}>
       <Card

@@ -9,10 +9,6 @@ const meta = preview.meta({
   component: Checkbox,
   subcomponents: { "Checkbox.Indicator": Checkbox.Indicator },
   args: { "aria-label": "Subscribe", onCheckedChange: fn() },
-  argTypes: {
-    disabled: { control: "boolean" },
-    indeterminate: { control: "boolean" },
-  },
 });
 
 export const Default = meta.story();

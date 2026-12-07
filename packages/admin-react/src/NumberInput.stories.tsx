@@ -13,12 +13,6 @@ const meta = preview.meta({
     inputAriaLabel: "Quantity",
     onValueChange: fn(),
   },
-  argTypes: {
-    variant: { control: "inline-radio", options: ["bordered", "ghost"] },
-    size: { control: "inline-radio", options: ["sm", "md", "lg"] },
-    disabled: { control: "boolean" },
-    readOnly: { control: "boolean" },
-  },
 });
 
 export const Default = meta.story();

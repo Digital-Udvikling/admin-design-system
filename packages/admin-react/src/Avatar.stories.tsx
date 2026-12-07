@@ -11,7 +11,6 @@ const meta = preview.meta({
   component: Avatar,
   subcomponents: { AvatarGroup },
   args: { initials: "OR" },
-  argTypes: { size: { control: "inline-radio", options: ["sm", "md", "lg"] } },
 });
 
 export const Default = meta.story();

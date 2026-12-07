@@ -6,10 +6,6 @@ const meta = preview.meta({
   title: "Components/Progress",
   component: Progress,
   args: { value: 18, "aria-label": "Disk usage" },
-  argTypes: {
-    variant: { control: "select", options: ["info", "success", "warning", "danger"] },
-    size: { control: "inline-radio", options: ["sm", "md", "lg"] },
-  },
 });
 
 export const Default = meta.story();

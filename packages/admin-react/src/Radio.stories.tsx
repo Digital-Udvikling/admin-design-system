@@ -9,10 +9,6 @@ const meta = preview.meta({
   component: RadioGroup,
   subcomponents: { Radio, "Radio.Indicator": Radio.Indicator },
   args: { name: "size", defaultValue: "md", "aria-label": "Size", onValueChange: fn() },
-  argTypes: {
-    orientation: { control: "inline-radio", options: ["horizontal", "vertical"] },
-    disabled: { control: "boolean" },
-  },
   render: (args) => (
     <RadioGroup {...args}>
       <label>

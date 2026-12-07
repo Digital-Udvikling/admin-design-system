@@ -6,12 +6,6 @@ const meta = preview.meta({
   title: "Components/Indicator/StatusDot",
   component: StatusDot,
   args: { variant: "success", "aria-label": "Online" },
-  argTypes: {
-    variant: {
-      control: "select",
-      options: ["neutral", "info", "success", "warning", "danger", "primary"],
-    },
-  },
 });
 
 export const Default = meta.story();

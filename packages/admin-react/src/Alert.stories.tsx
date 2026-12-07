@@ -1,6 +1,6 @@
 import { IconAlertTriangle, IconInfoCircle } from "@tabler/icons-react";
 import { expect, fn } from "storybook/test";
-import { iconControl } from "../.storybook/controls";
+import { iconControl, setByRender } from "../.storybook/controls";
 import preview from "../.storybook/preview";
 import { Alert } from "./Alert";
 import { Button } from "./Button";
@@ -16,7 +16,6 @@ const meta = preview.meta({
   },
   argTypes: {
     icon: iconControl,
-    variant: { control: "inline-radio", options: ["info", "success", "warning", "danger"] },
   },
 });
 
@@ -43,6 +42,7 @@ export const RolesFollowUrgency = meta.story({
 
 export const ActionAndDismissLayout = meta.story({
   args: { onDismiss: fn() },
+  argTypes: setByRender("variant", "icon", "title", "description", "action"),
   render: (args) => (
     <Alert
       {...args}

@@ -9,11 +9,6 @@ const meta = preview.meta({
   args: { children: "Active", variant: "success" },
   argTypes: {
     icon: iconControl,
-    variant: {
-      control: "select",
-      options: ["neutral", "info", "success", "warning", "danger", "primary"],
-    },
-    size: { control: "inline-radio", options: ["sm", "md", "lg"] },
   },
 });
 

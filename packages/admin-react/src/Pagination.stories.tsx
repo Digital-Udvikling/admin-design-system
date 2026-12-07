@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { expect, fn, waitFor } from "storybook/test";
-import { iconControl } from "../.storybook/controls";
+import { iconControl, setByRender } from "../.storybook/controls";
 import preview from "../.storybook/preview";
 import { Pagination } from "./Pagination";
 
@@ -11,6 +11,7 @@ const meta = preview.meta({
   argTypes: {
     previousIcon: iconControl,
     nextIcon: iconControl,
+    ...setByRender("page"),
   },
   // Holds the page so a click moves the current marker.
   render: function PaginationDemo({ page: initial, onPageChange, ...args }) {

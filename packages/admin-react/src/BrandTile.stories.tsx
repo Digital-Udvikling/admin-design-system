@@ -1,6 +1,6 @@
 import { IconShoppingCart } from "@tabler/icons-react";
 import { expect } from "storybook/test";
-import { iconControl } from "../.storybook/controls";
+import { iconControl, setByRender } from "../.storybook/controls";
 import preview from "../.storybook/preview";
 import { BrandTile } from "./BrandTile";
 
@@ -10,11 +10,6 @@ const meta = preview.meta({
   args: { monogram: "OR" },
   argTypes: {
     icon: iconControl,
-    variant: {
-      control: "select",
-      options: ["accent", "info", "success", "warning", "danger"],
-    },
-    size: { control: "inline-radio", options: ["md", "lg"] },
   },
 });
 
@@ -41,6 +36,7 @@ export const FollowsTheSystemAccent = meta.story({
 });
 
 export const GlyphContrastFlipsWithTheFill = meta.story({
+  argTypes: setByRender("systemAccent"),
   render: (args) => (
     <div style={{ display: "flex", gap: "1rem" }}>
       <BrandTile {...args} data-testid="dark" systemAccent="rgb(20, 20, 20)" />

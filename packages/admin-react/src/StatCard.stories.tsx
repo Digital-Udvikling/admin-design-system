@@ -10,10 +10,6 @@ const meta = preview.meta({
   args: { label: "Total generations", value: "1,234", detail: "42 completed / 12 pending" },
   argTypes: {
     icon: iconControl,
-    variant: {
-      control: "select",
-      options: ["default", "muted", "primary", "info", "success", "warning", "danger"],
-    },
   },
 });
 

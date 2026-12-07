@@ -7,8 +7,6 @@ const meta = preview.meta({
   component: FileInput,
   args: { "aria-label": "Invoice", onChange: fn() },
   argTypes: {
-    variant: { control: "inline-radio", options: ["bordered", "ghost"] },
-    size: { control: "inline-radio", options: ["sm", "md", "lg"] },
     disabled: { control: "boolean" },
   },
 });

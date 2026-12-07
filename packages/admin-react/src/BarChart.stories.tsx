@@ -13,11 +13,6 @@ const meta = preview.meta({
   title: "Components/Charts/BarChart",
   component: BarChart,
   args: { showValues: true, data: week.slice(0, 3) },
-  argTypes: {
-    orientation: { control: "inline-radio", options: ["horizontal", "vertical"] },
-    size: { control: "inline-radio", options: ["sm", "md", "lg"] },
-    variant: { control: "select", options: ["info", "success", "warning", "danger"] },
-  },
 });
 
 export const Default = meta.story();

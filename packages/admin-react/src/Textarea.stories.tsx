@@ -8,8 +8,6 @@ const meta = preview.meta({
   component: Textarea,
   args: { "aria-label": "Notes", placeholder: "Bordered (default)" },
   argTypes: {
-    variant: { control: "inline-radio", options: ["bordered", "ghost"] },
-    size: { control: "inline-radio", options: ["sm", "md", "lg"] },
     disabled: { control: "boolean" },
   },
 });

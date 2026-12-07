@@ -14,7 +14,6 @@ const meta = preview.meta({
   title: "Components/Tables",
   component: Table,
   subcomponents: { "Table.Row": Table.Row, "Table.Cell": Table.Cell },
-  argTypes: { density: { control: "inline-radio", options: ["compact", "default", "relaxed"] } },
   render: (args) => (
     <Table {...args}>
       <Table.Head>

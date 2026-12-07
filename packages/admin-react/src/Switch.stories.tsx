@@ -9,7 +9,6 @@ const meta = preview.meta({
   component: Switch,
   subcomponents: { "Switch.Thumb": Switch.Thumb },
   args: { "aria-label": "Email notifications", onCheckedChange: fn() },
-  argTypes: { disabled: { control: "boolean" } },
 });
 
 export const Default = meta.story();

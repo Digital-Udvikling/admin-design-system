@@ -17,7 +17,6 @@ const meta = preview.meta({
   },
   argTypes: {
     side: { control: "inline-radio", options: ["top", "bottom", "left", "right"] },
-    size: { control: "inline-radio", options: ["sm", "md"] },
   },
   // Room on every side so the popup is not flipped by the viewport edge.
   render: (args) => (

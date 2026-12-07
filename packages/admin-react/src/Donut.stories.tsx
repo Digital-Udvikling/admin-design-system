@@ -14,9 +14,6 @@ const meta = preview.meta({
       { label: "C", value: 20 },
     ],
   },
-  argTypes: {
-    size: { control: "inline-radio", options: ["sm", "md", "lg"] },
-  },
 });
 
 export const Default = meta.story();

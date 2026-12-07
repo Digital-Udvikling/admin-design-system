@@ -1,4 +1,5 @@
 import { expect, fn, waitFor, within } from "storybook/test";
+import { setByRender } from "../.storybook/controls";
 import preview from "../.storybook/preview";
 import { Select } from "./Select";
 
@@ -13,10 +14,7 @@ const meta = preview.meta({
     "Select.Item": Select.Item,
   },
   args: { name: "status", items: STATUSES, onValueChange: fn() },
-  argTypes: {
-    disabled: { control: "boolean" },
-    readOnly: { control: "boolean" },
-  },
+  argTypes: setByRender("children"),
   render: (args) => (
     <Select {...args}>
       <Select.Trigger aria-label="Status">

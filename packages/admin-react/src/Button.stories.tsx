@@ -11,11 +11,6 @@ const meta = preview.meta({
   argTypes: {
     icon: iconControl,
     iconTrailing: iconControl,
-    variant: {
-      control: "select",
-      options: ["default", "primary", "ghost", "muted", "danger", "danger-ghost"],
-    },
-    size: { control: "inline-radio", options: ["sm", "md", "lg"] },
     // Inherited from Base UI; docgen drops it.
     disabled: { control: "boolean" },
   },

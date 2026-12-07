@@ -29,3 +29,14 @@ export const iconControl = {
   options: Object.keys(ICONS),
   mapping: ICONS,
 } as const;
+
+/**
+ * `argTypes` for props a story's `render` sets itself: they stay listed, with no control, because
+ * editing them would change nothing on the canvas.
+ */
+export function setByRender<const K extends string>(...props: K[]) {
+  return Object.fromEntries(props.map((prop) => [prop, { control: false }])) as Record<
+    K,
+    { control: false }
+  >;
+}

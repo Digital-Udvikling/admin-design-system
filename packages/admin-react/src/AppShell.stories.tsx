@@ -1,5 +1,6 @@
 import { IconHome, IconReceipt, IconUsers } from "@tabler/icons-react";
 import { expect, fn, waitFor } from "storybook/test";
+import { setByRender } from "../.storybook/controls";
 import preview from "../.storybook/preview";
 import { AppShell } from "./AppShell";
 import { BrandTile } from "./BrandTile";
@@ -16,6 +17,7 @@ const meta = preview.meta({
     systemAccent: "light-dark(var(--color-purple-600), var(--color-purple-400))",
     onMobileDrawerOpenChange: fn(),
   },
+  argTypes: setByRender("children"),
   render: (args) => (
     <AppShell {...args} style={{ minHeight: "100vh" }}>
       <Navbar>

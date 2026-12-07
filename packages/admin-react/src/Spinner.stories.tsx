@@ -1,11 +1,11 @@
 import { expect } from "storybook/test";
+import { setByRender } from "../.storybook/controls";
 import preview from "../.storybook/preview";
 import { Spinner } from "./Spinner";
 
 const meta = preview.meta({
   title: "Components/Spinners",
   component: Spinner,
-  argTypes: { size: { control: "inline-radio", options: ["sm", "md", "lg"] } },
 });
 
 export const Default = meta.story();
@@ -23,6 +23,7 @@ export const Spinning = meta.story({
 });
 
 export const InheritsTextColor = meta.story({
+  argTypes: setByRender("size"),
   render: (args) => (
     <span style={{ color: "var(--color-danger)" }}>
       <Spinner {...args} size="sm" /> Retrying connection

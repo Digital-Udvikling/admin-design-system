@@ -8,10 +8,6 @@ const meta = preview.meta({
   component: Tabs,
   subcomponents: { "Tabs.List": Tabs.List, "Tabs.Tab": Tabs.Tab, "Tabs.Panel": Tabs.Panel },
   args: { defaultValue: "overview", onValueChange: fn() },
-  argTypes: {
-    variant: { control: "inline-radio", options: ["bordered", "boxed"] },
-    size: { control: "inline-radio", options: ["sm", "md", "lg"] },
-  },
   render: (args) => (
     <Tabs {...args}>
       <Tabs.List aria-label="Section">

@@ -17,7 +17,6 @@ const meta = preview.meta({
   title: "Getting started/React/AdminRoot",
   component: AdminRoot,
   argTypes: {
-    theme: { control: "inline-radio", options: [undefined, "light", "dark"] },
     systemAccent: { control: "text" },
   },
   render: (args) => (

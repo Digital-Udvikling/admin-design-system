@@ -18,7 +18,6 @@ const meta = preview.meta({
     label: "Email",
     description: "We'll never share your email.",
   },
-  argTypes: { disabled: { control: "boolean" } },
   render: (args) => (
     <Field {...args}>
       <Input type="email" placeholder="you@example.com" />

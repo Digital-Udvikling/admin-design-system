@@ -7,10 +7,6 @@ const meta = preview.meta({
   title: "Components/Buttons/ButtonGroup",
   component: ButtonGroup,
   args: { "aria-label": "Range" },
-  argTypes: {
-    orientation: { control: "inline-radio", options: ["horizontal", "vertical"] },
-    fullWidth: { control: "boolean" },
-  },
   render: (args) => (
     <ButtonGroup {...args}>
       <Button>Day</Button>

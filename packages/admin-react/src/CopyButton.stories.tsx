@@ -12,11 +12,6 @@ const meta = preview.meta({
   args: { value: "4005176923197", timeout: 400 },
   argTypes: {
     icon: iconControl,
-    variant: {
-      control: "select",
-      options: ["default", "primary", "ghost", "muted", "danger", "danger-ghost"],
-    },
-    size: { control: "inline-radio", options: ["sm", "md", "lg"] },
     disabled: { control: "boolean" },
   },
   // Headless Chromium denies clipboard-write without a permission grant, so stub it.

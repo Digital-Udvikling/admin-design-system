@@ -10,7 +10,6 @@ const meta = preview.meta({
   title: "Modules/Standalone page",
   component: PageCenter,
   parameters: { padded: false },
-  argTypes: { size: { control: "inline-radio", options: ["md", "lg"] } },
   render: (args) => (
     <PageCenter {...args}>
       <Card.Container render={<form method="post" action="/login" />}>

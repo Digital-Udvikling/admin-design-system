@@ -6,7 +6,6 @@ const meta = preview.meta({
   title: "Components/Timeline",
   component: Timeline,
   subcomponents: { "Timeline.Item": Timeline.Item },
-  argTypes: { orientation: { control: "inline-radio", options: ["vertical", "horizontal"] } },
   render: (args) => (
     <Timeline {...args}>
       <Timeline.Item

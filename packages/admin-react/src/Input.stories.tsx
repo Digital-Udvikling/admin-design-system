@@ -23,8 +23,6 @@ const meta = preview.meta({
   argTypes: {
     icon: iconControl,
     iconTrailing: iconControl,
-    variant: { control: "inline-radio", options: ["bordered", "ghost"] },
-    size: { control: "inline-radio", options: ["sm", "md", "lg"] },
     disabled: { control: "boolean" },
     readOnly: { control: "boolean" },
   },

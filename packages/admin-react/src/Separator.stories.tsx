@@ -5,7 +5,6 @@ import { Separator } from "./Separator";
 const meta = preview.meta({
   title: "Components/Separator",
   component: Separator,
-  argTypes: { orientation: { control: "inline-radio", options: ["horizontal", "vertical"] } },
 });
 
 export const Default = meta.story();

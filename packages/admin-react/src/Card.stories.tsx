@@ -25,10 +25,6 @@ const meta = preview.meta({
   },
   argTypes: {
     icon: iconControl,
-    variant: {
-      control: "select",
-      options: ["default", "muted", "primary", "info", "success", "warning", "danger"],
-    },
   },
 });
 

@@ -21,6 +21,7 @@
     "lint:fix": "oxlint --fix",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
+    "verify": "pnpm lint && pnpm format:check && pnpm build && pnpm generate-skill && git diff --exit-code -- skills && pnpm --filter docs check-docs -- --require-build --strict-coverage && pnpm check-types && pnpm test",
     "prepare": "husky"
   },
   "devDependencies": {

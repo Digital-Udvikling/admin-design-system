@@ -48,10 +48,11 @@ pnpm check-docs      # links, anchors, Reference classes vs CSS and props vs Rea
 pnpm generate-skill  # regenerate skills/ from the docs MDX
 pnpm render components/buttons.mdx:42   # PNG of an example: vanilla + React × light + dark (--help)
 pnpm visual-diff <base-dist> <head-dist>  # screenshot every example in two docs builds, report the changed ones (--help)
+pnpm verify          # everything CI runs, in CI's order; stops at the first failure
 pnpm clean
 ```
 
-CI runs `lint`, `format:check`, `build`, the skill drift check (`generate-skill` + `git diff --exit-code -- skills`), `check-docs --require-build --strict-coverage`, `check-types`, `test` — replicate locally before pushing.
+CI runs `lint`, `format:check`, `build`, the skill drift check (`generate-skill` + `git diff --exit-code -- skills`), `check-docs --require-build --strict-coverage`, `check-types`, `test`. `pnpm verify` is the same list: run it before pushing, and change it together with `.github/workflows/ci.yml`. Its skill drift step fails on any uncommitted change under `skills/`, so stage or commit a regenerated bundle before reading that failure as drift.
 
 ## Architecture
 
@@ -123,7 +124,9 @@ Two shapes per component:
 
 `src/test-setup.ts` wires an explicit `afterEach(cleanup)` — RTL's auto-cleanup checks for `afterEach` at module-load which vitest doesn't expose that early, so without this the DOM leaks across tests in the same file. Tests are excluded from the published build via `tsconfig.json` and `vite-plugin-dts`; `tsconfig.test.json` type-checks them as the second half of `pnpm check-types`. `css: false` in `vitest.config.ts` — visual checks belong in docs.
 
-To see a CSS or component change, run `pnpm render <page>.mdx:<line>` and read the PNG it prints. `--click <selector>` opens dialogs, menus and popovers first. `--probe <selector> --props width,color` prints computed styles for each cell, which is cheaper than reading an image when you're checking a number. The render is static apart from the clicks, so hover, focus-visible and Safari quirks still need `pnpm dev` and a browser.
+To see a CSS or component change, run `pnpm render <page>.mdx:<line>` and read the PNG it prints. `--click <selector>` opens dialogs, menus and popovers first; `--hover`, `--focus` (as the keyboard would, so `:focus-visible` applies) and `--scroll <selector>=<x>` put an element in a state, and `--width 390,720` renders a phone beside the default. `--probe <selector> --props width,color` prints computed styles for each cell, which is cheaper than reading an image when you're checking a number. Transitions are captured finished and scroll-timeline animations at their scroll position. What is left for `pnpm dev` and a browser: dragging, anything timed, and Safari and Firefox quirks, since the render is Chromium.
+
+A new example can be right at 720px and wrong on a phone or at a realistic size. Render it at `--width 390` as well, and give tables and forms rows and labels of the length real data has. `pnpm visual-diff --width 390` does the same for every example on the site.
 
 ### Docs `:::example` directive
 

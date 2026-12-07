@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { chromium } from "playwright-core";
 import { BASE_URL, bundle } from "./lib/bundle.mjs";
-import { MIME, findChrome as lookupChrome, pool } from "./lib/browser.mjs";
+import { MIME, findChrome as lookupChrome, pool, settleAnimations } from "./lib/browser.mjs";
 import {
   collectExamples,
   loadPages,
@@ -54,10 +54,19 @@ Options:
                        @tabler/icons-react, and React hooks are auto-imported
   --theme <t>          light | dark | both (default both)
   --variant <v>        vanilla | react | both (default both)
-  --width <px>         viewport width of each cell (default 720)
+  --width <px>[,<px>]  viewport width of each cell (default 720). Several widths give one
+                       PNG each, named <example>.<width>.png: 390,720 shows a phone beside
+                       the default
   --scale <n>          device scale factor (default 1)
   --click <selector>   click the first match in each cell before capture; repeatable,
                        applied in order (opens dialogs, menus, popovers)
+  --scroll <sel>=<x>[,<y>]
+                       scroll the first match to x (and y) px; repeatable. What a scroll
+                       timeline draws shows at that position
+  --focus <selector>   focus the first match as the keyboard would, so :focus-visible applies
+  --hover <selector>   leave the pointer over the first match
+                       States apply in that order, after the clicks; transitions are
+                       captured finished
   --probe <selector>   print each match's box and computed styles per cell; repeatable.
                        Class selectors also match the React side's _ao- prefix
   --props <list>       comma-separated properties for --probe
@@ -77,6 +86,9 @@ const { values: opts, positionals: refs } = parseArgs({
     width: { type: "string", default: "720" },
     scale: { type: "string", default: "1" },
     click: { type: "string", multiple: true, default: [] },
+    scroll: { type: "string", multiple: true, default: [] },
+    focus: { type: "string" },
+    hover: { type: "string" },
     probe: { type: "string", multiple: true, default: [] },
     props: { type: "string", default: "display,color,background-color,font-size" },
     out: { type: "string" },
@@ -105,10 +117,20 @@ const pick = (value, name) => {
 };
 const themes = pick(opts.theme, "theme");
 const variants = pick(opts.variant, "variant");
-const width = Number(opts.width);
+const widths = opts.width.split(",").map((w) => Number(w.trim()));
 const scale = Number(opts.scale);
-if (!(width > 0)) fail("--width must be a positive number");
+if (widths.some((w) => !(w > 0))) fail("--width takes positive numbers");
 if (!(scale > 0)) fail("--scale must be a positive number");
+const scrolls = opts.scroll.map((value) => {
+  const at = value.lastIndexOf("=");
+  const [x, y = 0] = value
+    .slice(at + 1)
+    .split(",")
+    .map(Number);
+  if (at < 1 || !Number.isFinite(x) || !Number.isFinite(y))
+    fail(`--scroll takes <selector>=<x>[,<y>], got ${value}`);
+  return { selector: value.slice(0, at), x, y };
+});
 const probeProps = opts.props
   .split(",")
   .map((p) => p.trim())
@@ -329,7 +351,7 @@ function contentExtent(frameSelector) {
  * A page reused across cells of one theme; `state` holds what it serves and
  * collects its console output.
  */
-async function openPage(browser, theme) {
+async function openPage(browser, theme, width) {
   const context = await browser.newContext({
     viewport: { width, height: 200 },
     deviceScaleFactor: scale,
@@ -347,7 +369,10 @@ async function openPage(browser, theme) {
   return { page, state };
 }
 
-async function captureCell({ page, state }, { variant, theme, html, moduleIndex, bundleJs }) {
+async function captureCell(
+  { page, state },
+  { variant, theme, html, moduleIndex, bundleJs, width },
+) {
   state.document = cellHtml({ variant, theme, html, moduleIndex });
   state.bundleJs = bundleJs;
   const messages = (state.messages = []);
@@ -372,6 +397,29 @@ async function captureCell({ page, state }, { variant, theme, html, moduleIndex,
       messages.push(`warning: --click ${selector} matched nothing clickable`);
     }
   }
+  for (const { selector, x, y } of scrolls) {
+    await page
+      .locator(widenSelector(selector))
+      .first()
+      .evaluate((el, to) => el.scrollTo(to.x, to.y), { x, y }, { timeout: 2000 })
+      .catch(() => messages.push(`warning: --scroll ${selector} matched nothing`));
+  }
+  if (opts.focus !== undefined) {
+    // A key press first: after a click, focus set by script shows no :focus-visible ring.
+    await page.keyboard.press("Shift");
+    await page
+      .locator(widenSelector(opts.focus))
+      .first()
+      .focus({ timeout: 2000 })
+      .catch(() => messages.push(`warning: --focus ${opts.focus} matched nothing focusable`));
+  }
+  if (opts.hover !== undefined) {
+    await page
+      .locator(widenSelector(opts.hover))
+      .first()
+      .hover({ timeout: 2000 })
+      .catch(() => messages.push(`warning: --hover ${opts.hover} matched nothing to hover`));
+  }
   // Size the viewport to the content; a second pass settles viewport-relative layout (centered dialogs).
   for (let pass = 0; pass < 2; pass++) {
     const { bottom } = await page.evaluate(contentExtent, FRAME_SELECTOR[variant]);
@@ -381,6 +429,8 @@ async function captureCell({ page, state }, { variant, theme, html, moduleIndex,
   if (right > width)
     messages.push(`warning: content is ${right}px wide, overflowing the ${width}px cell`);
 
+  // Before the probes, so they report what the screenshot shows and not a transition under way.
+  await settleAnimations(page);
   const probes = [];
   for (const selector of opts.probe) {
     const found = await page.evaluate(
@@ -401,12 +451,12 @@ async function captureCell({ page, state }, { variant, theme, html, moduleIndex,
     probes.push({ selector, found });
   }
 
-  const png = await page.screenshot({ animations: "disabled" });
+  const png = await page.screenshot();
   return { png, messages: [...messages], probes };
 }
 
 /** One PNG: a labelled grid, rows = themes, columns = variants. */
-async function compose(browser, label, cells) {
+async function compose(browser, label, cells, width) {
   const page = await browser.newPage({
     viewport: { width: 400, height: 200 },
     deviceScaleFactor: scale,
@@ -481,53 +531,65 @@ const bundles = new Map(
 );
 const failed = [...bundles.values()].some((b) => b.js === null);
 
-const browser = await chromium.launch({ executablePath: findChrome() });
+const browser = await chromium.launch({
+  executablePath: findChrome(),
+  // Headless Chromium reports no pointer that can hover, and hover rules sit behind
+  // `@media (hover: hover)`. Blink's values: hover type 2 is "hover", pointer type 4 is "fine".
+  args: [
+    "--blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4",
+  ],
+});
 const outDir = join(tmpdir(), "aortl-render");
 
 try {
   const cellsOf = targets.map((target) =>
     themes.flatMap((theme) => variants.map((variant) => ({ target, theme, variant }))),
   );
-  const captured = await pool(
-    cellsOf.flat().map((cell) => async (local) => {
-      const { target, variant, theme } = cell;
-      const b = bundles.get(target);
-      const present = variant === "vanilla" ? target.html !== undefined : b?.js != null;
-      if (!present) return { theme, variant };
-      local[theme] ??= await openPage(browser, theme);
-      const result = await captureCell(local[theme], {
-        variant,
-        theme,
-        html: target.html,
-        moduleIndex: b?.index,
-        bundleJs: b?.js,
-      });
-      return { theme, variant, ...result };
-    }),
-    6,
-  );
-  let offset = 0;
-  const cellGroups = targets.map((_, t) => captured.slice(offset, (offset += cellsOf[t].length)));
-  const images = await pool(
-    targets.map((target, t) => () => compose(browser, target.label, cellGroups[t])),
-    6,
-  );
-  for (const [t, target] of targets.entries()) {
-    const file =
-      opts.out !== undefined
-        ? resolve(process.env.INIT_CWD ?? process.cwd(), opts.out)
-        : join(outDir, `${target.slug}.png`);
-    mkdirSync(dirname(file), { recursive: true });
-    writeFileSync(file, images[t]);
-    console.log(`${target.label} → ${file}`);
-    for (const cell of cellGroups[t]) {
-      const tag = `  [${cell.variant} ${cell.theme}]`;
-      for (const m of new Set(cell.messages ?? [])) console.log(`${tag} ${m}`);
-      for (const { selector, found } of cell.probes ?? []) {
-        if (found.length === 0) console.log(`${tag} ${selector}: no match`);
-        found.forEach((f, i) =>
-          console.log(`${tag} ${selector}[${i}] ${f.el} ${f.box}  ${f.styles.join("; ")}`),
-        );
+  for (const width of widths) {
+    const captured = await pool(
+      cellsOf.flat().map((cell) => async (local) => {
+        const { target, variant, theme } = cell;
+        const b = bundles.get(target);
+        const present = variant === "vanilla" ? target.html !== undefined : b?.js != null;
+        if (!present) return { theme, variant };
+        local[theme] ??= await openPage(browser, theme, width);
+        const result = await captureCell(local[theme], {
+          variant,
+          theme,
+          html: target.html,
+          moduleIndex: b?.index,
+          bundleJs: b?.js,
+          width,
+        });
+        return { theme, variant, ...result };
+      }),
+      6,
+    );
+    let offset = 0;
+    const cellGroups = targets.map((_, t) => captured.slice(offset, (offset += cellsOf[t].length)));
+    const images = await pool(
+      targets.map((target, t) => () => compose(browser, target.label, cellGroups[t], width)),
+      6,
+    );
+    for (const [t, target] of targets.entries()) {
+      // One width keeps the plain name; several put the width before the extension.
+      const named =
+        opts.out !== undefined
+          ? resolve(process.env.INIT_CWD ?? process.cwd(), opts.out)
+          : join(outDir, `${target.slug}.png`);
+      const file = widths.length === 1 ? named : named.replace(/(\.png)?$/, `.${width}.png`);
+      mkdirSync(dirname(file), { recursive: true });
+      writeFileSync(file, images[t]);
+      console.log(`${target.label}${widths.length === 1 ? "" : ` at ${width}px`} → ${file}`);
+      for (const cell of cellGroups[t]) {
+        const tag = `  [${cell.variant} ${cell.theme}]`;
+        for (const m of new Set(cell.messages ?? [])) console.log(`${tag} ${m}`);
+        for (const { selector, found } of cell.probes ?? []) {
+          if (found.length === 0) console.log(`${tag} ${selector}: no match`);
+          found.forEach((f, i) =>
+            console.log(`${tag} ${selector}[${i}] ${f.el} ${f.box}  ${f.styles.join("; ")}`),
+          );
+        }
       }
     }
   }

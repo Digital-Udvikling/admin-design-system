@@ -65,14 +65,15 @@ export function examplePages(dist) {
  * the site's stored theme preset before any page script runs.
  *
  * @param {import("playwright-core").Browser} browser
+ * @param {{ width: number; height: number }} [viewport]  Defaults to `VIEWPORT`.
  * @returns {Promise<Record<string, import("playwright-core").BrowserContext>>}
  */
-export async function themeContexts(browser) {
+export async function themeContexts(browser, viewport = VIEWPORT) {
   return Object.fromEntries(
     await Promise.all(
       THEMES.map(async (theme) => {
         const context = await browser.newContext({
-          viewport: VIEWPORT,
+          viewport,
           colorScheme: theme,
           reducedMotion: "reduce",
         });

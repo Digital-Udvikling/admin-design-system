@@ -93,6 +93,19 @@ describe("Table", () => {
     expect(screen.getByTestId("t")).toHaveAdminClass("table-relaxed");
   });
 
+  it("keeps cells on one line with nowrap", () => {
+    render(
+      <Table nowrap data-testid="t">
+        <Table.Body>
+          <Table.Row>
+            <Table.Cell>Ada Lovelace</Table.Cell>
+          </Table.Row>
+        </Table.Body>
+      </Table>,
+    );
+    expect(screen.getByTestId("t")).toHaveAdminClass("table-nowrap");
+  });
+
   it("pins the first column with pinCol", () => {
     render(
       <Table pinCol data-testid="t">

@@ -36,6 +36,7 @@ The current and previous major versions of Chrome, Edge, Firefox and Safari. The
 The page still works without these:
 
 - `closedby` on `<dialog>`: Safari doesn't support it yet, so a vanilla `closedby="any"` dialog closes on Esc but not on a backdrop click. The React `Dialog` and `Drawer` handle the click themselves where the attribute is missing.
+- Scroll-driven animations (Chrome 115, Firefox 159, Safari 26) draw the edge shadows on a `table-scroll`; without them a wide table scrolls with no shadow.
 - `interpolate-size` animates accordion and sidebar group heights; without it they open without the transition.
 - `field-sizing: content` grows `textarea-autosize` with its content; without it the textarea keeps its fixed, resizable box.
 - Typed `attr()` sets an autosize textarea's minimum height from `rows`; without it the size's own minimum applies.

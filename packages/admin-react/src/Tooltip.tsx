@@ -26,17 +26,26 @@ export type TooltipSize = "sm" | "md";
 type TooltipPositionerProps = ComponentProps<typeof BaseTooltip.Positioner>;
 
 export interface TooltipPopupProps extends ComponentProps<typeof BaseTooltip.Popup> {
+  /** Popup size. */
   size?: TooltipSize;
+  /** Side of the trigger the popup opens on. */
   side?: TooltipPositionerProps["side"];
+  /** Edge of the trigger the popup lines up with. */
   align?: TooltipPositionerProps["align"];
+  /** Gap between the trigger and the popup, in px. */
   sideOffset?: TooltipPositionerProps["sideOffset"];
 }
 
 export interface TooltipProps extends Omit<TooltipRootProps, "children"> {
+  /** Popup content. */
   content: ReactNode;
+  /** Side of the trigger the popup opens on. Default `"top"`. */
   side?: TooltipPopupProps["side"];
+  /** Edge of the trigger the popup lines up with. Default `"center"`. */
   align?: TooltipPopupProps["align"];
+  /** Gap between the trigger and the popup, in px. Default `6`. */
   sideOffset?: TooltipPopupProps["sideOffset"];
+  /** Popup size. Default `"md"`. */
   size?: TooltipSize;
   /** Open delay in ms. When unset, a surrounding `Tooltip.Provider`'s `delay` applies, else 600. */
   delay?: TooltipTriggerProps["delay"];

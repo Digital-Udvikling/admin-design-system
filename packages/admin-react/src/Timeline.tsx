@@ -34,9 +34,11 @@ export interface TimelineItemProps extends Omit<ComponentProps<"li">, "title"> {
   icon?: IconProp;
   /** Marker content for the numbered variant (number or letter). Takes precedence over `icon`. */
   marker?: ReactNode;
+  /** Heading line. */
   title?: ReactNode;
   /** Timestamp line. */
   time?: ReactNode;
+  /** Body text under the title. */
   description?: ReactNode;
   /** Per-slot class overrides. `className` targets the root; these target inner slots. */
   classNames?: SlotClasses<

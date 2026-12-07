@@ -9,6 +9,7 @@ export type AvatarSize = "sm" | "md" | "lg";
 const AvatarGroupSizeContext = createContext<AvatarSize | undefined>(undefined);
 
 export interface AvatarProps extends ComponentProps<"span"> {
+  /** Image URL. The initials show when it is missing or fails to load. */
   src?: string;
   /** Alt text for the image. Defaults to `""` (decorative), for avatars beside a visible name. */
   alt?: string;

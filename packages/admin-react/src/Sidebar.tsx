@@ -10,6 +10,7 @@ export interface SidebarProps extends Omit<ComponentProps<"aside">, "onChange"> 
   collapsed?: boolean;
   /** Uncontrolled initial state. */
   defaultCollapsed?: boolean;
+  /** Fires when the sidebar collapses or expands. */
   onCollapsedChange?: (collapsed: boolean) => void;
   /** Accessible label for the mobile drawer dialog. Default: "Navigation". */
   drawerLabel?: string;
@@ -114,6 +115,7 @@ export interface SidebarCollapsibleProps extends Omit<
   open?: boolean;
   /** Uncontrolled initial open state. */
   defaultOpen?: boolean;
+  /** Fires when the group opens or closes. */
   onOpenChange?: (open: boolean) => void;
   /** Per-slot class overrides. `className` targets the root; these target inner slots. */
   classNames?: SlotClasses<"icon" | "label" | "trigger" | "panel">;
@@ -151,7 +153,9 @@ export interface SidebarSubItemProps extends ComponentProps<"a"> {
   current?: boolean;
   /** Element rendered in place of the `<a>`, such as a router link. */
   render?: RenderElement;
+  /** Leading icon. */
   icon?: IconProp;
+  /** Trailing badge. */
   badge?: ReactNode;
   /** Per-slot class overrides. `className` targets the root; these target inner slots. */
   classNames?: SlotClasses<"icon" | "label" | "badge">;

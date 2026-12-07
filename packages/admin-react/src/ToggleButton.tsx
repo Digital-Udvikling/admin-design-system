@@ -5,8 +5,11 @@ import { renderIcon, type IconProp } from "./icon";
 import { ToggleButtonBase } from "./ToggleButton.client";
 
 export interface ToggleButtonProps extends ComponentProps<typeof BaseToggle> {
+  /** Look. Default `"default"`. */
   variant?: ButtonVariant;
+  /** Control size. Default `"md"`. */
   size?: ButtonSize;
+  /** Stretches the button to its container's width and lets the label wrap. Default `false`. */
   fullWidth?: boolean;
   /** Leading icon. Pass a component (`icon={IconStar}`) or an element. */
   icon?: IconProp;

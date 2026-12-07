@@ -7,8 +7,11 @@ export type ButtonVariant = "default" | "primary" | "ghost" | "muted" | "danger"
 export type ButtonSize = "sm" | "md" | "lg";
 
 export interface ButtonProps extends ComponentProps<typeof BaseButton> {
+  /** Look. Default `"default"`. */
   variant?: ButtonVariant;
+  /** Control size. Default `"md"`. */
   size?: ButtonSize;
+  /** Stretches the button to its container's width and lets the label wrap. Default `false`. */
   fullWidth?: boolean;
   /** Shows a spinner in place of the first icon and blocks activation.
    *  Sets `aria-busy` and `aria-disabled` rather than `disabled`, so the button keeps focus. */

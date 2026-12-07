@@ -36,6 +36,7 @@ export interface DrawerProps extends Omit<DrawerContainerProps, "title" | "child
   closeLabel?: string;
   /** Per-slot class overrides. `className` targets the root; these target inner slots. */
   classNames?: SlotClasses<"header" | "title" | "close" | "description" | "body" | "footer">;
+  /** Body content. Renders as `<Drawer.Body>`. */
   children?: ReactNode;
 }
 

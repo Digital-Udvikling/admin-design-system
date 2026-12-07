@@ -25,6 +25,7 @@ export type SelectTriggerSize = "sm" | "md" | "lg";
 type BaseSelectTriggerProps = Omit<ComponentProps<typeof BaseSelect.Trigger>, "size">;
 
 export interface SelectTriggerProps extends BaseSelectTriggerProps {
+  /** Look of the trigger. */
   variant?: SelectTriggerVariant;
   /** Default `"md"`. */
   size?: SelectTriggerSize;
@@ -77,9 +78,13 @@ function SelectIcon({ className, children, ...rest }: SelectIconProps) {
 type SelectPositionerProps = ComponentProps<typeof BaseSelect.Positioner>;
 
 export interface SelectPopupProps extends ComponentProps<typeof BaseSelect.Popup> {
+  /** Side of the trigger the popup opens on. Default `"bottom"`. */
   side?: SelectPositionerProps["side"];
+  /** Edge of the trigger the popup lines up with. */
   align?: SelectPositionerProps["align"];
+  /** Gap between the trigger and the popup, in px. */
   sideOffset?: number;
+  /** Shift along the alignment axis, in px. Default `0`. */
   alignOffset?: SelectPositionerProps["alignOffset"];
 }
 

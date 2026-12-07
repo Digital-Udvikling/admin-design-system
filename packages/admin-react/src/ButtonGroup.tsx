@@ -4,6 +4,7 @@ import { cn } from "./cn";
 export type ButtonGroupOrientation = "horizontal" | "vertical";
 
 export interface ButtonGroupProps extends ComponentProps<"div"> {
+  /** Direction the buttons are laid out in. */
   orientation?: ButtonGroupOrientation;
   /** Stretch across the container. Horizontal groups split the row into
    *  equal-width buttons; vertical groups fill the container width. */

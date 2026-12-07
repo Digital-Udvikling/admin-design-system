@@ -23,6 +23,7 @@ export interface PaginationProps extends Omit<ComponentProps<"nav">, "onChange">
   page: number;
   /** Total number of pages. */
   total: number;
+  /** Fires with the page a control asks for. */
   onPageChange: (page: number) => void;
   /** Pages shown either side of `page`. Default 1. */
   siblingCount?: number;

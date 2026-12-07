@@ -10,6 +10,7 @@ export interface BrandTileProps extends ComponentProps<"span"> {
   variant?: BrandTileVariant;
   /** A `-muted` fill with a coloured glyph instead of the solid fill. */
   soft?: boolean;
+  /** Tile size. */
   size?: BrandTileSize;
   /** 1–2 letter monogram. Ignored if `icon` or `src` is provided. */
   monogram?: string;

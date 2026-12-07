@@ -52,7 +52,9 @@ function Center({ className, ...rest }: DonutCenterProps) {
 }
 
 export interface DonutProps extends Omit<ComponentProps<"div">, "color"> {
+  /** One segment per datum. */
   data: ChartDatum[];
+  /** Chart size. */
   size?: ChartSize;
   /** Ring width as a % of diameter (default "33%"). Ignored when `pie`. */
   thickness?: string;
@@ -62,6 +64,7 @@ export interface DonutProps extends Omit<ComponentProps<"div">, "color"> {
   centerLabel?: ReactNode;
   /** Render a legend from the data labels. */
   legend?: boolean;
+  /** Text-sized chart that sits in a line of text. Default `false`. */
   inline?: boolean;
 }
 

@@ -13,6 +13,7 @@ export type InputSize = "sm" | "md" | "lg";
 type BaseInputProps = Omit<ComponentProps<typeof BaseInput>, "size">;
 
 export interface InputProps extends BaseInputProps {
+  /** Look of the control: `ghost` drops the border and fill until hover. Default `"bordered"`. */
   variant?: InputVariant;
   /** Default `"md"`. Replaces the native `size` attribute (width in characters); set a width with CSS instead. */
   size?: InputSize;

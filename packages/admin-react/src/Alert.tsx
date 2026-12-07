@@ -32,6 +32,7 @@ function DismissIcon() {
 }
 
 export interface AlertProps extends Omit<ComponentProps<"div">, "title"> {
+  /** Tone. `warning` and `danger` render `role="alert"`; `info` and `success` render `role="status"`. */
   variant: AlertVariant;
   /** Tinted fill with body text in the text colour; the tone moves to the border and icon. */
   soft?: boolean;

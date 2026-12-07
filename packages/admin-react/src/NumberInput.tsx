@@ -46,7 +46,9 @@ function PlusIcon() {
 }
 
 export interface NumberInputProps extends ComponentProps<typeof NumberField.Root> {
+  /** Look of the control. */
   variant?: NumberInputVariant;
+  /** Control size. */
   size?: NumberInputSize;
   /**
    * Per-slot class overrides. `className`, `style` and `group` target the visible

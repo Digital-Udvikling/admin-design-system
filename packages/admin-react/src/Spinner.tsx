@@ -4,6 +4,7 @@ import { cn } from "./cn";
 export type SpinnerSize = "sm" | "md" | "lg";
 
 export interface SpinnerProps extends ComponentProps<"output"> {
+  /** Spinner size. */
   size?: SpinnerSize;
   /** Accessible name. Default: "Loading". */
   "aria-label"?: string;

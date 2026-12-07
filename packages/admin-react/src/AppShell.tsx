@@ -9,8 +9,11 @@ export interface AppShellProps extends ComponentProps<"div"> {
   hasSidebar?: boolean;
   /** Adds `app-shell-sticky`: the navbar sticks to the top and the sidebar sticks below it. */
   stickyHeader?: boolean;
+  /** Controlled open state of the mobile sidebar drawer. Omit for uncontrolled. */
   mobileDrawerOpen?: boolean;
+  /** Initial open state of the mobile sidebar drawer when uncontrolled. */
   defaultMobileDrawerOpen?: boolean;
+  /** Fires when the mobile sidebar drawer opens or closes. */
   onMobileDrawerOpenChange?: (open: boolean) => void;
   /**
    * CSS color applied as `--color-system-accent` to the shell root. Pair a light and
@@ -18,6 +21,7 @@ export interface AppShellProps extends ComponentProps<"div"> {
    * so the brand-tile glyph keeps its contrast in dark mode. See [Theming › System accent](https://digital-udvikling.github.io/admin-design-system/basics/theming/#system-accent).
    */
   systemAccent?: string;
+  /** The shell's regions: a `<Navbar>`, an optional `<Sidebar>` and `<AppShell.Main>`. */
   children?: ReactNode;
 }
 

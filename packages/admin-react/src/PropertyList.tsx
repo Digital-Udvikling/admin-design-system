@@ -4,6 +4,7 @@ import { PropertyListValue } from "./PropertyList.client";
 import { hasNode } from "./slot";
 
 export interface PropertyListProps extends Omit<ComponentProps<"section">, "title"> {
+  /** Alternating row backgrounds. Default `false`. */
   striped?: boolean;
   /** Tightens row height and padding for very dense panels. */
   compact?: boolean;
@@ -47,10 +48,13 @@ function PropertyListRoot({
 }
 
 export interface PropertyListItemProps extends Omit<ComponentProps<"dd">, "title" | "label"> {
+  /** The term cell. */
   label?: ReactNode;
+  /** The value cell. An empty value renders an em-dash. */
   value?: ReactNode;
   /** Right-aligns the value cell + applies `tabular-nums`. Mirrors `Table.Cell.numeric`. */
   numeric?: boolean;
+  /** Adds a copy button for the value. Default `false`. */
   copyable?: boolean;
   /** Overrides the text the copy button writes to the clipboard. */
   copyValue?: string;

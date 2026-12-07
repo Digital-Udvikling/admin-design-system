@@ -6,7 +6,9 @@ export type TableDensity = "compact" | "default" | "relaxed";
 export type TableSort = "ascending" | "descending" | "none";
 
 export interface TableProps extends ComponentProps<"table"> {
+  /** Alternating row backgrounds. Default `false`. */
   striped?: boolean;
+  /** Outer border and vertical rules between columns. Default `false`. */
   bordered?: boolean;
   /** Cell padding. Default `"default"`. */
   density?: TableDensity;
@@ -129,6 +131,7 @@ function TableHeaderCell({
 }
 
 export interface TableCellProps extends Omit<ComponentProps<"td">, "align"> {
+  /** Horizontal alignment of the cell's content. */
   align?: TableAlign;
   /** Narrow first-column gutter for row-level status icons. */
   gutter?: boolean;

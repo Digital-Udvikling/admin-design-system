@@ -16,7 +16,9 @@ export type CardVariant =
 export interface CardContainerProps extends ComponentProps<"div"> {
   /** Tinted surface + matching border. Defaults to the neutral surface. */
   variant?: CardVariant;
+  /** Stronger border. Default `false`. */
   bordered?: boolean;
+  /** Tighter body padding and gaps. Default `false`. */
   compact?: boolean;
   /** Pins direct-child header/actions and scrolls the body. Set the height yourself. */
   scroll?: boolean;
@@ -55,7 +57,9 @@ function CardContainer({
 export interface CardProps extends Omit<ComponentProps<"div">, "title"> {
   /** Tinted surface + matching border. Defaults to the neutral surface. */
   variant?: CardVariant;
+  /** Stronger border. Default `false`. */
   bordered?: boolean;
+  /** Tighter body padding and gaps. Default `false`. */
   compact?: boolean;
   /** Full-bleed media rendered as `<Card.Media>` above the body. */
   media?: ReactNode;

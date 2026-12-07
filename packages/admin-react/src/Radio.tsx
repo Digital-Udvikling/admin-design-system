@@ -26,6 +26,7 @@ export const Radio = Object.assign(RadioRoot, {
 export type RadioGroupOrientation = "horizontal" | "vertical";
 
 export interface RadioGroupProps extends ComponentProps<typeof BaseRadioGroup> {
+  /** Direction the radios are laid out in. */
   orientation?: RadioGroupOrientation;
 }
 

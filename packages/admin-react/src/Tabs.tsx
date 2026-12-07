@@ -7,8 +7,11 @@ export type TabsVariant = "bordered" | "boxed";
 export type TabsSize = "sm" | "md" | "lg";
 
 export interface TabsProps extends ComponentProps<typeof BaseTabs.Root> {
+  /** Look of the tab list: `boxed` renders a segmented control. */
   variant?: TabsVariant;
+  /** Tab size. */
   size?: TabsSize;
+  /** Adds `tabs-full-width`: a horizontal tab list spans its container. */
   fullWidth?: boolean;
   /** Let the list wrap to multiple rows instead of overflowing; each tab stays on one line. */
   wrap?: boolean;

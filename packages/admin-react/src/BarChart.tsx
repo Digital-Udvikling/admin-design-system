@@ -95,13 +95,19 @@ function Bar({ datum, value, label, color, className, style, ...rest }: BarChart
 }
 
 export interface BarChartProps extends ComponentProps<"div"> {
+  /** One bar per datum. */
   data: ChartDatum[];
   /** Override the computed max (the 100% reference). Defaults to the largest value. */
   max?: number;
+  /** Direction the bars grow in. */
   orientation?: BarChartOrientation;
+  /** Chart size. */
   size?: ChartSize;
+  /** Adds `chart-values`, which prints each bar's value. Default `false`. */
   showValues?: boolean;
+  /** Text-sized chart that sits in a line of text. Default `false`. */
   inline?: boolean;
+  /** Tone of the bars. */
   variant?: BarChartVariant;
 }
 

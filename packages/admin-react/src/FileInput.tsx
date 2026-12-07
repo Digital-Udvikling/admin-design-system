@@ -8,6 +8,7 @@ export type FileInputSize = "sm" | "md" | "lg";
 type BaseInputProps = Omit<ComponentProps<typeof BaseInput>, "size" | "type">;
 
 export interface FileInputProps extends BaseInputProps {
+  /** Look of the control. */
   variant?: FileInputVariant;
   /** Default `"md"`. */
   size?: FileInputSize;

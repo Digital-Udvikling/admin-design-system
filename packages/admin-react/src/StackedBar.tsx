@@ -53,9 +53,11 @@ function Segment({
 }
 
 export interface StackedBarProps extends Omit<ComponentProps<"div">, "color"> {
+  /** One segment per datum. */
   data: ChartDatum[];
   /** Render a legend from the data labels. */
   legend?: boolean;
+  /** Text-sized chart that sits in a line of text. Default `false`. */
   inline?: boolean;
 }
 

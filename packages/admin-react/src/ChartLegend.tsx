@@ -3,6 +3,7 @@ import { cn } from "./cn";
 import { type ChartDatum, datumTitle, mergeStyle, seriesColor } from "./chart-internal";
 
 export interface ChartLegendProps extends ComponentProps<"ul"> {
+  /** One legend entry per datum. */
   data: ChartDatum[];
 }
 

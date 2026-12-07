@@ -7,8 +7,11 @@ import type { RenderElement } from "./render";
 import { MenuItemBase, MenuPopup } from "./Menu.client";
 
 export interface MenuProps extends ComponentProps<"div"> {
+  /** Controlled open state. Omit for uncontrolled. */
   open?: boolean;
+  /** Initial open state when uncontrolled. Default `false`. */
   defaultOpen?: boolean;
+  /** Fires when the menu opens or closes. */
   onOpenChange?: (open: boolean) => void;
   /** Lock page scroll and block pointer events outside while open. Default: `false`. */
   modal?: boolean;
@@ -31,6 +34,7 @@ function MenuRoot({
 }
 
 export interface MenuTriggerProps extends Omit<ComponentProps<"button">, "className"> {
+  /** Class added to the trigger. */
   className?: string;
   /** Styles the trigger as a `<Button>` of this variant (`.btn`). Omit for the plain trigger. */
   variant?: ButtonVariant;
@@ -73,6 +77,7 @@ function MenuTrigger({
 type MenuPositionerProps = ComponentProps<typeof BaseMenu.Positioner>;
 
 export interface MenuPopupProps extends Omit<ComponentProps<"div">, "className"> {
+  /** Class added to the popup. */
   className?: string;
   /** Side of the trigger the popup opens on. Default: `"bottom"`. */
   side?: MenuPositionerProps["side"];
@@ -80,6 +85,7 @@ export interface MenuPopupProps extends Omit<ComponentProps<"div">, "className">
   align?: MenuPositionerProps["align"];
   /** Gap between trigger and popup, in px. Default: `4`. */
   sideOffset?: number;
+  /** Shift along the alignment axis, in px. */
   alignOffset?: MenuPositionerProps["alignOffset"];
 }
 
@@ -101,17 +107,26 @@ export type MenuItemAsButton = Omit<
   MenuItemExtras & {
     href?: undefined;
     render?: undefined;
+    /** Class added to the item. */
     className?: string;
+    /** Fires when the item is activated. */
     onClick?: (event: MouseEvent<HTMLElement>) => void;
     /** Controlled checked state; makes the item checkable (`menuitemcheckbox`) with a leading check. */
     checked?: boolean;
+    /** Initial checked state when uncontrolled; makes the item checkable. */
     defaultChecked?: boolean;
+    /** Fires when a checkable item is toggled. */
     onCheckedChange?: (checked: boolean) => void;
   };
 
 /** A link item: set `href`, or `render` for a router link. */
 export type MenuItemAsLink = Omit<ComponentProps<"a">, "className"> &
-  MenuItemExtras & { href?: string; render?: RenderElement; className?: string };
+  MenuItemExtras & {
+    href?: string;
+    /** Element rendered in place of the `<a>`, such as a router link. */
+    render?: RenderElement;
+    className?: string;
+  };
 
 export type MenuItemProps = MenuItemAsButton | MenuItemAsLink;
 
@@ -159,8 +174,11 @@ function MenuItem({ icon, ...rest }: MenuItemProps) {
 }
 
 export type MenuRadioGroupProps = Omit<ComponentProps<"div">, "defaultValue" | "className"> & {
+  /** Class added to the group. */
   className?: string;
+  /** Controlled value of the checked item. */
   value?: string;
+  /** Value of the initially checked item when uncontrolled. */
   defaultValue?: string;
   /** Called with the picked item's `value`. */
   onValueChange?: (value: string) => void;
@@ -178,6 +196,7 @@ function MenuRadioGroup({ className, ...rest }: MenuRadioGroupProps) {
 }
 
 export type MenuRadioItemProps = Omit<ComponentProps<"button">, "value" | "className"> & {
+  /** Class added to the item. */
   className?: string;
   /** Value reported to the enclosing `Menu.RadioGroup`. */
   value: string;

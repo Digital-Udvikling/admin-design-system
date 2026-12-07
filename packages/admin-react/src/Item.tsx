@@ -8,7 +8,9 @@ export type ItemVariant = "default" | "bordered" | "muted";
 export type ItemSize = "sm" | "md" | "lg";
 
 export interface ItemContainerProps extends ComponentProps<"div"> {
+  /** Surface: `bordered` adds a border, `muted` a muted fill. Default `"default"`. */
   variant?: ItemVariant;
+  /** Row size. Default `"md"`. */
   size?: ItemSize;
   /** Stretch the title's `<a>` (or an `<a>` content column) over the row; actions stay clickable above it. */
   asLink?: boolean;

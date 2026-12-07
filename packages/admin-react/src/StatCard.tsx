@@ -37,7 +37,9 @@ export interface StatCardProps extends ComponentProps<"div"> {
   classNames?: SlotClasses<"label" | "value" | "trend" | "detail">;
   /** Leading icon in the label row. */
   icon?: IconProp;
+  /** Tighter body padding and gaps, as on `<Card>`. Default `false`. */
   compact?: boolean;
+  /** Stronger border, as on `<Card>`. Default `false`. */
   bordered?: boolean;
 }
 

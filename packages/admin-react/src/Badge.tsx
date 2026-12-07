@@ -26,7 +26,9 @@ function RemoveIcon() {
 }
 
 export interface BadgeProps extends ComponentProps<"span"> {
+  /** Tone. */
   variant?: BadgeVariant;
+  /** Badge size. */
   size?: BadgeSize;
   /** Leading icon. */
   icon?: IconProp;

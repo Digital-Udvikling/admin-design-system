@@ -6,6 +6,7 @@ export type TextareaVariant = "bordered" | "ghost";
 export type TextareaSize = "sm" | "md" | "lg";
 
 export interface TextareaProps extends Omit<ComponentProps<"textarea">, "size"> {
+  /** Look of the control. */
   variant?: TextareaVariant;
   /** Default `"md"`. */
   size?: TextareaSize;

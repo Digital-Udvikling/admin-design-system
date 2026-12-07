@@ -22,6 +22,7 @@ export type ComboboxControlVariant = "bordered" | "ghost";
 export type ComboboxControlSize = "sm" | "md" | "lg";
 
 export interface ComboboxControlProps extends ComponentProps<typeof BaseCombobox.InputGroup> {
+  /** Look of the control. */
   variant?: ComboboxControlVariant;
   /** Default `"md"`. */
   size?: ComboboxControlSize;
@@ -136,9 +137,13 @@ function ComboboxChipRemove({
 type ComboboxPositionerProps = ComponentProps<typeof BaseCombobox.Positioner>;
 
 export interface ComboboxPopupProps extends ComponentProps<typeof BaseCombobox.Popup> {
+  /** Side of the anchor the popup opens on. Default `"bottom"`. */
   side?: ComboboxPositionerProps["side"];
+  /** Edge of the anchor the popup lines up with. */
   align?: ComboboxPositionerProps["align"];
+  /** Gap between the anchor and the popup, in px. */
   sideOffset?: number;
+  /** Shift along the alignment axis, in px. Default `0`. */
   alignOffset?: ComboboxPositionerProps["alignOffset"];
 }
 

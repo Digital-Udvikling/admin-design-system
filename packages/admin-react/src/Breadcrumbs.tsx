@@ -33,7 +33,9 @@ function BreadcrumbsRoot({
 
 type BreadcrumbItemAsLink = ComponentProps<"a"> & {
   href: string;
+  /** Marks the current page: sets `aria-current="page"`. Default `false`. */
   current?: boolean;
+  /** Leading icon. */
   icon?: IconProp;
   render?: undefined;
 };

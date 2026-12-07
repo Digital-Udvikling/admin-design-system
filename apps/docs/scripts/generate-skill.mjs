@@ -2,7 +2,16 @@
 // Generate skills/admin-design-system/ from apps/docs/src/content/docs/**/*.mdx.
 // Output is committed; CI verifies it via `git diff --exit-code -- skills`.
 
-import { mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
+import {
+  cpSync,
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  statSync,
+  writeFileSync,
+} from "node:fs";
 import { dirname, join, posix, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { CALLOUT_LABELS } from "../src/components/callout-labels.mjs";
@@ -13,6 +22,8 @@ const REPO_ROOT = join(SCRIPT_DIR, "..", "..", "..");
 const SKILL_DIR = join(REPO_ROOT, "skills", "admin-design-system");
 const REF_DIR = join(SKILL_DIR, "references");
 const HEADER_FILE = join(SCRIPT_DIR, "skill-header.md");
+// Scripts a consumer runs from the installed skill; copied as they are into `scripts/`.
+const ASSETS_DIR = join(SCRIPT_DIR, "skill-assets");
 
 const TOP_LEVEL_ORDER = ["getting-started", "basics", "components", "patterns", "modules"];
 const GROUP_TITLES = {
@@ -434,6 +445,7 @@ function main() {
   // Wipe and recreate the output tree so deletions in the docs propagate.
   rmSync(SKILL_DIR, { recursive: true, force: true });
   mkdirSync(REF_DIR, { recursive: true });
+  if (existsSync(ASSETS_DIR)) cpSync(ASSETS_DIR, join(SKILL_DIR, "scripts"), { recursive: true });
 
   const mdxFiles = listMdx(DOCS_DIR);
 

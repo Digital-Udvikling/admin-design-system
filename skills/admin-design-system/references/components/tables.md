@@ -11,6 +11,7 @@
   - [Modifiers](#modifiers)
   - [Sticky header](#sticky-header)
   - [Pinned column](#pinned-column)
+  - [Wide table](#wide-table)
   - [Cell alignment](#cell-alignment)
   - [Status gutter](#status-gutter)
   - [Row selection](#row-selection)
@@ -620,6 +621,78 @@ A row that a fragment link or `scrollIntoView()` scrolls to stops below the stic
 </Table.Scroll>
 ```
 
+### Wide table
+
+An auto-layout table that is too wide for its container first narrows its text columns to their longest word, and only then overflows. `table-nowrap` keeps every cell on one line, so the scroll region takes the overflow. The region shows a shadow on each side that has more to scroll to.
+
+**Example**
+
+```html
+<section class="table-scroll" tabindex="0" aria-label="Installers" style="max-width: 420px">
+  <table class="table table-nowrap">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Skills</th>
+        <th data-align="end">Postcodes</th>
+        <th>Joined</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Ada Lovelace</td>
+        <td>ada@example.com</td>
+        <td>Heat pumps, gas fittings</td>
+        <td class="table-cell-numeric">151</td>
+        <td>2 April 2021</td>
+      </tr>
+      <tr>
+        <td>Grace Hopper</td>
+        <td>grace@example.com</td>
+        <td>Mixer taps</td>
+        <td class="table-cell-numeric">98</td>
+        <td>18 November 2020</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+```
+
+```tsx
+<Table.Scroll aria-label="Installers" style={{ maxWidth: 420 }}>
+  <Table nowrap>
+    <Table.Head>
+      <Table.Row>
+        <Table.HeaderCell>Name</Table.HeaderCell>
+        <Table.HeaderCell>Email</Table.HeaderCell>
+        <Table.HeaderCell>Skills</Table.HeaderCell>
+        <Table.HeaderCell align="end">Postcodes</Table.HeaderCell>
+        <Table.HeaderCell>Joined</Table.HeaderCell>
+      </Table.Row>
+    </Table.Head>
+    <Table.Body>
+      <Table.Row>
+        <Table.Cell>Ada Lovelace</Table.Cell>
+        <Table.Cell>ada@example.com</Table.Cell>
+        <Table.Cell>Heat pumps, gas fittings</Table.Cell>
+        <Table.Cell numeric>151</Table.Cell>
+        <Table.Cell>2 April 2021</Table.Cell>
+      </Table.Row>
+      <Table.Row>
+        <Table.Cell>Grace Hopper</Table.Cell>
+        <Table.Cell>grace@example.com</Table.Cell>
+        <Table.Cell>Mixer taps</Table.Cell>
+        <Table.Cell numeric>98</Table.Cell>
+        <Table.Cell>18 November 2020</Table.Cell>
+      </Table.Row>
+    </Table.Body>
+  </Table>
+</Table.Scroll>
+```
+
+A cell that holds running text can wrap again with `whitespace-normal` and a minimum width of its own.
+
 ### Cell alignment
 
 **Example**
@@ -1182,6 +1255,7 @@ Put a [Checkbox](forms/checkboxes.md) in the first cell. Wire the select-all hea
 | `Table`                          | `density`  | `"compact" \| "default" \| "relaxed"`   | `"default"` |
 | `Table`                          | `sticky`   | `boolean`                               | `false`     |
 | `Table`                          | `pinCol`   | `boolean`                               | `false`     |
+| `Table`                          | `nowrap`   | `boolean`                               | `false`     |
 | `Table.Row`                      | `selected` | `boolean`                               | `false`     |
 | `Table.Row`                      | `asLink`   | `boolean`                               | `false`     |
 | `Table.Cell`, `Table.HeaderCell` | `align`    | `"start" \| "center" \| "end"`          | `"start"`   |
@@ -1197,25 +1271,26 @@ Plus each element's native attributes. `Table` takes no `classNames` — every p
 
 ### Vanilla
 
-| Class / var          | Effect                                                                                                                  |
-| -------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| `table`              | Full width, `text-sm`, collapsed borders; cells get `0.75rem`/`0.375rem` padding and a bottom divider (~32px rows)      |
-| `table-striped`      | Tints even `<tbody>` rows                                                                                               |
-| `table-bordered`     | Border around the table and between columns                                                                             |
-| `table-compact`      | `0.5rem`/`0.25rem` padding, `text-xs`                                                                                   |
-| `table-relaxed`      | `1rem`/`0.75rem` padding                                                                                                |
-| `table-sticky`       | Pins `<thead>` cells to the top of the scroll region; body and footer rows scroll into view below them                  |
-| `table-pin-col`      | Pins the first cell of every row against horizontal scroll, with a divider on its edge                                  |
-| `table-header-cell`  | Header styling for a cell outside `<thead>`                                                                             |
-| `table-cell`         | Cell styling for markup that isn't a real `<td>`                                                                        |
-| `table-cell-numeric` | Right-aligns, uses tabular figures and doesn't wrap                                                                     |
-| `table-cell-gutter`  | `1.5rem` centered status column with muted text — colour the icon yourself when status carries meaning                  |
-| `table-cell-actions` | Trailing row-actions column: shrinks to its controls, right-aligned, no block padding                                   |
-| `table-empty`        | Centered muted message cell; set `colspan` to the column count                                                          |
-| `table-row-link`     | Row-filling hit area taken from the row's first `<a>`                                                                   |
-| `table-sort`         | Text button for a sortable header; its indicator follows the cell's `aria-sort`                                         |
-| `table-scroll`       | Scroll region for wide tables; the scrolling ancestor `table-sticky` and `table-pin-col` need                           |
-| `--surface-current`  | Fill painted under the pinned column and sticky header; containers such as `card` set it. Defaults to `--color-surface` |
+| Class / var          | Effect                                                                                                                                                      |
+| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `table`              | Full width, `text-sm`, collapsed borders; cells get `0.75rem`/`0.375rem` padding and a bottom divider (~32px rows)                                          |
+| `table-striped`      | Tints even `<tbody>` rows                                                                                                                                   |
+| `table-bordered`     | Border around the table and between columns                                                                                                                 |
+| `table-compact`      | `0.5rem`/`0.25rem` padding, `text-xs`                                                                                                                       |
+| `table-relaxed`      | `1rem`/`0.75rem` padding                                                                                                                                    |
+| `table-sticky`       | Pins `<thead>` cells to the top of the scroll region; body and footer rows scroll into view below them                                                      |
+| `table-pin-col`      | Pins the first cell of every row against horizontal scroll, with a divider on its edge                                                                      |
+| `table-nowrap`       | Keeps every cell on one line, so a table too wide for its `table-scroll` overflows instead of narrowing its text                                            |
+| `table-header-cell`  | Header styling for a cell outside `<thead>`                                                                                                                 |
+| `table-cell`         | Cell styling for markup that isn't a real `<td>`                                                                                                            |
+| `table-cell-numeric` | Right-aligns, uses tabular figures and doesn't wrap                                                                                                         |
+| `table-cell-gutter`  | `1.5rem` centered status column with muted text — colour the icon yourself when status carries meaning                                                      |
+| `table-cell-actions` | Trailing row-actions column: shrinks to its controls, right-aligned, no block padding                                                                       |
+| `table-empty`        | Centered muted message cell; set `colspan` to the column count                                                                                              |
+| `table-row-link`     | Row-filling hit area taken from the row's first `<a>`, which is set in medium weight                                                                        |
+| `table-sort`         | Text button for a sortable header; its indicator follows the cell's `aria-sort`                                                                             |
+| `table-scroll`       | Scroll region for wide tables, with a shadow on each inline edge that has more to scroll to; the scrolling ancestor `table-sticky` and `table-pin-col` need |
+| `--surface-current`  | Fill painted under the pinned column and sticky header; containers such as `card` set it. Defaults to `--color-surface`                                     |
 
 Modifiers compose — `striped` with `sticky` with `relaxed` is fine.
 

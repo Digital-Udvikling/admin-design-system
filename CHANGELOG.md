@@ -7,10 +7,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Added
 
 - `app-shell-sticky` / `<AppShell stickyHeader>` keeps the navbar in view; the sidebar sticks below it at `--app-shell-header-height`. (both)
+- `table-nowrap` / `<Table nowrap>` keeps cells on one line, so a wide table overflows its `table-scroll` instead of narrowing its text. (both)
+- A `table-scroll` shows a shadow on each inline edge that has more to scroll to. (css)
 
 ### Changed
 
-- Visual refresh: light-mode sidebar and navbar hover sits halfway between the background and the current item. (css)
+- Visual refresh: light-mode sidebar and navbar hover sits halfway between the background and the current item; the link of a `table-row-link` row is medium weight. (css)
 
 ### Fixed
 

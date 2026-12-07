@@ -17,6 +17,8 @@ export interface TableProps extends ComponentProps<"table"> {
    * Put an `asLink` row's link in a later column; the pinned cell stays outside the row's hit area.
    */
   pinCol?: boolean;
+  /** Keeps every cell on one line, so a wide table overflows its `Table.Scroll` instead of squeezing its text. */
+  nowrap?: boolean;
 }
 
 function TableRoot({
@@ -25,6 +27,7 @@ function TableRoot({
   density = "default",
   sticky,
   pinCol,
+  nowrap,
   className,
   ...rest
 }: TableProps) {
@@ -39,6 +42,7 @@ function TableRoot({
           density === "relaxed" && "table-relaxed",
           sticky && "table-sticky",
           pinCol && "table-pin-col",
+          nowrap && "table-nowrap",
         ],
         className,
       )}

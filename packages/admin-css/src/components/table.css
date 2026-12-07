@@ -1,3 +1,16 @@
+/* How far a table-scroll is from each inline edge, 0 at the edge and 1 away from it. A scroll
+   timeline drives them; registered so they interpolate. */
+@property --_table-scroll-start {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+@property --_table-scroll-end {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
 @layer components {
   .table {
     @apply w-full text-sm text-text border-collapse;
@@ -223,6 +236,11 @@
     position: relative;
     z-index: 1;
   }
+  /* The link is the row's title: one weight up, as a row header is. */
+  .table-row-link
+    a:not(.table-row-link :is(a, :has(a)) ~ a, .table-row-link :is(a, :has(a)) ~ * a) {
+    @apply font-medium;
+  }
   /* Keyboard focus on the row link rings the row through its overlay. */
   .table-row-link
     a:not(
@@ -310,10 +328,80 @@
       inset 0 -1px 0 var(--color-border-strong);
   }
 
+  /* Every cell on one line. Without it an auto-layout table that is too wide first squeezes its
+     text columns down to their longest word, and only then overflows its table-scroll. */
+  .table-nowrap :where(th, td) {
+    @apply whitespace-nowrap;
+  }
+
   /* Opt-in scroll region for wide tables, table-sticky and table-pin-col. The
      table adds none itself: it would break compositions like <details><table>. */
   .table-scroll {
     @apply max-w-full overflow-auto overscroll-x-contain;
+    /* A shadow on each inline edge that has more to scroll to: two gradients in the region's own
+       background, which stays put while the table scrolls over it. Cells paint above it, so a
+       pinned column covers its side. A region that does not overflow has no active scroll
+       timeline, and both numbers stay 0. */
+    --_table-scroll-shadow: color-mix(in oklab, var(--color-text) 14%, transparent);
+    --_table-scroll-at-start: var(--_table-scroll-start);
+    --_table-scroll-at-end: var(--_table-scroll-end);
+    background-image:
+      linear-gradient(
+        to right,
+        color-mix(
+          in oklab,
+          var(--_table-scroll-shadow) calc(var(--_table-scroll-at-start) * 100%),
+          transparent
+        ),
+        transparent
+      ),
+      linear-gradient(
+        to left,
+        color-mix(
+          in oklab,
+          var(--_table-scroll-shadow) calc(var(--_table-scroll-at-end) * 100%),
+          transparent
+        ),
+        transparent
+      );
+    background-repeat: no-repeat;
+    background-size: 0.75rem 100%;
+    background-position: left, right;
+  }
+  /* Guarded: without a scroll timeline the two animations would run on time, end at once and
+     leave the start shadow on every region. Longhands: a minifier that folds them into the
+     `animation` shorthand writes a declaration that no longer follows the scroll position. */
+  @supports (animation-timeline: scroll()) {
+    .table-scroll {
+      animation-name: table-scroll-start, table-scroll-end;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: scroll(self inline);
+      animation-range:
+        0 1rem,
+        calc(100% - 1rem) 100%;
+    }
+  }
+  /* The timeline runs from the inline start, which is the right-hand edge here. */
+  .table-scroll:dir(rtl) {
+    --_table-scroll-at-start: var(--_table-scroll-end);
+    --_table-scroll-at-end: var(--_table-scroll-start);
+  }
+  @keyframes table-scroll-start {
+    from {
+      --_table-scroll-start: 0;
+    }
+    to {
+      --_table-scroll-start: 1;
+    }
+  }
+  @keyframes table-scroll-end {
+    from {
+      --_table-scroll-end: 1;
+    }
+    to {
+      --_table-scroll-end: 0;
+    }
   }
 
   /* Sortable header: a text button in the header's type; the indicator follows

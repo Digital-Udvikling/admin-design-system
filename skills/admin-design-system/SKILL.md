@@ -148,7 +148,7 @@ Three pure-CSS, JS-free primitives — `<BarChart>`, `<StackedBar>`, `<Donut>` (
 
 In a consumer repo you use the system; changing it is a separate task in a checkout of [`Digital-Udvikling/admin-design-system`](https://github.com/Digital-Udvikling/admin-design-system).
 
-1. Re-check the index and the component's Reference table: most gaps are a prop, a `.Container`, or a composition. Check the Patterns pages for layouts like empty states, section headers, master-detail, confirmations and flash messages.
+1. Re-check the index and the component's Reference table: most gaps are a prop, a `.Container`, or a composition. Check the Patterns pages for layouts like empty states, section headers, master-detail, form pages, change histories, confirmations and flash messages.
 2. Prefer composition: a prop, `className` / `classNames`, `.Container`, `render` onto your own element (a router link), or in vanilla a documented class on your own element.
 3. Otherwise write the smallest local workaround, either a stand-in built from system primitives and semantic tokens or a narrow override of one system class, and mark it with a comment in the file's own syntax:
    `aortl-gap: <component> — <what the system can't express> — #<issue> | unreported`
@@ -237,10 +237,12 @@ Read references **on demand** — do not pre-load. The index below lists every a
 
 ### Patterns
 
+- [Change history](references/patterns/change-history.md) — Show who changed which values of a record, and when.
 - [Confirm before submit](references/patterns/confirm.md) — Ask before a destructive action runs.
 - [Empty, loading and error states](references/patterns/states.md) — Fill a panel or table while its data is missing.
 - [Filter menu](references/patterns/filter-menu.md) — Filter a list by several values of one field.
 - [Flash messages](references/patterns/flash-messages.md) — Report the result of an action after it runs.
+- [Form page](references/patterns/form-page.md) — Lay out a page that creates or edits one record.
 - [Master-detail](references/patterns/master-detail.md) — Pick a row and show its record beside the list.
 - [Page header](references/patterns/page-header.md) — Title a page with its trail, summary and actions.
 - [Section header](references/patterns/section-header.md) — Title a list or table with a count and actions.

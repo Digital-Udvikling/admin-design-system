@@ -6,6 +6,7 @@
 
 - [Examples](#examples)
   - [Above a table](#above-a-table)
+  - [With a description](#with-a-description)
   - [Above a list](#above-a-list)
   - [Inside a card](#inside-a-card)
 - [Built from](#built-from)
@@ -97,6 +98,83 @@
   </Table>
 </section>
 ```
+
+### With a description
+
+**Example**
+
+```html
+<section class="flex w-full flex-col gap-3">
+  <div class="flex flex-wrap items-start justify-between gap-3">
+    <div class="flex flex-col gap-2">
+      <div class="flex items-center gap-2">
+        <h2>Portal logins</h2>
+        <span class="badge">2</span>
+      </div>
+      <p class="text-text-muted">Accounts the supplier's office staff sign in with.</p>
+    </div>
+    <button class="btn btn-primary btn-sm" type="button">
+      <i class="ti ti-plus" aria-hidden="true"></i>
+      New login
+    </button>
+  </div>
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Ada Lovelace</td>
+        <td>ada@example.com</td>
+      </tr>
+      <tr>
+        <td>Grace Hopper</td>
+        <td>grace@example.com</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+```
+
+```tsx
+<section className="flex w-full flex-col gap-3">
+  <div className="flex flex-wrap items-start justify-between gap-3">
+    <div className="flex flex-col gap-2">
+      <div className="flex items-center gap-2">
+        <h2>Portal logins</h2>
+        <Badge>2</Badge>
+      </div>
+      <p className="text-text-muted">Accounts the supplier's office staff sign in with.</p>
+    </div>
+    <Button variant="primary" size="sm" icon={IconPlus}>
+      New login
+    </Button>
+  </div>
+  <Table>
+    <Table.Head>
+      <Table.Row>
+        <Table.HeaderCell>Name</Table.HeaderCell>
+        <Table.HeaderCell>Email</Table.HeaderCell>
+      </Table.Row>
+    </Table.Head>
+    <Table.Body>
+      <Table.Row>
+        <Table.Cell>Ada Lovelace</Table.Cell>
+        <Table.Cell>ada@example.com</Table.Cell>
+      </Table.Row>
+      <Table.Row>
+        <Table.Cell>Grace Hopper</Table.Cell>
+        <Table.Cell>grace@example.com</Table.Cell>
+      </Table.Row>
+    </Table.Body>
+  </Table>
+</section>
+```
+
+`items-start` keeps the action on the title's line, as in the [page header](page-header.md).
 
 ### Above a list
 

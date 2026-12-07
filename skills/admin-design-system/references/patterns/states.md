@@ -8,6 +8,7 @@
   - [Empty panel](#empty-panel)
   - [Empty table](#empty-table)
   - [Empty page](#empty-page)
+  - [Page not found](#page-not-found)
   - [Loading panel](#loading-panel)
   - [Loading table](#loading-table)
   - [Loading page](#loading-page)
@@ -113,6 +114,34 @@ For a page whose whole subject is empty, centre the message in the content area.
   </p>
   <Button variant="primary" size="sm" icon={IconPlus}>
     New purchase order
+  </Button>
+</div>
+```
+
+### Page not found
+
+For a signed-in user, show a missing page inside the app shell, so the navigation stays. Outside a login, use the [standalone error page](../modules/standalone-page.md#error-page).
+
+**Example**
+
+```html
+<div class="flex w-full flex-col items-center gap-2 py-12 text-center">
+  <i class="ti ti-file-unknown text-2xl text-text-muted" aria-hidden="true"></i>
+  <h1 class="text-base font-semibold">Page not found</h1>
+  <p class="max-w-sm text-sm text-text-muted">The page has moved, or the link is out of date.</p>
+  <a class="btn btn-primary btn-sm" href="#">Back to the dashboard</a>
+</div>
+```
+
+```tsx
+<div className="flex w-full flex-col items-center gap-2 py-12 text-center">
+  <IconFileUnknown size="1em" className="text-2xl text-text-muted" aria-hidden />
+  <h1 className="text-base font-semibold">Page not found</h1>
+  <p className="max-w-sm text-sm text-text-muted">
+    The page has moved, or the link is out of date.
+  </p>
+  <Button variant="primary" size="sm" render={<a href="#" />} nativeButton={false}>
+    Back to the dashboard
   </Button>
 </div>
 ```

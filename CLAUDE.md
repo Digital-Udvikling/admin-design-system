@@ -129,6 +129,8 @@ Two shapes per component:
 
 To see a CSS or component change, run `pnpm render <page>.mdx:<line>` and read the PNG it prints. `--click <selector>` opens dialogs, menus and popovers first; `--hover`, `--focus` (as the keyboard would, so `:focus-visible` applies) and `--scroll <selector>=<x>` put an element in a state, and `--width 390,720` renders a phone beside the default. `--probe <selector> --props width,color` prints computed styles for each cell, which is cheaper than reading an image when you're checking a number. Transitions are captured finished and scroll-timeline animations at their scroll position. What is left for `pnpm dev` and a browser: dragging, anything timed, and Safari and Firefox quirks, since the render is Chromium.
 
+A render is a one-off look. A computed style, focus order or layout that has to keep holding in React goes in a story's play function, which CI runs (see [Stories](#stories)). Stories are React only, so the vanilla side has `pnpm render` and `pnpm visual-diff` and nothing else. A happy-dom test that stubs what a browser does is a candidate to become a story, unless the stub is the point: a platform Chromium isn't, or a fallback for an API Chromium has.
+
 A change made because a consumer's page looked wrong is not checked until the build has been put under that page: `apps/docs/src/content/docs/contributing/trying-in-a-consumer.mdx` has the steps.
 
 A new example can be right at 720px and wrong on a phone or at a realistic size. Render it at `--width 390` as well, and give tables and forms rows and labels of the length real data has. `pnpm visual-diff --width 390` does the same for every example on the site.

@@ -65,6 +65,8 @@ pnpm render --html '<span class="badge">New</span>' --tsx '<Badge>New</Badge>'
 
 Cells mirror the docs preview frame. React renders client-side from admin-react source; both sides load `admin.utilities.css`, so a utility missing from that bundle shows up unstyled. `pnpm render --help` lists every option.
 
+A render is a one-off look. A computed style, focus order or layout that has to keep holding in React goes in a story's play function, which CI runs: see [Stories](./adding-a-component/#stories). Stories are React only, so the vanilla side is checked by `pnpm render` and `pnpm visual-diff`.
+
 ## Visual diff
 
 `pnpm visual-diff` screenshots every example preview (vanilla and React, light and dark) in two docs builds and compares them pixel by pixel. It lists the changed, added and removed examples by `file.mdx:line` and writes before, after and diff PNGs of each changed cell. Build the docs on each side and pass both `dist` directories:

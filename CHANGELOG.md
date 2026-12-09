@@ -11,6 +11,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - A `table-scroll` shows a shadow on each inline edge that has more to scroll to. (css)
 - `table-fixed` / `<Table fixed>` keeps column widths whatever the rows hold; in a `table-scroll` it scrolls below `--table-min-width`. (both)
 - `table-description` / `<Table.Description>` puts a muted second line in a cell. (both)
+- `table-sticky-start` / `<Table stickyStart>` keeps the first column in view on the row's background, with a shadow once content scrolls under it. (both)
+- `table-matrix` / `<Table matrix>` aligns header cells to the bottom and wraps them between words, never inside one. (both)
+- `indicator-icon` (`-success`, `-warning`, `-danger`, `-info`) / `<StatusIcon>` sets a status glyph centred on its text's capitals. (both)
 - `table-list` / `<Table.List>` lists values in a cell one per line, optionally with an `indicator-dot` whose wrapped lines start under the words; `table-list-indent` / `indent` lines up the items without one. (both)
 - `indicator-status` / `<StatusDot>` with children: a dot and words whose wrapped lines start under the first word. (both)
 - `property-list-description` / `<PropertyList.Description>` puts a muted second line under a property value. (both)
@@ -21,6 +24,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - Visual refresh: light-mode sidebar and navbar hover sits halfway between the background and the current item; the link of a `table-row-link` row is medium weight. (css)
 - Success colours (`--color-success*`, `--color-dot-success`) are a clear green from a new `--color-emerald-*` ramp; `green-*` and `category-green` are unchanged. (css)
+
+### Deprecated
+
+- `table-pin-col` / `<Table pinCol>`: use `table-sticky-start` / `<Table stickyStart>`, which renders the same column. (both)
 
 ### Fixed
 

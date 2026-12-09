@@ -10,6 +10,7 @@
   - [Status dot](#status-dot)
   - [Standalone status dot](#standalone-status-dot)
   - [Status that wraps](#status-that-wraps)
+  - [Status icon](#status-icon)
   - [Placements](#placements)
   - [Multiple items](#multiple-items)
 - [Reference](#reference)
@@ -216,6 +217,57 @@ Where the words can wrap (a narrow column, a phone), wrap the dot and the words 
 
 In a [`table-list`](tables.md#list-in-a-cell), an item that leads with a dot hangs it without the wrapper.
 
+### Status icon
+
+`indicator-icon` on an icon sets it at `1.125rem` and centres it on the cap height of the text beside it, as a standalone dot is. Use it where a glyph tells the states apart better than a colour, as in a [matrix](tables.md#matrix). On its own the icon carries the status: give it `role="img"`, the words as `aria-label`, and the same words as `title` for a pointer. Beside its words it is decorative and takes `aria-hidden`.
+
+**Example**
+
+```html
+<p>
+  <i
+    class="ti ti-circle-check indicator-icon indicator-icon-success"
+    role="img"
+    aria-label="Valid"
+    title="Valid"
+  ></i>
+  <i
+    class="ti ti-alert-triangle indicator-icon indicator-icon-warning"
+    role="img"
+    aria-label="Expires soon"
+    title="Expires soon"
+  ></i>
+  <i
+    class="ti ti-circle-x indicator-icon indicator-icon-danger"
+    role="img"
+    aria-label="Expired"
+    title="Expired"
+  ></i>
+  <i
+    class="ti ti-info-circle indicator-icon indicator-icon-info"
+    role="img"
+    aria-label="Under review"
+    title="Under review"
+  ></i>
+  <i
+    class="ti ti-clock indicator-icon"
+    role="img"
+    aria-label="Awaiting review"
+    title="Awaiting review"
+  ></i>
+</p>
+```
+
+```tsx
+<p>
+  <StatusIcon icon={IconCircleCheck} variant="success" label="Valid" />
+  <StatusIcon icon={IconAlertTriangle} variant="warning" label="Expires soon" />
+  <StatusIcon icon={IconCircleX} variant="danger" label="Expired" />
+  <StatusIcon icon={IconInfoCircle} variant="info" label="Under review" />
+  <StatusIcon icon={IconClock} label="Awaiting review" />
+</p>
+```
+
 ### Placements
 
 **Example**
@@ -353,6 +405,18 @@ A standalone `indicator-dot`. With `aria-label` it renders `role="status"`, like
 
 Plus native `<span>` attributes.
 
+#### StatusIcon
+
+| Prop      | Type                                                        | Default     |
+| --------- | ----------------------------------------------------------- | ----------- |
+| `icon`    | [`IconProp`](../basics/conventions.md#icons)               | —           |
+| `variant` | `"neutral" \| "info" \| "success" \| "warning" \| "danger"` | `"neutral"` |
+| `label`   | `string`                                                    | —           |
+
+An `indicator-icon` around the icon. With `label` it renders `role="img"` with the words as `aria-label` and `title`. Without one it is `aria-hidden`, and adjacent text must carry the status.
+
+Plus native `<span>` attributes.
+
 ### Vanilla
 
 | Class / var                                                                                                         | Effect                                                                                                                                                                              |
@@ -368,6 +432,8 @@ Plus native `<span>` attributes.
 | `indicator-dot`                                                                                                     | `0.5rem` round dot in `--color-dot-neutral` — an empty `badge` would still be a pill. Without `indicator-item` it centres on the cap height of the text, `0.25rem` before its label |
 | `indicator-status`                                                                                                  | Dot + words: the dot hangs in the indent, so wrapped lines start under the first word                                                                                               |
 | `indicator-dot-info` `indicator-dot-success` `indicator-dot-warning` `indicator-dot-danger` `indicator-dot-primary` | Status fill for the dot                                                                                                                                                             |
+| `indicator-icon`                                                                                                    | Status glyph on an icon element: `1.125rem`, centred on the cap height of the text beside it, in `--color-dot-neutral`                                                              |
+| `indicator-icon-info` `indicator-icon-success` `indicator-icon-warning` `indicator-icon-danger`                     | Status colour for the icon, 3:1 on the surface                                                                                                                                      |
 | `--indicator-offset`                                                                                                | Pixels to pull the item back toward the anchor's centre                                                                                                                             |
 
 One vertical and one horizontal modifier compose, so placement is nine combinations from six classes rather than a 3×3 selector grid. Both defaults are omitted: a bare `indicator-item` is top-end.

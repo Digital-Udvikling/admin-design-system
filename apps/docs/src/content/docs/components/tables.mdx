@@ -12,9 +12,11 @@ import {
   Input,
   Menu,
   StatusDot,
+  StatusIcon,
   Table,
 } from "@aortl/admin-react";
 import {
+  IconAlertTriangle,
   IconCircleCheck,
   IconCircleX,
   IconClock,
@@ -576,13 +578,15 @@ Markup only; wire the filtering logic yourself. The layout is a flex [toolbar](.
 
 A row that a fragment link or `scrollIntoView()` scrolls to stops below the sticky header.
 
-### Pinned column
+### Sticky first column
+
+`table-sticky-start` keeps the first cell of every row in view when the table scrolls sideways in a `table-scroll`. The cell paints the row's background in every row state, and a shadow on its edge fades in once a column scrolls under it.
 
 :::example
 
 ```html
 <section class="table-scroll" tabindex="0" aria-label="Customers" style="max-width: 360px">
-  <table class="table table-pin-col">
+  <table class="table table-sticky-start">
     <thead>
       <tr>
         <th>Name</th>
@@ -614,7 +618,7 @@ A row that a fragment link or `scrollIntoView()` scrolls to stops below the stic
 
 ```tsx
 <Table.Scroll aria-label="Customers" style={{ maxWidth: 360 }}>
-  <Table pinCol>
+  <Table stickyStart>
     <Table.Head>
       <Table.Row>
         <Table.HeaderCell>Name</Table.HeaderCell>
@@ -642,6 +646,559 @@ A row that a fragment link or `scrollIntoView()` scrolls to stops below the stic
     </Table.Body>
   </Table>
 </Table.Scroll>
+```
+
+:::
+
+### Matrix
+
+One row per person and one column per item, each cell one of a few known states. `table-matrix` aligns the header cells to the bottom and wraps them between words, never inside one; centre the item columns with `data-align="center"`. Each state is an [`indicator-icon`](../indicator/#status-icon) with its words as the accessible name and the `title`, and the legend names each icon. With `table-sticky-start` the names stay in view while the items scroll, and `table-nowrap` keeps a name on one line.
+
+:::example
+
+```html
+<div class="flex w-full min-w-0 flex-col gap-2">
+  <section class="table-scroll" tabindex="0" aria-label="Certifications">
+    <table class="table table-sticky-start table-matrix table-nowrap">
+      <thead>
+        <tr>
+          <th>Person</th>
+          <th data-align="center">Electrical safety</th>
+          <th data-align="center">Working at height</th>
+          <th data-align="center">Gas fitting</th>
+          <th data-align="center">Refrigerants</th>
+          <th data-align="center">First aid</th>
+          <th data-align="center">Asbestos awareness</th>
+          <th data-align="center">Confined spaces</th>
+          <th data-align="center">Forklift</th>
+          <th data-align="center">Water hygiene</th>
+          <th data-align="center">Fire safety</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Ada Lovelace</th>
+          <td data-align="center">
+            <i
+              class="ti ti-circle-check indicator-icon indicator-icon-success"
+              role="img"
+              aria-label="Valid"
+              title="Valid"
+            ></i>
+          </td>
+          <td data-align="center">
+            <i
+              class="ti ti-circle-check indicator-icon indicator-icon-success"
+              role="img"
+              aria-label="Valid"
+              title="Valid"
+            ></i>
+          </td>
+          <td data-align="center">
+            <i
+              class="ti ti-alert-triangle indicator-icon indicator-icon-warning"
+              role="img"
+              aria-label="Expires soon"
+              title="Expires soon"
+            ></i>
+          </td>
+          <td data-align="center">
+            <i
+              class="ti ti-circle-check indicator-icon indicator-icon-success"
+              role="img"
+              aria-label="Valid"
+              title="Valid"
+            ></i>
+          </td>
+          <td data-align="center">–</td>
+          <td data-align="center">
+            <i
+              class="ti ti-circle-check indicator-icon indicator-icon-success"
+              role="img"
+              aria-label="Valid"
+              title="Valid"
+            ></i>
+          </td>
+          <td data-align="center">–</td>
+          <td data-align="center">
+            <i
+              class="ti ti-circle-check indicator-icon indicator-icon-success"
+              role="img"
+              aria-label="Valid"
+              title="Valid"
+            ></i>
+          </td>
+          <td data-align="center">
+            <i
+              class="ti ti-circle-check indicator-icon indicator-icon-success"
+              role="img"
+              aria-label="Valid"
+              title="Valid"
+            ></i>
+          </td>
+          <td data-align="center">
+            <i
+              class="ti ti-circle-x indicator-icon indicator-icon-danger"
+              role="img"
+              aria-label="Expired"
+              title="Expired"
+            ></i>
+          </td>
+        </tr>
+        <tr>
+          <th scope="row">Grace Hopper</th>
+          <td data-align="center">
+            <i
+              class="ti ti-circle-check indicator-icon indicator-icon-success"
+              role="img"
+              aria-label="Valid"
+              title="Valid"
+            ></i>
+          </td>
+          <td data-align="center">
+            <i
+              class="ti ti-circle-x indicator-icon indicator-icon-danger"
+              role="img"
+              aria-label="Expired"
+              title="Expired"
+            ></i>
+          </td>
+          <td data-align="center">
+            <i
+              class="ti ti-circle-check indicator-icon indicator-icon-success"
+              role="img"
+              aria-label="Valid"
+              title="Valid"
+            ></i>
+          </td>
+          <td data-align="center">–</td>
+          <td data-align="center">
+            <i
+              class="ti ti-circle-check indicator-icon indicator-icon-success"
+              role="img"
+              aria-label="Valid"
+              title="Valid"
+            ></i>
+          </td>
+          <td data-align="center">
+            <i
+              class="ti ti-circle-check indicator-icon indicator-icon-success"
+              role="img"
+              aria-label="Valid"
+              title="Valid"
+            ></i>
+          </td>
+          <td data-align="center">–</td>
+          <td data-align="center">–</td>
+          <td data-align="center">
+            <i
+              class="ti ti-alert-triangle indicator-icon indicator-icon-warning"
+              role="img"
+              aria-label="Expires soon"
+              title="Expires soon"
+            ></i>
+          </td>
+          <td data-align="center">
+            <i
+              class="ti ti-circle-check indicator-icon indicator-icon-success"
+              role="img"
+              aria-label="Valid"
+              title="Valid"
+            ></i>
+          </td>
+        </tr>
+        <tr>
+          <th scope="row">Alan Turing</th>
+          <td data-align="center">–</td>
+          <td data-align="center">
+            <i
+              class="ti ti-circle-check indicator-icon indicator-icon-success"
+              role="img"
+              aria-label="Valid"
+              title="Valid"
+            ></i>
+          </td>
+          <td data-align="center">
+            <i
+              class="ti ti-circle-check indicator-icon indicator-icon-success"
+              role="img"
+              aria-label="Valid"
+              title="Valid"
+            ></i>
+          </td>
+          <td data-align="center">
+            <i
+              class="ti ti-circle-check indicator-icon indicator-icon-success"
+              role="img"
+              aria-label="Valid"
+              title="Valid"
+            ></i>
+          </td>
+          <td data-align="center">
+            <i
+              class="ti ti-clock indicator-icon"
+              role="img"
+              aria-label="Awaiting review"
+              title="Awaiting review"
+            ></i>
+          </td>
+          <td data-align="center">–</td>
+          <td data-align="center">
+            <i
+              class="ti ti-circle-check indicator-icon indicator-icon-success"
+              role="img"
+              aria-label="Valid"
+              title="Valid"
+            ></i>
+          </td>
+          <td data-align="center">–</td>
+          <td data-align="center">
+            <i
+              class="ti ti-circle-check indicator-icon indicator-icon-success"
+              role="img"
+              aria-label="Valid"
+              title="Valid"
+            ></i>
+          </td>
+          <td data-align="center">
+            <i
+              class="ti ti-circle-check indicator-icon indicator-icon-success"
+              role="img"
+              aria-label="Valid"
+              title="Valid"
+            ></i>
+          </td>
+        </tr>
+        <tr>
+          <th scope="row">Katherine Johnson</th>
+          <td data-align="center">
+            <i
+              class="ti ti-circle-check indicator-icon indicator-icon-success"
+              role="img"
+              aria-label="Valid"
+              title="Valid"
+            ></i>
+          </td>
+          <td data-align="center">
+            <i
+              class="ti ti-circle-check indicator-icon indicator-icon-success"
+              role="img"
+              aria-label="Valid"
+              title="Valid"
+            ></i>
+          </td>
+          <td data-align="center">–</td>
+          <td data-align="center">
+            <i
+              class="ti ti-alert-triangle indicator-icon indicator-icon-warning"
+              role="img"
+              aria-label="Expires soon"
+              title="Expires soon"
+            ></i>
+          </td>
+          <td data-align="center">
+            <i
+              class="ti ti-circle-check indicator-icon indicator-icon-success"
+              role="img"
+              aria-label="Valid"
+              title="Valid"
+            ></i>
+          </td>
+          <td data-align="center">
+            <i
+              class="ti ti-circle-check indicator-icon indicator-icon-success"
+              role="img"
+              aria-label="Valid"
+              title="Valid"
+            ></i>
+          </td>
+          <td data-align="center">
+            <i
+              class="ti ti-circle-check indicator-icon indicator-icon-success"
+              role="img"
+              aria-label="Valid"
+              title="Valid"
+            ></i>
+          </td>
+          <td data-align="center">
+            <i
+              class="ti ti-clock indicator-icon"
+              role="img"
+              aria-label="Awaiting review"
+              title="Awaiting review"
+            ></i>
+          </td>
+          <td data-align="center">–</td>
+          <td data-align="center">
+            <i
+              class="ti ti-circle-check indicator-icon indicator-icon-success"
+              role="img"
+              aria-label="Valid"
+              title="Valid"
+            ></i>
+          </td>
+        </tr>
+        <tr>
+          <th scope="row">Edsger Dijkstra</th>
+          <td data-align="center">
+            <i
+              class="ti ti-alert-triangle indicator-icon indicator-icon-warning"
+              role="img"
+              aria-label="Expires soon"
+              title="Expires soon"
+            ></i>
+          </td>
+          <td data-align="center">–</td>
+          <td data-align="center">
+            <i
+              class="ti ti-circle-check indicator-icon indicator-icon-success"
+              role="img"
+              aria-label="Valid"
+              title="Valid"
+            ></i>
+          </td>
+          <td data-align="center">
+            <i
+              class="ti ti-circle-check indicator-icon indicator-icon-success"
+              role="img"
+              aria-label="Valid"
+              title="Valid"
+            ></i>
+          </td>
+          <td data-align="center">–</td>
+          <td data-align="center">
+            <i
+              class="ti ti-circle-check indicator-icon indicator-icon-success"
+              role="img"
+              aria-label="Valid"
+              title="Valid"
+            ></i>
+          </td>
+          <td data-align="center">
+            <i
+              class="ti ti-circle-x indicator-icon indicator-icon-danger"
+              role="img"
+              aria-label="Expired"
+              title="Expired"
+            ></i>
+          </td>
+          <td data-align="center">
+            <i
+              class="ti ti-circle-check indicator-icon indicator-icon-success"
+              role="img"
+              aria-label="Valid"
+              title="Valid"
+            ></i>
+          </td>
+          <td data-align="center">–</td>
+          <td data-align="center">
+            <i
+              class="ti ti-circle-check indicator-icon indicator-icon-success"
+              role="img"
+              aria-label="Valid"
+              title="Valid"
+            ></i>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+  <ul class="m-0 flex list-none flex-wrap gap-x-4 gap-y-1 p-0 text-xs text-text-muted">
+    <li>
+      <i class="ti ti-circle-check indicator-icon indicator-icon-success" aria-hidden="true"></i>
+      Valid
+    </li>
+    <li>
+      <i class="ti ti-alert-triangle indicator-icon indicator-icon-warning" aria-hidden="true"></i>
+      Expires soon
+    </li>
+    <li>
+      <i class="ti ti-circle-x indicator-icon indicator-icon-danger" aria-hidden="true"></i> Expired
+    </li>
+    <li><i class="ti ti-clock indicator-icon" aria-hidden="true"></i> Awaiting review</li>
+    <li>– Not held</li>
+  </ul>
+</div>
+```
+
+```tsx
+<div className="flex w-full min-w-0 flex-col gap-2">
+  <Table.Scroll aria-label="Certifications">
+    <Table stickyStart matrix nowrap>
+      <Table.Head>
+        <Table.Row>
+          <Table.HeaderCell>Person</Table.HeaderCell>
+          <Table.HeaderCell align="center">Electrical safety</Table.HeaderCell>
+          <Table.HeaderCell align="center">Working at height</Table.HeaderCell>
+          <Table.HeaderCell align="center">Gas fitting</Table.HeaderCell>
+          <Table.HeaderCell align="center">Refrigerants</Table.HeaderCell>
+          <Table.HeaderCell align="center">First aid</Table.HeaderCell>
+          <Table.HeaderCell align="center">Asbestos awareness</Table.HeaderCell>
+          <Table.HeaderCell align="center">Confined spaces</Table.HeaderCell>
+          <Table.HeaderCell align="center">Forklift</Table.HeaderCell>
+          <Table.HeaderCell align="center">Water hygiene</Table.HeaderCell>
+          <Table.HeaderCell align="center">Fire safety</Table.HeaderCell>
+        </Table.Row>
+      </Table.Head>
+      <Table.Body>
+        <Table.Row>
+          <Table.HeaderCell scope="row">Ada Lovelace</Table.HeaderCell>
+          <Table.Cell align="center">
+            <StatusIcon icon={IconCircleCheck} variant="success" label="Valid" />
+          </Table.Cell>
+          <Table.Cell align="center">
+            <StatusIcon icon={IconCircleCheck} variant="success" label="Valid" />
+          </Table.Cell>
+          <Table.Cell align="center">
+            <StatusIcon icon={IconAlertTriangle} variant="warning" label="Expires soon" />
+          </Table.Cell>
+          <Table.Cell align="center">
+            <StatusIcon icon={IconCircleCheck} variant="success" label="Valid" />
+          </Table.Cell>
+          <Table.Cell align="center">–</Table.Cell>
+          <Table.Cell align="center">
+            <StatusIcon icon={IconCircleCheck} variant="success" label="Valid" />
+          </Table.Cell>
+          <Table.Cell align="center">–</Table.Cell>
+          <Table.Cell align="center">
+            <StatusIcon icon={IconCircleCheck} variant="success" label="Valid" />
+          </Table.Cell>
+          <Table.Cell align="center">
+            <StatusIcon icon={IconCircleCheck} variant="success" label="Valid" />
+          </Table.Cell>
+          <Table.Cell align="center">
+            <StatusIcon icon={IconCircleX} variant="danger" label="Expired" />
+          </Table.Cell>
+        </Table.Row>
+        <Table.Row>
+          <Table.HeaderCell scope="row">Grace Hopper</Table.HeaderCell>
+          <Table.Cell align="center">
+            <StatusIcon icon={IconCircleCheck} variant="success" label="Valid" />
+          </Table.Cell>
+          <Table.Cell align="center">
+            <StatusIcon icon={IconCircleX} variant="danger" label="Expired" />
+          </Table.Cell>
+          <Table.Cell align="center">
+            <StatusIcon icon={IconCircleCheck} variant="success" label="Valid" />
+          </Table.Cell>
+          <Table.Cell align="center">–</Table.Cell>
+          <Table.Cell align="center">
+            <StatusIcon icon={IconCircleCheck} variant="success" label="Valid" />
+          </Table.Cell>
+          <Table.Cell align="center">
+            <StatusIcon icon={IconCircleCheck} variant="success" label="Valid" />
+          </Table.Cell>
+          <Table.Cell align="center">–</Table.Cell>
+          <Table.Cell align="center">–</Table.Cell>
+          <Table.Cell align="center">
+            <StatusIcon icon={IconAlertTriangle} variant="warning" label="Expires soon" />
+          </Table.Cell>
+          <Table.Cell align="center">
+            <StatusIcon icon={IconCircleCheck} variant="success" label="Valid" />
+          </Table.Cell>
+        </Table.Row>
+        <Table.Row>
+          <Table.HeaderCell scope="row">Alan Turing</Table.HeaderCell>
+          <Table.Cell align="center">–</Table.Cell>
+          <Table.Cell align="center">
+            <StatusIcon icon={IconCircleCheck} variant="success" label="Valid" />
+          </Table.Cell>
+          <Table.Cell align="center">
+            <StatusIcon icon={IconCircleCheck} variant="success" label="Valid" />
+          </Table.Cell>
+          <Table.Cell align="center">
+            <StatusIcon icon={IconCircleCheck} variant="success" label="Valid" />
+          </Table.Cell>
+          <Table.Cell align="center">
+            <StatusIcon icon={IconClock} label="Awaiting review" />
+          </Table.Cell>
+          <Table.Cell align="center">–</Table.Cell>
+          <Table.Cell align="center">
+            <StatusIcon icon={IconCircleCheck} variant="success" label="Valid" />
+          </Table.Cell>
+          <Table.Cell align="center">–</Table.Cell>
+          <Table.Cell align="center">
+            <StatusIcon icon={IconCircleCheck} variant="success" label="Valid" />
+          </Table.Cell>
+          <Table.Cell align="center">
+            <StatusIcon icon={IconCircleCheck} variant="success" label="Valid" />
+          </Table.Cell>
+        </Table.Row>
+        <Table.Row>
+          <Table.HeaderCell scope="row">Katherine Johnson</Table.HeaderCell>
+          <Table.Cell align="center">
+            <StatusIcon icon={IconCircleCheck} variant="success" label="Valid" />
+          </Table.Cell>
+          <Table.Cell align="center">
+            <StatusIcon icon={IconCircleCheck} variant="success" label="Valid" />
+          </Table.Cell>
+          <Table.Cell align="center">–</Table.Cell>
+          <Table.Cell align="center">
+            <StatusIcon icon={IconAlertTriangle} variant="warning" label="Expires soon" />
+          </Table.Cell>
+          <Table.Cell align="center">
+            <StatusIcon icon={IconCircleCheck} variant="success" label="Valid" />
+          </Table.Cell>
+          <Table.Cell align="center">
+            <StatusIcon icon={IconCircleCheck} variant="success" label="Valid" />
+          </Table.Cell>
+          <Table.Cell align="center">
+            <StatusIcon icon={IconCircleCheck} variant="success" label="Valid" />
+          </Table.Cell>
+          <Table.Cell align="center">
+            <StatusIcon icon={IconClock} label="Awaiting review" />
+          </Table.Cell>
+          <Table.Cell align="center">–</Table.Cell>
+          <Table.Cell align="center">
+            <StatusIcon icon={IconCircleCheck} variant="success" label="Valid" />
+          </Table.Cell>
+        </Table.Row>
+        <Table.Row>
+          <Table.HeaderCell scope="row">Edsger Dijkstra</Table.HeaderCell>
+          <Table.Cell align="center">
+            <StatusIcon icon={IconAlertTriangle} variant="warning" label="Expires soon" />
+          </Table.Cell>
+          <Table.Cell align="center">–</Table.Cell>
+          <Table.Cell align="center">
+            <StatusIcon icon={IconCircleCheck} variant="success" label="Valid" />
+          </Table.Cell>
+          <Table.Cell align="center">
+            <StatusIcon icon={IconCircleCheck} variant="success" label="Valid" />
+          </Table.Cell>
+          <Table.Cell align="center">–</Table.Cell>
+          <Table.Cell align="center">
+            <StatusIcon icon={IconCircleCheck} variant="success" label="Valid" />
+          </Table.Cell>
+          <Table.Cell align="center">
+            <StatusIcon icon={IconCircleX} variant="danger" label="Expired" />
+          </Table.Cell>
+          <Table.Cell align="center">
+            <StatusIcon icon={IconCircleCheck} variant="success" label="Valid" />
+          </Table.Cell>
+          <Table.Cell align="center">–</Table.Cell>
+          <Table.Cell align="center">
+            <StatusIcon icon={IconCircleCheck} variant="success" label="Valid" />
+          </Table.Cell>
+        </Table.Row>
+      </Table.Body>
+    </Table>
+  </Table.Scroll>
+  <ul className="m-0 flex list-none flex-wrap gap-x-4 gap-y-1 p-0 text-xs text-text-muted">
+    <li>
+      <StatusIcon icon={IconCircleCheck} variant="success" /> Valid
+    </li>
+    <li>
+      <StatusIcon icon={IconAlertTriangle} variant="warning" /> Expires soon
+    </li>
+    <li>
+      <StatusIcon icon={IconCircleX} variant="danger" /> Expired
+    </li>
+    <li>
+      <StatusIcon icon={IconClock} /> Awaiting review
+    </li>
+    <li>– Not held</li>
+  </ul>
+</div>
 ```
 
 :::
@@ -1497,7 +2054,7 @@ Put a [Checkbox](../forms/checkboxes/) in the first cell. Wire the select-all he
 
 <Callout variant="warning">
 
-The row-filling hit area is a `::before` on the row's first `<a>` in document order, so a row-actions menu or other control with links goes after the row link. Buttons, form controls and later links in the row sit above it and stay clickable. Keyboard focus on that link rings the row. With `table-pin-col`, put the link in a later column; the pinned cell stays outside the row's hit area.
+The row-filling hit area is a `::before` on the row's first `<a>` in document order, so a row-actions menu or other control with links goes after the row link. Buttons, form controls and later links in the row sit above it and stay clickable. Keyboard focus on that link rings the row. With `table-sticky-start`, put the link in a later column; the sticky cell stays outside the row's hit area, and a link in it covers only that cell.
 
 </Callout>
 
@@ -1827,7 +2384,7 @@ Name the trigger after its row (`Actions for Ada Lovelace`), since a screen read
 
 <Callout variant="warning">
 
-A table never owns a scroll region. `sticky`, `pinCol`, and horizontal overflow on narrow viewports all need a scrolling ancestor. Wrap the table in `table-scroll` (React `Table.Scroll`) and give it a `max-height` for `sticky`. Make the wrapper a named `<section>` with `tabindex="0"` so it scrolls by keyboard; `Table.Scroll` renders the `<section>` and `tabIndex` and requires `aria-label` or `aria-labelledby`:
+A table never owns a scroll region. `sticky`, `stickyStart`, and horizontal overflow on narrow viewports all need a scrolling ancestor. Wrap the table in `table-scroll` (React `Table.Scroll`) and give it a `max-height` for `sticky`. Make the wrapper a named `<section>` with `tabindex="0"` so it scrolls by keyboard; `Table.Scroll` renders the `<section>` and `tabIndex` and requires `aria-label` or `aria-labelledby`:
 
 ```html
 <section class="table-scroll" tabindex="0" aria-label="Orders" style="max-height: 240px">
@@ -1857,56 +2414,60 @@ A table never owns a scroll region. `sticky`, `pinCol`, and horizontal overflow 
 | `Table.List`        | `<ul>`                  | `table-list`; `table-list-indent` when `indent`      |
 | `Table.Scroll`      | `<section>`             | `table-scroll`                                       |
 
-| Part                             | Prop       | Type                                    | Default     |
-| -------------------------------- | ---------- | --------------------------------------- | ----------- |
-| `Table`                          | `striped`  | `boolean`                               | `false`     |
-| `Table`                          | `bordered` | `boolean`                               | `false`     |
-| `Table`                          | `density`  | `"compact" \| "default" \| "relaxed"`   | `"default"` |
-| `Table`                          | `sticky`   | `boolean`                               | `false`     |
-| `Table`                          | `pinCol`   | `boolean`                               | `false`     |
-| `Table`                          | `nowrap`   | `boolean`                               | `false`     |
-| `Table`                          | `fixed`    | `boolean`                               | `false`     |
-| `Table.List`                     | `indent`   | `boolean`                               | `false`     |
-| `Table.Row`                      | `selected` | `boolean`                               | `false`     |
-| `Table.Row`                      | `asLink`   | `boolean`                               | `false`     |
-| `Table.Cell`, `Table.HeaderCell` | `align`    | `"start" \| "center" \| "end"`          | `"start"`   |
-| `Table.Cell`, `Table.HeaderCell` | `gutter`   | `boolean`                               | `false`     |
-| `Table.Cell`                     | `numeric`  | `boolean`                               | `false`     |
-| `Table.Cell`                     | `actions`  | `boolean`                               | `false`     |
-| `Table.HeaderCell`               | `sort`     | `"ascending" \| "descending" \| "none"` | —           |
-| `Table.HeaderCell`               | `onSort`   | `MouseEventHandler<HTMLButtonElement>`  | —           |
+| Part                             | Prop          | Type                                    | Default     |
+| -------------------------------- | ------------- | --------------------------------------- | ----------- |
+| `Table`                          | `striped`     | `boolean`                               | `false`     |
+| `Table`                          | `bordered`    | `boolean`                               | `false`     |
+| `Table`                          | `density`     | `"compact" \| "default" \| "relaxed"`   | `"default"` |
+| `Table`                          | `sticky`      | `boolean`                               | `false`     |
+| `Table`                          | `stickyStart` | `boolean`                               | `false`     |
+| `Table`                          | `matrix`      | `boolean`                               | `false`     |
+| `Table`                          | `pinCol`      | `boolean`                               | `false`     |
+| `Table`                          | `nowrap`      | `boolean`                               | `false`     |
+| `Table`                          | `fixed`       | `boolean`                               | `false`     |
+| `Table.List`                     | `indent`      | `boolean`                               | `false`     |
+| `Table.Row`                      | `selected`    | `boolean`                               | `false`     |
+| `Table.Row`                      | `asLink`      | `boolean`                               | `false`     |
+| `Table.Cell`, `Table.HeaderCell` | `align`       | `"start" \| "center" \| "end"`          | `"start"`   |
+| `Table.Cell`, `Table.HeaderCell` | `gutter`      | `boolean`                               | `false`     |
+| `Table.Cell`                     | `numeric`     | `boolean`                               | `false`     |
+| `Table.Cell`                     | `actions`     | `boolean`                               | `false`     |
+| `Table.HeaderCell`               | `sort`        | `"ascending" \| "descending" \| "none"` | —           |
+| `Table.HeaderCell`               | `onSort`      | `MouseEventHandler<HTMLButtonElement>`  | —           |
 
-`sticky` and `pinCol` need a scrolling ancestor such as `Table.Scroll`, a `<section>` with `tabIndex={0}` that requires `aria-label` or `aria-labelledby`. `sort` wraps the header's children in a `table-sort` button that calls `onSort`; any value but `"none"` also sets `aria-sort`. `selected` sets `[data-selected]` for checkbox-less selection; `asLink` styles the row but you still supply the `<a>`. `fixed` takes the column widths from `<col>` elements you put in the table; set `--table-min-width` in your stylesheet to change its floor in a `Table.Scroll`. `align="start"` and `density="default"` emit nothing. Set `gutter` on the header cell too so the column lines up, and `Table.Empty` takes a `colSpan` — set it to the column count.
+`sticky` and `stickyStart` need a scrolling ancestor such as `Table.Scroll`, a `<section>` with `tabIndex={0}` that requires `aria-label` or `aria-labelledby`. `sort` wraps the header's children in a `table-sort` button that calls `onSort`; any value but `"none"` also sets `aria-sort`. `selected` sets `[data-selected]` for checkbox-less selection; `asLink` styles the row but you still supply the `<a>`. `fixed` takes the column widths from `<col>` elements you put in the table; set `--table-min-width` in your stylesheet to change its floor in a `Table.Scroll`. `pinCol` is the deprecated name of `stickyStart`. `align="start"` and `density="default"` emit nothing. Set `gutter` on the header cell too so the column lines up, and `Table.Empty` takes a `colSpan` — set it to the column count.
 
 Plus each element's native attributes. `Table` takes no `classNames` — every part accepts `className`. `Table.Empty` renders its own `<tr>`, so drop it straight into `Table.Body`.
 
 ### Vanilla
 
-| Class / var          | Effect                                                                                                                                                      |
-| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `table`              | Full width, `text-sm`, collapsed borders; cells get `0.75rem`/`0.375rem` padding and a bottom divider (~32px rows)                                          |
-| `table-striped`      | Tints even `<tbody>` rows                                                                                                                                   |
-| `table-bordered`     | Border around the table and between columns                                                                                                                 |
-| `table-compact`      | `0.5rem`/`0.25rem` padding, `text-xs`                                                                                                                       |
-| `table-relaxed`      | `1rem`/`0.75rem` padding                                                                                                                                    |
-| `table-sticky`       | Pins `<thead>` cells to the top of the scroll region; body and footer rows scroll into view below them                                                      |
-| `table-pin-col`      | Pins the first cell of every row against horizontal scroll, with a divider on its edge                                                                      |
-| `table-nowrap`       | Keeps every cell on one line, so a table too wide for its `table-scroll` overflows instead of narrowing its text                                            |
-| `table-fixed`        | `table-layout: fixed`: columns take their `<col>` widths whatever the rows hold, and text wraps inside them; headers wrap too                               |
-| `--table-min-width`  | Floor of a `table-fixed` in a `table-scroll`, which scrolls below it. Default `40rem`                                                                       |
-| `table-description`  | Muted second line in a cell, under its main value; normal weight in a row header                                                                            |
-| `table-list`         | Unstyled `<ul>` in a cell, one `<li>` per line; an item may lead with an `indicator-dot`, which hangs so a wrapped line starts under the words              |
-| `table-list-indent`  | On a `table-list`: items without a leading dot start under the words of those with one                                                                      |
-| `table-header-cell`  | Header styling for a cell outside `<thead>`                                                                                                                 |
-| `table-cell`         | Cell styling for markup that isn't a real `<td>`                                                                                                            |
-| `table-cell-numeric` | Right-aligns, uses tabular figures and doesn't wrap                                                                                                         |
-| `table-cell-gutter`  | `1.5rem` centered status column with muted text — colour the icon yourself when status carries meaning                                                      |
-| `table-cell-actions` | Trailing row-actions column: shrinks to its controls, right-aligned, no block padding; in `table-fixed`, padding that centres a `btn-sm` on the first line  |
-| `table-empty`        | Centered muted message cell; set `colspan` to the column count                                                                                              |
-| `table-row-link`     | Row-filling hit area taken from the row's first `<a>`, which is set in medium weight                                                                        |
-| `table-sort`         | Text button for a sortable header; its indicator follows the cell's `aria-sort`                                                                             |
-| `table-scroll`       | Scroll region for wide tables, with a shadow on each inline edge that has more to scroll to; the scrolling ancestor `table-sticky` and `table-pin-col` need |
-| `--surface-current`  | Fill painted under the pinned column and sticky header; containers such as `card` set it. Defaults to `--color-surface`                                     |
+| Class / var          | Effect                                                                                                                                                                |
+| -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `table`              | Full width, `text-sm`, collapsed borders; cells get `0.75rem`/`0.375rem` padding and a bottom divider (~32px rows)                                                    |
+| `table-striped`      | Tints even `<tbody>` rows                                                                                                                                             |
+| `table-bordered`     | Border around the table and between columns                                                                                                                           |
+| `table-compact`      | `0.5rem`/`0.25rem` padding, `text-xs`                                                                                                                                 |
+| `table-relaxed`      | `1rem`/`0.75rem` padding                                                                                                                                              |
+| `table-sticky`       | Pins `<thead>` cells to the top of the scroll region; body and footer rows scroll into view below them                                                                |
+| `table-sticky-start` | Keeps the first cell of every row in view against horizontal scroll, on the row's background, with a hairline on its edge and a shadow once a column scrolls under it |
+| `table-pin-col`      | Deprecated name of `table-sticky-start`                                                                                                                               |
+| `table-matrix`       | Header cells align to the bottom and wrap between words, never inside one                                                                                             |
+| `table-nowrap`       | Keeps every cell on one line, so a table too wide for its `table-scroll` overflows instead of narrowing its text                                                      |
+| `table-fixed`        | `table-layout: fixed`: columns take their `<col>` widths whatever the rows hold, and text wraps inside them; headers wrap too                                         |
+| `--table-min-width`  | Floor of a `table-fixed` in a `table-scroll`, which scrolls below it. Default `40rem`                                                                                 |
+| `table-description`  | Muted second line in a cell, under its main value; normal weight in a row header                                                                                      |
+| `table-list`         | Unstyled `<ul>` in a cell, one `<li>` per line; an item may lead with an `indicator-dot`, which hangs so a wrapped line starts under the words                        |
+| `table-list-indent`  | On a `table-list`: items without a leading dot start under the words of those with one                                                                                |
+| `table-header-cell`  | Header styling for a cell outside `<thead>`                                                                                                                           |
+| `table-cell`         | Cell styling for markup that isn't a real `<td>`                                                                                                                      |
+| `table-cell-numeric` | Right-aligns, uses tabular figures and doesn't wrap                                                                                                                   |
+| `table-cell-gutter`  | `1.5rem` centered status column with muted text — colour the icon yourself when status carries meaning                                                                |
+| `table-cell-actions` | Trailing row-actions column: shrinks to its controls, right-aligned, no block padding; in `table-fixed`, padding that centres a `btn-sm` on the first line            |
+| `table-empty`        | Centered muted message cell; set `colspan` to the column count                                                                                                        |
+| `table-row-link`     | Row-filling hit area taken from the row's first `<a>`, which is set in medium weight                                                                                  |
+| `table-sort`         | Text button for a sortable header; its indicator follows the cell's `aria-sort`                                                                                       |
+| `table-scroll`       | Scroll region for wide tables, with a shadow on each inline edge that has more to scroll to; the scrolling ancestor `table-sticky` and `table-sticky-start` need      |
+| `--surface-current`  | Fill painted under the sticky first column and sticky header; containers such as `card` set it. Defaults to `--color-surface`                                         |
 
 Modifiers compose — `striped` with `sticky` with `relaxed` is fine.
 
@@ -1914,4 +2475,4 @@ A `table` that is a direct child of a `card` (in React, a `Card.Container`), or 
 
 Plain `<th>` and `<td>` need no class: descendant selectors style them, and `<tfoot>` rows are semibold with a strong top divider on the first automatically. `[data-align="end"]` or `[data-align="center"]` on a cell aligns it; start is the default. The row tint responds to `input[type="checkbox"]:checked`, `.checkbox[data-checked]`, `[data-selected]` on the `<tr>`, or a link with `aria-current` in the row; a switch in the row doesn't tint it. A `<th scope="row">` in `<tbody>` styles as a body cell in medium weight.
 
-Striping, hover and selection are scoped to `<tbody>`, and `table-pin-col` pins `:first-child` — so the pinned column must literally be first, and a loose `<tr>` outside `<tbody>` won't stripe.
+Striping, hover and selection are scoped to `<tbody>`, and `table-sticky-start` holds `:first-child` — so the sticky column must literally be first, and a loose `<tr>` outside `<tbody>` won't stripe.

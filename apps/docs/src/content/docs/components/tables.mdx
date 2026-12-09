@@ -720,6 +720,294 @@ An auto-layout table that is too wide for its container first narrows its text c
 
 A cell that holds running text can wrap again with `whitespace-normal` and a minimum width of its own.
 
+### Fixed columns
+
+An auto-layout table sizes its columns to the rows it holds, so they move when a filter or a page changes the rows. `table-fixed` takes the widths from the `<col>` elements instead, and long text wraps inside its column. A column without a width shares what the others leave. Body rows align to the top, so a cell that wraps does not centre its neighbours against it, and a long unbroken value such as an address or an id breaks inside its column. When the fixed table is a direct child of a `table-scroll`, it is at least as wide as the larger of its summed `<col>` widths and `--table-min-width` (`40rem` by default), and scrolls below that. Set `--table-min-width` lower to let a table with few columns shrink, or higher to raise the floor. Outside a `table-scroll`, or nested deeper, no floor applies.
+
+:::example
+
+```html
+<section class="table-scroll" tabindex="0" aria-label="Orders">
+  <table class="table table-fixed">
+    <colgroup>
+      <col style="width: 35%" />
+      <col />
+      <col style="width: 9rem" />
+      <col style="width: 7rem" />
+    </colgroup>
+    <thead>
+      <tr>
+        <th>Customer</th>
+        <th>Product</th>
+        <th>Status</th>
+        <th data-align="end">Total</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Ada Lovelace</td>
+        <td>Desk lamp</td>
+        <td>
+          <span class="indicator-dot indicator-dot-success" aria-hidden="true"></span>Delivered
+        </td>
+        <td class="table-cell-numeric">24.00</td>
+      </tr>
+      <tr>
+        <td>Annelise Hansen-Christoffersen</td>
+        <td>Adjustable standing desk with cable tray and two drawers</td>
+        <td>
+          <span class="indicator-dot indicator-dot-warning" aria-hidden="true"></span>Awaiting
+          payment
+        </td>
+        <td class="table-cell-numeric">1,204.50</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+```
+
+```tsx
+<Table.Scroll aria-label="Orders">
+  <Table fixed>
+    <colgroup>
+      <col style={{ width: "35%" }} />
+      <col />
+      <col style={{ width: "9rem" }} />
+      <col style={{ width: "7rem" }} />
+    </colgroup>
+    <Table.Head>
+      <Table.Row>
+        <Table.HeaderCell>Customer</Table.HeaderCell>
+        <Table.HeaderCell>Product</Table.HeaderCell>
+        <Table.HeaderCell>Status</Table.HeaderCell>
+        <Table.HeaderCell align="end">Total</Table.HeaderCell>
+      </Table.Row>
+    </Table.Head>
+    <Table.Body>
+      <Table.Row>
+        <Table.Cell>Ada Lovelace</Table.Cell>
+        <Table.Cell>Desk lamp</Table.Cell>
+        <Table.Cell>
+          <StatusDot variant="success" />
+          Delivered
+        </Table.Cell>
+        <Table.Cell numeric>24.00</Table.Cell>
+      </Table.Row>
+      <Table.Row>
+        <Table.Cell>Annelise Hansen-Christoffersen</Table.Cell>
+        <Table.Cell>Adjustable standing desk with cable tray and two drawers</Table.Cell>
+        <Table.Cell>
+          <StatusDot variant="warning" />
+          Awaiting payment
+        </Table.Cell>
+        <Table.Cell numeric>1,204.50</Table.Cell>
+      </Table.Row>
+    </Table.Body>
+  </Table>
+</Table.Scroll>
+```
+
+:::
+
+A fixed table needs no `table-nowrap`: its text wraps inside the column, and with `table-nowrap` it would spill into the next one.
+
+### Second line
+
+`table-description` (React `Table.Description`) puts a second fact under a cell's main value, muted, so the main values read down the column.
+
+:::example
+
+```html
+<table class="table">
+  <thead>
+    <tr>
+      <th>Customer</th>
+      <th data-align="end">Orders</th>
+      <th>Last order</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">
+        Ada Lovelace
+        <span class="table-description">ada@example.com</span>
+      </th>
+      <td class="table-cell-numeric">12</td>
+      <td>
+        2 April 2026
+        <span class="table-description">Order 10432</span>
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">
+        Grace Hopper
+        <span class="table-description">grace@example.com</span>
+      </th>
+      <td class="table-cell-numeric">3</td>
+      <td>
+        18 November 2025
+        <span class="table-description">Order 9876</span>
+      </td>
+    </tr>
+  </tbody>
+</table>
+```
+
+```tsx
+<Table>
+  <Table.Head>
+    <Table.Row>
+      <Table.HeaderCell>Customer</Table.HeaderCell>
+      <Table.HeaderCell align="end">Orders</Table.HeaderCell>
+      <Table.HeaderCell>Last order</Table.HeaderCell>
+    </Table.Row>
+  </Table.Head>
+  <Table.Body>
+    <Table.Row>
+      <Table.HeaderCell scope="row">
+        Ada Lovelace
+        <Table.Description>ada@example.com</Table.Description>
+      </Table.HeaderCell>
+      <Table.Cell numeric>12</Table.Cell>
+      <Table.Cell>
+        2 April 2026
+        <Table.Description>Order 10432</Table.Description>
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.HeaderCell scope="row">
+        Grace Hopper
+        <Table.Description>grace@example.com</Table.Description>
+      </Table.HeaderCell>
+      <Table.Cell numeric>3</Table.Cell>
+      <Table.Cell>
+        18 November 2025
+        <Table.Description>Order 9876</Table.Description>
+      </Table.Cell>
+    </Table.Row>
+  </Table.Body>
+</Table>
+```
+
+:::
+
+### List in a cell
+
+`table-list` (React `Table.List`) is a `<ul>` with one item per line. An item may lead with an [`indicator-dot`](../indicator/) when the words beside it state the same fact.
+
+:::example
+
+```html
+<table class="table">
+  <thead>
+    <tr>
+      <th>Product</th>
+      <th>Stock</th>
+      <th>Tags</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">Desk lamp</th>
+      <td>
+        <ul class="table-list">
+          <li>
+            <span class="indicator-dot indicator-dot-success" aria-hidden="true"></span>Copenhagen:
+            24
+          </li>
+          <li>
+            <span class="indicator-dot indicator-dot-warning" aria-hidden="true"></span>Oslo: 3
+          </li>
+          <li>
+            <span class="indicator-dot indicator-dot-danger" aria-hidden="true"></span>Stockholm:
+            none
+          </li>
+        </ul>
+      </td>
+      <td>
+        <ul class="table-list">
+          <li>Lighting</li>
+          <li>Home office</li>
+        </ul>
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">Office chair</th>
+      <td>
+        <ul class="table-list">
+          <li>
+            <span class="indicator-dot indicator-dot-success" aria-hidden="true"></span>Copenhagen:
+            8
+          </li>
+        </ul>
+      </td>
+      <td>
+        <ul class="table-list">
+          <li>Furniture</li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+```
+
+```tsx
+<Table>
+  <Table.Head>
+    <Table.Row>
+      <Table.HeaderCell>Product</Table.HeaderCell>
+      <Table.HeaderCell>Stock</Table.HeaderCell>
+      <Table.HeaderCell>Tags</Table.HeaderCell>
+    </Table.Row>
+  </Table.Head>
+  <Table.Body>
+    <Table.Row>
+      <Table.HeaderCell scope="row">Desk lamp</Table.HeaderCell>
+      <Table.Cell>
+        <Table.List>
+          <li>
+            <StatusDot variant="success" />
+            Copenhagen: 24
+          </li>
+          <li>
+            <StatusDot variant="warning" />
+            Oslo: 3
+          </li>
+          <li>
+            <StatusDot variant="danger" />
+            Stockholm: none
+          </li>
+        </Table.List>
+      </Table.Cell>
+      <Table.Cell>
+        <Table.List>
+          <li>Lighting</li>
+          <li>Home office</li>
+        </Table.List>
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.HeaderCell scope="row">Office chair</Table.HeaderCell>
+      <Table.Cell>
+        <Table.List>
+          <li>
+            <StatusDot variant="success" />
+            Copenhagen: 8
+          </li>
+        </Table.List>
+      </Table.Cell>
+      <Table.Cell>
+        <Table.List>
+          <li>Furniture</li>
+        </Table.List>
+      </Table.Cell>
+    </Table.Row>
+  </Table.Body>
+</Table>
+```
+
+:::
+
 ### Cell alignment
 
 :::example
@@ -1428,17 +1716,19 @@ A table never owns a scroll region. `sticky`, `pinCol`, and horizontal overflow 
 
 ### React
 
-| Part               | Renders                 | Class                                                |
-| ------------------ | ----------------------- | ---------------------------------------------------- |
-| `Table`            | `<table>`               | `table`                                              |
-| `Table.Head`       | `<thead>`               | —                                                    |
-| `Table.Body`       | `<tbody>`               | —                                                    |
-| `Table.Foot`       | `<tfoot>`               | —                                                    |
-| `Table.Row`        | `<tr>`                  | `table-row-link` when `asLink`                       |
-| `Table.HeaderCell` | `<th scope="col">`      | `table-header-cell`; `table-cell` when `scope="row"` |
-| `Table.Cell`       | `<td>`                  | `table-cell`                                         |
-| `Table.Empty`      | its own `<tr>` + `<td>` | `table-empty`                                        |
-| `Table.Scroll`     | `<section>`             | `table-scroll`                                       |
+| Part                | Renders                 | Class                                                |
+| ------------------- | ----------------------- | ---------------------------------------------------- |
+| `Table`             | `<table>`               | `table`                                              |
+| `Table.Head`        | `<thead>`               | —                                                    |
+| `Table.Body`        | `<tbody>`               | —                                                    |
+| `Table.Foot`        | `<tfoot>`               | —                                                    |
+| `Table.Row`         | `<tr>`                  | `table-row-link` when `asLink`                       |
+| `Table.HeaderCell`  | `<th scope="col">`      | `table-header-cell`; `table-cell` when `scope="row"` |
+| `Table.Cell`        | `<td>`                  | `table-cell`                                         |
+| `Table.Empty`       | its own `<tr>` + `<td>` | `table-empty`                                        |
+| `Table.Description` | `<span>`                | `table-description`                                  |
+| `Table.List`        | `<ul>`                  | `table-list`                                         |
+| `Table.Scroll`      | `<section>`             | `table-scroll`                                       |
 
 | Part                             | Prop       | Type                                    | Default     |
 | -------------------------------- | ---------- | --------------------------------------- | ----------- |
@@ -1448,6 +1738,7 @@ A table never owns a scroll region. `sticky`, `pinCol`, and horizontal overflow 
 | `Table`                          | `sticky`   | `boolean`                               | `false`     |
 | `Table`                          | `pinCol`   | `boolean`                               | `false`     |
 | `Table`                          | `nowrap`   | `boolean`                               | `false`     |
+| `Table`                          | `fixed`    | `boolean`                               | `false`     |
 | `Table.Row`                      | `selected` | `boolean`                               | `false`     |
 | `Table.Row`                      | `asLink`   | `boolean`                               | `false`     |
 | `Table.Cell`, `Table.HeaderCell` | `align`    | `"start" \| "center" \| "end"`          | `"start"`   |
@@ -1457,7 +1748,7 @@ A table never owns a scroll region. `sticky`, `pinCol`, and horizontal overflow 
 | `Table.HeaderCell`               | `sort`     | `"ascending" \| "descending" \| "none"` | —           |
 | `Table.HeaderCell`               | `onSort`   | `MouseEventHandler<HTMLButtonElement>`  | —           |
 
-`sticky` and `pinCol` need a scrolling ancestor such as `Table.Scroll`, a `<section>` with `tabIndex={0}` that requires `aria-label` or `aria-labelledby`. `sort` wraps the header's children in a `table-sort` button that calls `onSort`; any value but `"none"` also sets `aria-sort`. `selected` sets `[data-selected]` for checkbox-less selection; `asLink` styles the row but you still supply the `<a>`. `align="start"` and `density="default"` emit nothing. Set `gutter` on the header cell too so the column lines up, and `Table.Empty` takes a `colSpan` — set it to the column count.
+`sticky` and `pinCol` need a scrolling ancestor such as `Table.Scroll`, a `<section>` with `tabIndex={0}` that requires `aria-label` or `aria-labelledby`. `sort` wraps the header's children in a `table-sort` button that calls `onSort`; any value but `"none"` also sets `aria-sort`. `selected` sets `[data-selected]` for checkbox-less selection; `asLink` styles the row but you still supply the `<a>`. `fixed` takes the column widths from `<col>` elements you put in the table; set `--table-min-width` in your stylesheet to change its floor in a `Table.Scroll`. `align="start"` and `density="default"` emit nothing. Set `gutter` on the header cell too so the column lines up, and `Table.Empty` takes a `colSpan` — set it to the column count.
 
 Plus each element's native attributes. `Table` takes no `classNames` — every part accepts `className`. `Table.Empty` renders its own `<tr>`, so drop it straight into `Table.Body`.
 
@@ -1473,6 +1764,10 @@ Plus each element's native attributes. `Table` takes no `classNames` — every p
 | `table-sticky`       | Pins `<thead>` cells to the top of the scroll region; body and footer rows scroll into view below them                                                      |
 | `table-pin-col`      | Pins the first cell of every row against horizontal scroll, with a divider on its edge                                                                      |
 | `table-nowrap`       | Keeps every cell on one line, so a table too wide for its `table-scroll` overflows instead of narrowing its text                                            |
+| `table-fixed`        | `table-layout: fixed`: columns take their `<col>` widths whatever the rows hold, and text wraps inside them; headers wrap too                               |
+| `--table-min-width`  | Floor of a `table-fixed` in a `table-scroll`, which scrolls below it. Default `40rem`                                                                       |
+| `table-description`  | Muted second line in a cell, under its main value; normal weight in a row header                                                                            |
+| `table-list`         | Unstyled `<ul>` in a cell, one `<li>` per line; an item may lead with an `indicator-dot`                                                                    |
 | `table-header-cell`  | Header styling for a cell outside `<thead>`                                                                                                                 |
 | `table-cell`         | Cell styling for markup that isn't a real `<td>`                                                                                                            |
 | `table-cell-numeric` | Right-aligns, uses tabular figures and doesn't wrap                                                                                                         |

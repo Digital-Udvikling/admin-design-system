@@ -175,6 +175,79 @@ export const NowrapOverflowsItsScroll = meta.story({
   },
 });
 
+const FixedTable = ({
+  label,
+  names,
+  email,
+}: {
+  label: string;
+  names: string[];
+  email?: string;
+}) => (
+  <Table fixed aria-label={label}>
+    <colgroup>
+      <col style={{ width: "50%" }} />
+      <col />
+      <col style={{ width: "6rem" }} />
+    </colgroup>
+    <Table.Head>
+      <Table.Row>
+        <Table.HeaderCell>Name</Table.HeaderCell>
+        <Table.HeaderCell>Roles</Table.HeaderCell>
+        <Table.HeaderCell align="end">Amount</Table.HeaderCell>
+      </Table.Row>
+    </Table.Head>
+    <Table.Body>
+      {names.map((name) => (
+        <Table.Row key={name}>
+          <Table.Cell>
+            {name}
+            <Table.Description>
+              {email ?? `${name.toLowerCase().replaceAll(" ", ".")}@example.com`}
+            </Table.Description>
+          </Table.Cell>
+          <Table.Cell>
+            <Table.List>
+              <li>Admin</li>
+              <li>Editor</li>
+            </Table.List>
+          </Table.Cell>
+          <Table.Cell numeric>1.00</Table.Cell>
+        </Table.Row>
+      ))}
+    </Table.Body>
+  </Table>
+);
+
+export const FixedKeepsColumnWidths = meta.story({
+  render: () => (
+    <>
+      <FixedTable label="Short" names={["Ada"]} />
+      <FixedTable label="Long" names={["Annelise Hansen-Christoffersen of the Northern Office"]} />
+      <FixedTable label="Unbroken" names={["Ada"]} email={`${"a".repeat(80)}@example.com`} />
+      <Table.Scroll aria-label="Narrow" style={{ width: "16rem" }}>
+        <FixedTable label="Scrolled" names={["Ada"]} />
+      </Table.Scroll>
+    </>
+  ),
+  play: async ({ canvas }) => {
+    const widths = (label: string) =>
+      Array.from(
+        canvas.getByRole("table", { name: label }).querySelectorAll("thead th"),
+        (th) => th.getBoundingClientRect().width,
+      );
+    // The rows' content doesn't move the columns.
+    await expect(widths("Long")).toEqual(widths("Short"));
+    // A long unbroken value wraps inside its column instead of spilling into the next one.
+    const table = canvas.getByRole("table", { name: "Unbroken" });
+    const cell = table.querySelector("tbody th, tbody td") as HTMLElement;
+    await expect(cell.scrollWidth).toBeLessThanOrEqual(cell.clientWidth);
+    // In a scroll region narrower than its floor, the table scrolls instead of squeezing.
+    const scroller = canvas.getByRole("region", { name: "Narrow" });
+    await expect(scroller.scrollWidth).toBeGreaterThan(scroller.clientWidth);
+  },
+});
+
 export const SortableHeader = meta.story({
   render: function Sortable() {
     const [sort, setSort] = useState<TableSort>("none");

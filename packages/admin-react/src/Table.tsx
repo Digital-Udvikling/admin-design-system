@@ -21,6 +21,11 @@ export interface TableProps extends ComponentProps<"table"> {
   pinCol?: boolean;
   /** Keeps every cell on one line, so a wide table overflows its `Table.Scroll` instead of squeezing its text. */
   nowrap?: boolean;
+  /**
+   * Columns keep the widths their `<col>` elements set, whatever the rows hold; long text wraps
+   * inside its column. In a `Table.Scroll` the table is at least `--table-min-width` (`40rem`) wide.
+   */
+  fixed?: boolean;
 }
 
 function TableRoot({
@@ -30,6 +35,7 @@ function TableRoot({
   sticky,
   pinCol,
   nowrap,
+  fixed,
   className,
   ...rest
 }: TableProps) {
@@ -45,6 +51,7 @@ function TableRoot({
           sticky && "table-sticky",
           pinCol && "table-pin-col",
           nowrap && "table-nowrap",
+          fixed && "table-fixed",
         ],
         className,
       )}
@@ -173,6 +180,18 @@ function TableEmpty({ colSpan, className, children, ...rest }: TableEmptyProps) 
   );
 }
 
+export type TableDescriptionProps = ComponentProps<"span">;
+/** A muted second line in a cell, under its main value. */
+function TableDescription({ className, ...rest }: TableDescriptionProps) {
+  return <span className={cn("table-description", className)} {...rest} />;
+}
+
+export type TableListProps = ComponentProps<"ul">;
+/** A list in a cell, one `<li>` per line; an item may lead with a `StatusDot`. */
+function TableList({ className, ...rest }: TableListProps) {
+  return <ul className={cn("table-list", className)} {...rest} />;
+}
+
 /** A name is required: a screen reader announces the focusable region. */
 export type TableScrollProps = ComponentProps<"section"> &
   ({ "aria-label": string } | { "aria-labelledby": string });
@@ -195,5 +214,7 @@ export const Table = Object.assign(TableRoot, {
   HeaderCell: TableHeaderCell,
   Cell: TableCell,
   Empty: TableEmpty,
+  Description: TableDescription,
+  List: TableList,
   Scroll: TableScroll,
 });

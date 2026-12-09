@@ -106,6 +106,33 @@ describe("Table", () => {
     expect(screen.getByTestId("t")).toHaveAdminClass("table-nowrap");
   });
 
+  it("fixes the column widths with fixed", () => {
+    render(<Table fixed data-testid="t" />);
+    expect(screen.getByTestId("t")).toHaveAdminClass("table-fixed");
+  });
+
+  it("Table.Description and Table.List emit their classes", () => {
+    render(
+      <Table>
+        <Table.Body>
+          <Table.Row>
+            <Table.Cell>
+              Ada Lovelace
+              <Table.Description>ada@example.com</Table.Description>
+            </Table.Cell>
+            <Table.Cell>
+              <Table.List>
+                <li>Admin</li>
+              </Table.List>
+            </Table.Cell>
+          </Table.Row>
+        </Table.Body>
+      </Table>,
+    );
+    expect(screen.getByText("ada@example.com")).toHaveAdminClass("table-description");
+    expect(screen.getByRole("list")).toHaveAdminClass("table-list");
+  });
+
   it("pins the first column with pinCol", () => {
     render(
       <Table pinCol data-testid="t">

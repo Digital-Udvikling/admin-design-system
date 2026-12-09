@@ -1,4 +1,5 @@
 import type { ComponentProps, ReactNode } from "react";
+import { CloseIcon } from "./close-icon";
 import { cn, type SlotClasses } from "./cn";
 import {
   DialogCloseButtonBase,
@@ -11,25 +12,6 @@ import { hasNode } from "./slot";
 
 export type DialogSize = "sm" | "md" | "lg" | "auto" | "metabase";
 export type DialogClosedBy = "any" | "closerequest" | "none";
-
-function DefaultCloseIcon() {
-  return (
-    <svg
-      width="1em"
-      height="1em"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M18 6 6 18" />
-      <path d="m6 6 12 12" />
-    </svg>
-  );
-}
 
 export interface DialogContainerProps extends Omit<ComponentProps<"dialog">, "open"> {
   /** Controlled open state. Omit for uncontrolled (e.g. driven by Invoker Commands). */
@@ -84,7 +66,7 @@ export interface DialogCloseButtonProps extends ComponentProps<"button"> {
 function DialogCloseButton({ icon, children, ...rest }: DialogCloseButtonProps) {
   return (
     <DialogCloseButtonBase {...rest}>
-      {children ?? (icon !== undefined ? renderIcon(icon) : <DefaultCloseIcon />)}
+      {children ?? (icon !== undefined ? renderIcon(icon) : <CloseIcon />)}
     </DialogCloseButtonBase>
   );
 }

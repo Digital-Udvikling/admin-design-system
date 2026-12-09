@@ -14,6 +14,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - `table-list` / `<Table.List>` lists values in a cell one per line, optionally with an `indicator-dot` whose wrapped lines start under the words; `table-list-indent` / `indent` lines up the items without one. (both)
 - `indicator-status` / `<StatusDot>` with children: a dot and words whose wrapped lines start under the first word. (both)
 - `property-list-description` / `<PropertyList.Description>` puts a muted second line under a property value. (both)
+- The mobile navigation drawer has a close button at the end of its `sidebar-header` (`dialog-close` in vanilla; `<Sidebar drawerCloseLabel>` names it in React). (both)
 - `@aortl/admin-css/classes.json` lists every component and utility class of its version; the agent skill's `scripts/check-classes.mjs` checks a consumer's templates against it. (css)
 
 ### Changed

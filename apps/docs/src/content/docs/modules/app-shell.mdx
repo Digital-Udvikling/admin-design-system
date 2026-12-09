@@ -511,7 +511,7 @@ React's `<Sidebar>` takes `collapsed` / `defaultCollapsed` / `onCollapsedChange`
 
 ### Mobile drawer
 
-Below `md` the desktop sidebar hides and `<Navbar.MobileToggle>` opens it as a drawer. Esc, backdrop click, and link clicks all dismiss; focus is trapped while open. The drawer hides `<Sidebar.CollapseToggle>`, and a `<Sidebar.Footer>` that holds only the toggle. Override the drawer's accessible label via `<Sidebar drawerLabel="...">`. In vanilla the drawer is a `<dialog>`; see [Vanilla](#vanilla).
+Below `md` the desktop sidebar hides and `<Navbar.MobileToggle>` opens it as a drawer. The close button, Esc, backdrop click, and link clicks all dismiss; focus is trapped while open. The close button ends `<Sidebar.Header>`; a sidebar without one gets a header holding only the button. The drawer hides `<Sidebar.CollapseToggle>`, and a `<Sidebar.Footer>` that holds only the toggle. Override the drawer's accessible label via `<Sidebar drawerLabel="...">` and the close button's via `drawerCloseLabel`. In vanilla the drawer is a `<dialog>`; see [Vanilla](#vanilla).
 
 `<AppShell>` accepts `mobileDrawerOpen` / `defaultMobileDrawerOpen` / `onMobileDrawerOpenChange` for controlled drawer state — useful when an external trigger (a route guard, a tutorial step) needs to open it.
 
@@ -530,6 +530,10 @@ Below `md` the desktop sidebar hides and `<Navbar.MobileToggle>` opens it as a d
     </Navbar.Brand>
   </Navbar>
   <Sidebar>
+    <Sidebar.Header>
+      <BrandTile monogram="A" />
+      <Sidebar.Label>Acme</Sidebar.Label>
+    </Sidebar.Header>
     <Sidebar.Nav>
       <Sidebar.Item href="#" current icon={IconHome}>
         Dashboard
@@ -974,6 +978,7 @@ Four independent compounds. `<AppShell>` supplies only the grid and the mobile-d
 | `Sidebar`                | `defaultCollapsed`           | `boolean`                      | `false`                  |
 | `Sidebar`                | `onCollapsedChange`          | `(collapsed: boolean) => void` | —                        |
 | `Sidebar`                | `drawerLabel`                | `string`                       | `"Navigation"`           |
+| `Sidebar`                | `drawerCloseLabel`           | `string`                       | `"Close menu"`           |
 | `Sidebar.Item`           | `current`                    | `boolean`                      | `false`                  |
 | `Sidebar.Item`           | `icon`                       | component or element           | —                        |
 | `Sidebar.Item`           | `badge`                      | `ReactNode`                    | —                        |
@@ -1032,7 +1037,7 @@ The grid areas are assigned by child class — `.app-shell > .navbar`, `> .sideb
 
 The collapsed rail needs no JavaScript: check the hidden `sidebar-toggle` and `:has()` does the rest, or render `<aside class="sidebar" data-collapsed>` for a rail that starts collapsed without a toggle. Write `aria-current="page"` and the toggle's `aria-label` yourself.
 
-Below `48rem` a direct-child `sidebar` is hidden. `sidebar-drawer` and `sidebar-drawer-backdrop` are the React drawer, styled for Base UI's `[data-starting-style]` / `[data-ending-style]` transition hooks. In vanilla, put a copy of the sidebar in a [`<dialog class="dialog drawer drawer-start">`](../../components/drawer/) and open it from `navbar-mobile-toggle` with invoker commands; a `sidebar` directly inside a `drawer` fills it at the rail width, capped at `80vw`, and a `sidebar-header` or `sidebar-footer` stays pinned while `sidebar-nav` scrolls. Put `autofocus` on the current `sidebar-item`, or Chromium focuses a scrolling `sidebar-nav` first when the drawer opens:
+Below `48rem` a direct-child `sidebar` is hidden. `sidebar-drawer` and `sidebar-drawer-backdrop` are the React drawer, styled for Base UI's `[data-starting-style]` / `[data-ending-style]` transition hooks. In vanilla, put a copy of the sidebar in a [`<dialog class="dialog drawer drawer-start">`](../../components/drawer/) and open it from `navbar-mobile-toggle` with invoker commands; a `sidebar` directly inside a `drawer` fills it at the rail width, capped at `80vw`, and a `sidebar-header` or `sidebar-footer` stays pinned while `sidebar-nav` scrolls. End the copy's `sidebar-header` with a [`dialog-close`](../../components/dialog/) button that closes the drawer. Put `autofocus` on the current `sidebar-item`, or Chromium focuses a scrolling `sidebar-nav` first when the drawer opens:
 
 ```html
 <button
@@ -1045,6 +1050,19 @@ Below `48rem` a direct-child `sidebar` is hidden. `sidebar-drawer` and `sidebar-
 
 <dialog id="nav-drawer" class="dialog drawer drawer-start" closedby="any" aria-label="Navigation">
   <aside class="sidebar">
+    <div class="sidebar-header">
+      <span class="brand-tile" aria-hidden="true">A</span>
+      <span class="sidebar-label">Acme</span>
+      <button
+        type="button"
+        class="dialog-close"
+        commandfor="nav-drawer"
+        command="close"
+        aria-label="Close menu"
+      >
+        <i class="ti ti-x" aria-hidden="true"></i>
+      </button>
+    </div>
     <nav class="sidebar-nav">
       <a class="sidebar-item" href="#" aria-current="page" autofocus>
         <i class="sidebar-icon ti ti-home" aria-hidden="true"></i>

@@ -77,6 +77,7 @@ export {
   type IndicatorHorizontal,
 } from "./Indicator";
 export { StatusDot, type StatusDotProps, type StatusDotVariant } from "./StatusDot";
+export { StatusIcon, type StatusIconProps, type StatusIconVariant } from "./StatusIcon";
 export { Link, type LinkProps } from "./Link";
 export { Separator, type SeparatorProps } from "./Separator";
 export {

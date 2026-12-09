@@ -1,7 +1,9 @@
+import { IconAlertTriangle, IconCircleCheck, IconCircleX } from "@tabler/icons-react";
 import { useState } from "react";
 import { expect, waitFor } from "storybook/test";
 import preview from "../.storybook/preview";
 import { trustedInput } from "../.storybook/trusted";
+import { StatusIcon } from "./StatusIcon";
 import { Table, type TableDensity, type TableSort } from "./Table";
 
 const people = [
@@ -118,7 +120,7 @@ export const StickyHeader = meta.story({
 export const HorizontalScroll = meta.story({
   render: () => (
     <Table.Scroll aria-label="Wide" style={{ width: "20rem" }}>
-      <Table pinCol>
+      <Table stickyStart>
         <Table.Head>
           <Table.Row>
             <Table.HeaderCell>Name</Table.HeaderCell>
@@ -147,6 +149,91 @@ export const HorizontalScroll = meta.story({
     scroller.scrollLeft = 300;
     await waitFor(() => expect(scroller.scrollLeft).toBeGreaterThan(100));
     await expect(pinned.getBoundingClientRect().left).toBeCloseTo(before, 0);
+  },
+});
+
+const certifications = [
+  "Electrical safety",
+  "Working at height",
+  "Gas fitting",
+  "Refrigerants",
+  "First aid",
+  "Asbestos awareness",
+  "Confined spaces",
+  "Forklift",
+];
+const states = [
+  { icon: IconCircleCheck, variant: "success", label: "Valid" },
+  { icon: IconAlertTriangle, variant: "warning", label: "Expires soon" },
+  { icon: IconCircleX, variant: "danger", label: "Expired" },
+  null,
+] as const;
+
+/** The first column stays put while the item columns scroll under it, and nothing shows through. */
+export const MatrixScrollsUnderItsStickyColumn = meta.story({
+  render: () => (
+    <Table.Scroll aria-label="Certifications" style={{ width: "22rem" }}>
+      <Table stickyStart matrix striped>
+        <Table.Head>
+          <Table.Row>
+            <Table.HeaderCell>Person</Table.HeaderCell>
+            {certifications.map((c) => (
+              <Table.HeaderCell key={c} align="center">
+                {c}
+              </Table.HeaderCell>
+            ))}
+          </Table.Row>
+        </Table.Head>
+        <Table.Body>
+          {people.map((p, row) => (
+            <Table.Row key={p.email} selected={row === 1}>
+              <Table.Cell>{p.name}</Table.Cell>
+              {certifications.map((c, i) => {
+                const state = states[(row + i) % states.length];
+                return (
+                  <Table.Cell key={c} align="center">
+                    {state ? <StatusIcon {...state} /> : "–"}
+                  </Table.Cell>
+                );
+              })}
+            </Table.Row>
+          ))}
+        </Table.Body>
+      </Table>
+    </Table.Scroll>
+  ),
+  play: async ({ canvas }) => {
+    const scroller = canvas.getByRole("region", { name: "Certifications" });
+    await expect(scroller.scrollWidth).toBeGreaterThan(scroller.clientWidth);
+    const sticky = [
+      canvas.getByRole("columnheader", { name: "Person" }),
+      ...people.map((p) => canvas.getByRole("cell", { name: p.name })),
+    ];
+    const before = sticky.map((cell) => cell.getBoundingClientRect().left);
+    const edge = getComputedStyle(sticky[1]!, "::after").backgroundImage;
+    scroller.scrollLeft = 160;
+    await waitFor(() => expect(scroller.scrollLeft).toBeGreaterThan(100));
+    for (const [i, cell] of sticky.entries()) {
+      const box = cell.getBoundingClientRect();
+      await expect(box.left).toBeCloseTo(before[i]!, 0);
+      // The cell's own box is on top just inside its end edge, where the columns pass under it.
+      const hit = document.elementFromPoint(box.right - 2, box.top + box.height / 2);
+      await expect(hit === cell || cell.contains(hit)).toBe(true);
+      await expect(getComputedStyle(cell).backgroundColor).not.toBe("rgba(0, 0, 0, 0)");
+    }
+    // The header corner sits above the scrolled header cells, which wrap onto several lines.
+    const corner = sticky[0]!;
+    const box = corner.getBoundingClientRect();
+    for (const y of [box.top + 4, box.top + box.height / 2]) {
+      for (const x of [box.left + box.width / 2, box.right - 4]) {
+        const hit = document.elementFromPoint(x, y);
+        await expect(hit === corner || corner.contains(hit), `corner at ${x},${y}`).toBe(true);
+      }
+    }
+    // The separator's shadow follows the scroll: none at rest, there once content is under it.
+    await waitFor(() =>
+      expect(getComputedStyle(sticky[1]!, "::after").backgroundImage).not.toBe(edge),
+    );
   },
 });
 

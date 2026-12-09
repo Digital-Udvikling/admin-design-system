@@ -209,7 +209,7 @@
   }
   /* Opaque header cells: the header wash over the container fill. */
   .table-sticky thead :where(th),
-  .table-pin-col thead > tr > :first-child {
+  :is(.table-sticky-start, .table-pin-col) thead > tr > :first-child {
     background:
       linear-gradient(var(--color-surface-stripe), var(--color-surface-stripe)),
       var(--surface-current, var(--color-surface));
@@ -297,32 +297,54 @@
     --_table-row-bg: transparent;
   }
 
-  /* Pinned first column; needs an overflow-x ancestor (see table-scroll). The edge is an
-     inset shadow, since a collapsed border scrolls away with the grid. */
-  .table-pin-col {
+  /* Sticky first column; needs an overflow-x ancestor (see table-scroll). The edge is an inset
+     hairline, since a collapsed border scrolls away with the grid, and a shadow beyond it fades in
+     over the first 1rem of scroll from the region's timeline. table-pin-col is the old name. */
+  :is(.table-sticky-start, .table-pin-col) {
     --_table-pin-edge: -1px;
+    --_table-pin-side: right;
   }
-  .table-pin-col:dir(rtl) {
+  :is(.table-sticky-start, .table-pin-col):dir(rtl) {
     --_table-pin-edge: 1px;
+    --_table-pin-side: left;
   }
-  .table-pin-col :where(thead, tbody, tfoot) > tr > :first-child {
+  :is(.table-sticky-start, .table-pin-col) :where(thead, tbody, tfoot) > tr > :first-child {
     position: sticky;
     inset-inline-start: 0;
     box-shadow: inset var(--_table-pin-edge) 0 0 var(--_table-row-divider, var(--color-border));
   }
+  /* The same gradient as the region's own start shadow, which the column covers. A row-link's
+     overlay is the cell's ::before, so this is ::after. */
+  :is(.table-sticky-start, .table-pin-col) :where(thead, tbody, tfoot) > tr > :first-child::after {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 100%;
+    width: 0.75rem;
+    pointer-events: none;
+    background-image: linear-gradient(
+      to var(--_table-pin-side),
+      color-mix(
+        in oklab,
+        var(--_table-scroll-shadow, transparent) calc(var(--_table-scroll-at-start, 0) * 100%),
+        transparent
+      ),
+      transparent
+    );
+  }
   /* Opaque so scrolled content doesn't show through; z-index 2 clears the
      controls table-row-link lifts to 1. */
-  .table-pin-col :where(tbody, tfoot) > tr > :first-child {
+  :is(.table-sticky-start, .table-pin-col) :where(tbody, tfoot) > tr > :first-child {
     z-index: 2;
     background:
       linear-gradient(var(--_table-row-bg, transparent), var(--_table-row-bg, transparent)),
       var(--surface-current, var(--color-surface));
   }
   /* Header corner sits above the body column and the sticky header row. */
-  .table-pin-col thead > tr > :first-child {
+  :is(.table-sticky-start, .table-pin-col) thead > tr > :first-child {
     z-index: 11;
   }
-  .table-sticky.table-pin-col thead > tr > :first-child {
+  .table-sticky:is(.table-sticky-start, .table-pin-col) thead > tr > :first-child {
     box-shadow:
       inset var(--_table-pin-edge) 0 0 var(--color-border),
       inset 0 -1px 0 var(--color-border-strong);
@@ -381,6 +403,18 @@
      table-scroll the table keeps a floor and scrolls instead. */
   .table-scroll > .table-fixed {
     min-width: var(--table-min-width, 40rem);
+  }
+
+  /* Matrix: one column per item, header names wrapping between words onto lines that end on the
+     body. A long word overflows its column rather than breaking inside it. */
+  .table-matrix :where(thead th),
+  .table-matrix .table-header-cell {
+    vertical-align: bottom;
+    white-space: normal;
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: manual;
+    text-wrap: balance;
   }
 
   /* A muted second fact under the cell's main value. Normal weight under a row header. */

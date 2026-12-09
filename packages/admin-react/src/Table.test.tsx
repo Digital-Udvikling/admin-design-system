@@ -155,6 +155,21 @@ describe("Table", () => {
     expect(screen.getByTestId("t")).toHaveAdminClass("table-pin-col");
   });
 
+  it("keeps the first column in view with stickyStart, and sets up a matrix with matrix", () => {
+    render(
+      <Table stickyStart matrix data-testid="t">
+        <Table.Body>
+          <Table.Row>
+            <Table.Cell>x</Table.Cell>
+          </Table.Row>
+        </Table.Body>
+      </Table>,
+    );
+    const table = screen.getByTestId("t");
+    expect(table).toHaveAdminClass("table-sticky-start", "table-matrix");
+    expect(table).not.toHaveAdminClass("table-pin-col");
+  });
+
   it("Table.Empty renders a spanning message row", () => {
     render(
       <Table>

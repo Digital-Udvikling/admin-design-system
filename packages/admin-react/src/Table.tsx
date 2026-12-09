@@ -15,10 +15,18 @@ export interface TableProps extends ComponentProps<"table"> {
   /** Pins `<thead>`; requires a scrolling ancestor such as `Table.Scroll` with a `max-height`. */
   sticky?: boolean;
   /**
-   * Pins the first column against horizontal scroll; requires an overflow-x ancestor such as `Table.Scroll`.
-   * Put an `asLink` row's link in a later column; the pinned cell stays outside the row's hit area.
+   * Keeps the first cell of every row in view when the table scrolls sideways, with a shadow on its
+   * edge once content scrolls under it; requires an overflow-x ancestor such as `Table.Scroll`.
+   * An `asLink` row's hit area leaves out the sticky cell, and a link in the sticky cell covers only that cell.
    */
+  stickyStart?: boolean;
+  /** @deprecated Use `stickyStart`; renders the same column under the old class `table-pin-col`. */
   pinCol?: boolean;
+  /**
+   * One column per item: header cells align to the bottom and wrap between words, never inside one.
+   * Centre the item cells with `align="center"`.
+   */
+  matrix?: boolean;
   /** Keeps every cell on one line, so a wide table overflows its `Table.Scroll` instead of squeezing its text. */
   nowrap?: boolean;
   /**
@@ -33,7 +41,9 @@ function TableRoot({
   bordered,
   density = "default",
   sticky,
+  stickyStart,
   pinCol,
+  matrix,
   nowrap,
   fixed,
   className,
@@ -49,7 +59,9 @@ function TableRoot({
           density === "compact" && "table-compact",
           density === "relaxed" && "table-relaxed",
           sticky && "table-sticky",
+          stickyStart && "table-sticky-start",
           pinCol && "table-pin-col",
+          matrix && "table-matrix",
           nowrap && "table-nowrap",
           fixed && "table-fixed",
         ],
@@ -203,7 +215,7 @@ export type TableScrollProps = ComponentProps<"section"> &
   ({ "aria-label": string } | { "aria-labelledby": string });
 /**
  * Scroll region for wide tables, and the scrolling ancestor `sticky` (with a `max-height`) and
- * `pinCol` need. A `<section>` with `tabIndex={0}`, so it scrolls by keyboard.
+ * `stickyStart` need. A `<section>` with `tabIndex={0}`, so it scrolls by keyboard.
  */
 function TableScroll({ className, ...rest }: TableScrollProps) {
   return (

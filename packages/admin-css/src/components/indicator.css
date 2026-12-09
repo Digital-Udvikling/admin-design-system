@@ -1,3 +1,12 @@
+/* The cap height of the text an indicator-icon sits in, taken where the icon's parent sets its
+   font: the icon's own font is the icon font. Registered so 1cap resolves on the parent. The
+   initial value (an initial value can't be in rem) is that of 14px text. */
+@property --_indicator-cap {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 9.8px;
+}
+
 @layer components {
   /* Floats a small element (badge, dot) at a corner/edge of an anchor.
      Placement is var-driven so a horizontal and a vertical modifier compose
@@ -127,6 +136,40 @@
   .indicator-dot:not(.indicator-item) {
     vertical-align: calc(0.5cap - 0.25rem);
     margin-inline-end: 0.25rem;
+  }
+
+  /* Status glyph on its own (<i class="ti …"> or a wrapper around an <svg>), centred on the cap
+     height of the text beside it as a standalone dot is. overflow: hidden puts the baseline of
+     the 1em box at its bottom edge, as an svg's is. Tones use the dot colours, 3:1 on surface. */
+  .indicator-icon {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    overflow: hidden;
+    font-size: 1.125rem;
+    line-height: 1;
+    vertical-align: calc(var(--_indicator-cap) / 2 - 0.5em);
+    @apply text-dot-neutral;
+  }
+  :has(> .indicator-icon) {
+    --_indicator-cap: 1cap;
+  }
+  .indicator-icon > svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .indicator-icon-info {
+    @apply text-info;
+  }
+  .indicator-icon-success {
+    @apply text-dot-success;
+  }
+  .indicator-icon-warning {
+    @apply text-dot-warning;
+  }
+  .indicator-icon-danger {
+    @apply text-danger;
   }
 
   /* Dot + words whose wrapped lines start under the first word: the dot hangs in the indent

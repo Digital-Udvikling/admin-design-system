@@ -103,16 +103,16 @@
 
   /* Status dot — an empty `.badge` is still a pill; a dot must be round. */
   .indicator-dot {
-    @apply inline-block w-2 h-2 rounded-full bg-text-muted;
+    @apply inline-block w-2 h-2 rounded-full bg-dot-neutral;
   }
   .indicator-dot-info {
     @apply bg-info;
   }
   .indicator-dot-success {
-    @apply bg-success;
+    @apply bg-dot-success;
   }
   .indicator-dot-warning {
-    @apply bg-warning;
+    @apply bg-dot-warning;
   }
   .indicator-dot-danger {
     @apply bg-danger;
@@ -121,10 +121,23 @@
     @apply bg-primary;
   }
 
-  /* Standalone, beside its text label ("● Online"). */
+  /* Standalone, beside its text label ("● Online"). A label starts with a capital, so the dot
+     centres on the cap height: an empty inline-block's baseline is its bottom edge, raised to
+     half the cap height less half the dot. `middle` (the x-height) would drop it. */
   .indicator-dot:not(.indicator-item) {
-    vertical-align: middle;
+    vertical-align: calc(0.5cap - 0.25rem);
     margin-inline-end: 0.25rem;
+  }
+
+  /* Dot + words whose wrapped lines start under the first word: the dot hangs in the indent
+     (its 0.5rem plus its 0.25rem margin). */
+  .indicator-status {
+    display: inline-block;
+    padding-inline-start: 0.75rem;
+    text-indent: -0.75rem;
+  }
+  .indicator-status > * {
+    text-indent: 0;
   }
 
   /* Forced colors replaces the fill with Canvas, which erases the dot. */

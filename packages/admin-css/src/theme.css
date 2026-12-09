@@ -251,6 +251,14 @@
   --color-info-muted: light-dark(var(--color-blue-50), var(--color-blue-950));
   --color-info-content: light-dark(var(--color-paper), var(--color-black));
 
+  /* Status dot fills that differ from their state colour. A dot is a graphic (3:1 on surface)
+     told apart by colour and lightness: neutral is base-500/600 (3.7:1), success green-700/300
+     (6.2:1 / 8.0:1), 1.65× and 2.2× the neutral's luminance contrast. Warning is yellow-600 in
+     light, as yellow-400 is 2.4:1 on paper. */
+  --color-dot-neutral: light-dark(var(--color-base-500), var(--color-base-600));
+  --color-dot-success: light-dark(var(--color-green-700), var(--color-green-300));
+  --color-dot-warning: light-dark(var(--color-yellow-600), var(--color-yellow-400));
+
   /* Categorical: colour-codes kinds (event types, series), never states. Each is the
      step nearest 600/400 that reaches 4.5:1 as text on surface, surface-muted and
      its own -muted tint; the fills are those tints. */

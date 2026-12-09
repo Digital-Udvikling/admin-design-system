@@ -11,7 +11,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - A `table-scroll` shows a shadow on each inline edge that has more to scroll to. (css)
 - `table-fixed` / `<Table fixed>` keeps column widths whatever the rows hold; in a `table-scroll` it scrolls below `--table-min-width`. (both)
 - `table-description` / `<Table.Description>` puts a muted second line in a cell. (both)
-- `table-list` / `<Table.List>` lists values in a cell one per line, optionally with an `indicator-dot`. (both)
+- `table-list` / `<Table.List>` lists values in a cell one per line, optionally with an `indicator-dot` whose wrapped lines start under the words; `table-list-indent` / `indent` lines up the items without one. (both)
+- `indicator-status` / `<StatusDot>` with children: a dot and words whose wrapped lines start under the first word. (both)
 - `@aortl/admin-css/classes.json` lists every component and utility class of its version; the agent skill's `scripts/check-classes.mjs` checks a consumer's templates against it. (css)
 
 ### Changed
@@ -20,6 +21,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Fixed
 
+- Every `indicator-dot` tone reaches 3:1 on the surface, and a success dot differs from a neutral one in lightness, not only hue (`--color-dot-*`). (css)
+- A standalone `indicator-dot` centres on the capitals of its label instead of sitting below them. (css)
 - A disabled `required` control no longer puts an asterisk on its `field-label`. (css)
 
 ## [0.23.0] - 2026-10-15

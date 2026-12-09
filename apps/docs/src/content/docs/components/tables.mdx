@@ -811,6 +811,128 @@ An auto-layout table sizes its columns to the rows it holds, so they move when a
 
 A fixed table needs no `table-nowrap`: its text wraps inside the column, and with `table-nowrap` it would spill into the next one.
 
+#### Actions in a fixed table
+
+Body rows align to the top, so the actions cell keeps a block padding that centres a `btn-sm` (square or not) on the first line of the row's text, at every density. In `table-compact` the row is shorter than a `btn-sm`, so the button there is 24px tall. Text in the actions cell starts where it does in the other cells. A status whose words can wrap goes in an [`indicator-status`](../indicator/#status-that-wraps) (React `StatusDot` with children), so its second line starts under the words.
+
+:::example
+
+```html
+<table class="table table-fixed">
+  <colgroup>
+    <col style="width: 30%" />
+    <col />
+    <col style="width: 8rem" />
+    <col style="width: 9rem" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Customer</th>
+      <th>Product</th>
+      <th>Status</th>
+      <th aria-label="Actions"></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Ada Lovelace</td>
+      <td>Desk lamp</td>
+      <td>
+        <span class="indicator-status"
+          ><span class="indicator-dot indicator-dot-success" aria-hidden="true"></span
+          >Delivered</span
+        >
+      </td>
+      <td class="table-cell-actions">
+        <button type="button" class="btn btn-sm">Edit</button>
+        <button
+          type="button"
+          class="btn btn-ghost btn-sm btn-square"
+          aria-label="More for Ada Lovelace"
+        >
+          <i class="ti ti-dots-vertical" aria-hidden="true"></i>
+        </button>
+      </td>
+    </tr>
+    <tr>
+      <td>Annelise Hansen-Christoffersen</td>
+      <td>Adjustable standing desk with cable tray and two drawers</td>
+      <td>
+        <span class="indicator-status"
+          ><span class="indicator-dot indicator-dot-warning" aria-hidden="true"></span>Awaiting
+          payment</span
+        >
+      </td>
+      <td class="table-cell-actions">
+        <button type="button" class="btn btn-sm">Edit</button>
+        <button
+          type="button"
+          class="btn btn-ghost btn-sm btn-square"
+          aria-label="More for Annelise Hansen-Christoffersen"
+        >
+          <i class="ti ti-dots-vertical" aria-hidden="true"></i>
+        </button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+```
+
+```tsx
+<Table fixed>
+  <colgroup>
+    <col style={{ width: "30%" }} />
+    <col />
+    <col style={{ width: "8rem" }} />
+    <col style={{ width: "9rem" }} />
+  </colgroup>
+  <Table.Head>
+    <Table.Row>
+      <Table.HeaderCell>Customer</Table.HeaderCell>
+      <Table.HeaderCell>Product</Table.HeaderCell>
+      <Table.HeaderCell>Status</Table.HeaderCell>
+      <Table.HeaderCell aria-label="Actions" />
+    </Table.Row>
+  </Table.Head>
+  <Table.Body>
+    <Table.Row>
+      <Table.Cell>Ada Lovelace</Table.Cell>
+      <Table.Cell>Desk lamp</Table.Cell>
+      <Table.Cell>
+        <StatusDot variant="success">Delivered</StatusDot>
+      </Table.Cell>
+      <Table.Cell actions>
+        <Button size="sm">Edit</Button>
+        <Button
+          variant="ghost"
+          size="sm"
+          icon={IconDotsVertical}
+          aria-label="More for Ada Lovelace"
+        />
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>Annelise Hansen-Christoffersen</Table.Cell>
+      <Table.Cell>Adjustable standing desk with cable tray and two drawers</Table.Cell>
+      <Table.Cell>
+        <StatusDot variant="warning">Awaiting payment</StatusDot>
+      </Table.Cell>
+      <Table.Cell actions>
+        <Button size="sm">Edit</Button>
+        <Button
+          variant="ghost"
+          size="sm"
+          icon={IconDotsVertical}
+          aria-label="More for Annelise Hansen-Christoffersen"
+        />
+      </Table.Cell>
+    </Table.Row>
+  </Table.Body>
+</Table>
+```
+
+:::
+
 ### Second line
 
 `table-description` (React `Table.Description`) puts a second fact under a cell's main value, muted, so the main values read down the column.
@@ -893,12 +1015,17 @@ A fixed table needs no `table-nowrap`: its text wraps inside the column, and wit
 
 ### List in a cell
 
-`table-list` (React `Table.List`) is a `<ul>` with one item per line. An item may lead with an [`indicator-dot`](../indicator/) when the words beside it state the same fact.
+`table-list` (React `Table.List`) is a `<ul>` with one item per line. An item may lead with an [`indicator-dot`](../indicator/) when the words beside it state the same fact; a wrapped line of that item starts under its words. `table-list-indent` (React `indent`) puts the items without a dot on the same indent.
 
 :::example
 
 ```html
-<table class="table">
+<table class="table table-fixed">
+  <colgroup>
+    <col style="width: 9rem" />
+    <col style="width: 11rem" />
+    <col />
+  </colgroup>
   <thead>
     <tr>
       <th>Product</th>
@@ -910,18 +1037,16 @@ A fixed table needs no `table-nowrap`: its text wraps inside the column, and wit
     <tr>
       <th scope="row">Desk lamp</th>
       <td>
-        <ul class="table-list">
+        <ul class="table-list table-list-indent">
           <li>
             <span class="indicator-dot indicator-dot-success" aria-hidden="true"></span>Copenhagen:
             24
           </li>
           <li>
-            <span class="indicator-dot indicator-dot-warning" aria-hidden="true"></span>Oslo: 3
+            <span class="indicator-dot indicator-dot-warning" aria-hidden="true"></span>Oslo: 3,
+            more arriving on 14 May
           </li>
-          <li>
-            <span class="indicator-dot indicator-dot-danger" aria-hidden="true"></span>Stockholm:
-            none
-          </li>
+          <li>Stockholm: not stocked</li>
         </ul>
       </td>
       <td>
@@ -952,7 +1077,12 @@ A fixed table needs no `table-nowrap`: its text wraps inside the column, and wit
 ```
 
 ```tsx
-<Table>
+<Table fixed>
+  <colgroup>
+    <col style={{ width: "9rem" }} />
+    <col style={{ width: "11rem" }} />
+    <col />
+  </colgroup>
   <Table.Head>
     <Table.Row>
       <Table.HeaderCell>Product</Table.HeaderCell>
@@ -964,19 +1094,16 @@ A fixed table needs no `table-nowrap`: its text wraps inside the column, and wit
     <Table.Row>
       <Table.HeaderCell scope="row">Desk lamp</Table.HeaderCell>
       <Table.Cell>
-        <Table.List>
+        <Table.List indent>
           <li>
             <StatusDot variant="success" />
             Copenhagen: 24
           </li>
           <li>
             <StatusDot variant="warning" />
-            Oslo: 3
+            Oslo: 3, more arriving on 14 May
           </li>
-          <li>
-            <StatusDot variant="danger" />
-            Stockholm: none
-          </li>
+          <li>Stockholm: not stocked</li>
         </Table.List>
       </Table.Cell>
       <Table.Cell>
@@ -1727,7 +1854,7 @@ A table never owns a scroll region. `sticky`, `pinCol`, and horizontal overflow 
 | `Table.Cell`        | `<td>`                  | `table-cell`                                         |
 | `Table.Empty`       | its own `<tr>` + `<td>` | `table-empty`                                        |
 | `Table.Description` | `<span>`                | `table-description`                                  |
-| `Table.List`        | `<ul>`                  | `table-list`                                         |
+| `Table.List`        | `<ul>`                  | `table-list`; `table-list-indent` when `indent`      |
 | `Table.Scroll`      | `<section>`             | `table-scroll`                                       |
 
 | Part                             | Prop       | Type                                    | Default     |
@@ -1739,6 +1866,7 @@ A table never owns a scroll region. `sticky`, `pinCol`, and horizontal overflow 
 | `Table`                          | `pinCol`   | `boolean`                               | `false`     |
 | `Table`                          | `nowrap`   | `boolean`                               | `false`     |
 | `Table`                          | `fixed`    | `boolean`                               | `false`     |
+| `Table.List`                     | `indent`   | `boolean`                               | `false`     |
 | `Table.Row`                      | `selected` | `boolean`                               | `false`     |
 | `Table.Row`                      | `asLink`   | `boolean`                               | `false`     |
 | `Table.Cell`, `Table.HeaderCell` | `align`    | `"start" \| "center" \| "end"`          | `"start"`   |
@@ -1767,12 +1895,13 @@ Plus each element's native attributes. `Table` takes no `classNames` — every p
 | `table-fixed`        | `table-layout: fixed`: columns take their `<col>` widths whatever the rows hold, and text wraps inside them; headers wrap too                               |
 | `--table-min-width`  | Floor of a `table-fixed` in a `table-scroll`, which scrolls below it. Default `40rem`                                                                       |
 | `table-description`  | Muted second line in a cell, under its main value; normal weight in a row header                                                                            |
-| `table-list`         | Unstyled `<ul>` in a cell, one `<li>` per line; an item may lead with an `indicator-dot`                                                                    |
+| `table-list`         | Unstyled `<ul>` in a cell, one `<li>` per line; an item may lead with an `indicator-dot`, which hangs so a wrapped line starts under the words              |
+| `table-list-indent`  | On a `table-list`: items without a leading dot start under the words of those with one                                                                      |
 | `table-header-cell`  | Header styling for a cell outside `<thead>`                                                                                                                 |
 | `table-cell`         | Cell styling for markup that isn't a real `<td>`                                                                                                            |
 | `table-cell-numeric` | Right-aligns, uses tabular figures and doesn't wrap                                                                                                         |
 | `table-cell-gutter`  | `1.5rem` centered status column with muted text — colour the icon yourself when status carries meaning                                                      |
-| `table-cell-actions` | Trailing row-actions column: shrinks to its controls, right-aligned, no block padding                                                                       |
+| `table-cell-actions` | Trailing row-actions column: shrinks to its controls, right-aligned, no block padding; in `table-fixed`, padding that centres a `btn-sm` on the first line  |
 | `table-empty`        | Centered muted message cell; set `colspan` to the column count                                                                                              |
 | `table-row-link`     | Row-filling hit area taken from the row's first `<a>`, which is set in medium weight                                                                        |
 | `table-sort`         | Text button for a sortable header; its indicator follows the cell's `aria-sort`                                                                             |

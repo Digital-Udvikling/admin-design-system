@@ -11,10 +11,10 @@ const meta = preview.meta({
 export const Default = meta.story();
 
 const tones: [StatusDotVariant, string][] = [
-  ["neutral", "--color-text-muted"],
+  ["neutral", "--color-dot-neutral"],
   ["info", "--color-info"],
-  ["success", "--color-success"],
-  ["warning", "--color-warning"],
+  ["success", "--color-dot-success"],
+  ["warning", "--color-dot-warning"],
   ["danger", "--color-danger"],
   ["primary", "--color-primary"],
 ];

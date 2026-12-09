@@ -133,6 +133,15 @@ describe("Table", () => {
     expect(screen.getByRole("list")).toHaveAdminClass("table-list");
   });
 
+  it("Table.List indent emits table-list-indent", () => {
+    render(
+      <Table.List indent>
+        <li>Admin</li>
+      </Table.List>,
+    );
+    expect(screen.getByRole("list")).toHaveAdminClass("table-list", "table-list-indent");
+  });
+
   it("pins the first column with pinCol", () => {
     render(
       <Table pinCol data-testid="t">

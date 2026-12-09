@@ -89,6 +89,12 @@ Primary, System accent and the state families (danger, success, warning, info) s
 - Muted — `--color-info-muted`
 - Content — `--color-info-content`
 
+**Status dot** — Fills of an indicator-dot where its state colour would not reach 3:1 on the surface or would match the neutral dot's lightness. Info, danger and primary dots use their base colour.
+
+- Neutral — `--color-dot-neutral`
+- Success — `--color-dot-success`
+- Warning — `--color-dot-warning`
+
 **Border** — Dividers and outlines.
 
 - Base — `--color-border`

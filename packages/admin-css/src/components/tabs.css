@@ -11,10 +11,13 @@
     position: relative;
   }
 
+  /* A minimum height, not a height, and a 1.25 line height: a label that wraps (a phone, a
+     full-width list) grows the tab with readable line spacing; a one-line tab keeps its height.
+     tabs-wrap keeps each label on one line and wraps whole tabs instead. */
   .tabs .tab {
     @apply inline-flex items-center gap-1.5
-           px-3 h-9
-           text-sm leading-none font-medium
+           px-3 min-h-9
+           text-sm leading-[1.25] font-medium text-start
            text-text-muted bg-transparent
            border-0 cursor-pointer select-none
            transition-colors duration-150
@@ -104,7 +107,7 @@
   /* Above the sliding thumb (::before below). Segment = control height − 6px (2px padding
      + 1px border per side), so the track matches `.btn` at each size. */
   .tabs-boxed .tab {
-    @apply rounded relative z-[1] h-6.5;
+    @apply rounded relative z-[1] min-h-6.5;
   }
 
   .tabs-boxed .tab[data-selected],
@@ -201,7 +204,7 @@
   }
 
   .tabs-full-width:not([data-orientation="vertical"]) .tab {
-    @apply flex-1 justify-center;
+    @apply flex-1 justify-center text-center;
   }
 
   /* Wrap long, free-text labels onto new rows instead of overflowing or
@@ -215,19 +218,19 @@
   }
 
   .tabs-sm .tab {
-    @apply px-2 h-7 text-xs;
+    @apply px-2 min-h-7 text-xs;
   }
 
   .tabs-lg .tab {
-    @apply px-4 h-11 text-base;
+    @apply px-4 min-h-11 text-base;
   }
 
   .tabs-boxed.tabs-sm .tab {
-    @apply h-5;
+    @apply min-h-5;
   }
 
   .tabs-boxed.tabs-lg .tab {
-    @apply h-8;
+    @apply min-h-8;
   }
 
   /* Base UI makes the open panel a tab stop. */

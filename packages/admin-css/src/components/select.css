@@ -1,13 +1,22 @@
 @layer components {
   .select {
-    @apply inline-flex items-center gap-2 w-full min-w-0 px-3 py-2
-           rounded-md text-sm leading-none text-left
+    --_select-py: 0.5rem;
+    @apply inline-flex items-center gap-2 w-full min-w-0 px-3
+           rounded-md text-sm leading-[1.25] text-left
            bg-surface text-text
            border border-border hover:border-border-strong
            cursor-pointer select-none
            transition-colors duration-150
            focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus
            disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  /* Line height 1.25, as leading-none cuts a native <select>'s descenders in Chromium. The block
+     padding gives back the 0.125em per side that adds, and the floor is the leading-none height,
+     so each size keeps its 26/32/38px. */
+  .select {
+    padding-block: calc(var(--_select-py) - 0.125em);
+    min-block-size: calc(1em + 2 * var(--_select-py) + 2px);
   }
 
   .select > :is(i, svg) {
@@ -35,11 +44,13 @@
   }
 
   .select-sm {
-    @apply text-xs px-2.5 py-1.5;
+    --_select-py: 0.375rem;
+    @apply text-xs px-2.5;
   }
 
   .select-lg {
-    @apply text-base px-4 py-2.5;
+    --_select-py: 0.625rem;
+    @apply text-base px-4;
   }
 
   /* A replaced <select> can't host a tinted ::after and data URIs can't read
@@ -78,7 +89,7 @@
     @apply text-text;
   }
 
-  /* Clip only the inline axis: under leading-none an overflow-hidden box cuts descenders. */
+  /* Clip only the inline axis: an overflow-hidden box would cut descenders. */
   .select-value {
     @apply min-w-0 overflow-x-clip text-ellipsis whitespace-nowrap;
   }

@@ -211,4 +211,21 @@ describe("PropertyList", () => {
     );
     expect(screen.queryByRole("heading")).not.toBeInTheDocument();
   });
+
+  it("PropertyList.Description emits its class", () => {
+    render(
+      <PropertyList>
+        <PropertyList.Item
+          label="Owner"
+          value={
+            <>
+              Ada Lovelace
+              <PropertyList.Description>Since 2024</PropertyList.Description>
+            </>
+          }
+        />
+      </PropertyList>,
+    );
+    expect(screen.getByText("Since 2024")).toHaveAdminClass("property-list-description");
+  });
 });

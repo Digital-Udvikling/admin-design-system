@@ -28,6 +28,10 @@ const meta = preview.meta({
         </Navbar.Brand>
       </Navbar>
       <Sidebar>
+        <Sidebar.Header>
+          <BrandTile monogram="A" />
+          <Sidebar.Label>Acme</Sidebar.Label>
+        </Sidebar.Header>
         <Sidebar.Nav>
           <Sidebar.Item href="#" current icon={IconHome}>
             Dashboard
@@ -109,5 +113,20 @@ export const MobileDrawer = meta.story({
     await userEvent.keyboard("{Escape}");
     await waitFor(() => expect(canvas.queryByRole("dialog")).not.toBeInTheDocument());
     await expect(toggle).toHaveFocus();
+
+    // The close button sits in the header row, beside the brand, and closes the drawer.
+    await userEvent.click(toggle);
+    const close = await canvas.findByRole("button", { name: "Close menu" });
+    const header = close.parentElement as HTMLElement;
+    const brand = header.firstElementChild as HTMLElement;
+    const closeBox = close.getBoundingClientRect();
+    const brandBox = brand.getBoundingClientRect();
+    await expect(header.getBoundingClientRect().height).toBe(48);
+    await expect(
+      Math.abs(closeBox.top + closeBox.height / 2 - (brandBox.top + brandBox.height / 2)),
+    ).toBeLessThan(1);
+    await userEvent.click(close);
+    await waitFor(() => expect(canvas.queryByRole("dialog")).not.toBeInTheDocument());
+    await expect(args.onMobileDrawerOpenChange).toHaveBeenLastCalledWith(false);
   },
 });

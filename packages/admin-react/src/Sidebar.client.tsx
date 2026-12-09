@@ -1,8 +1,9 @@
 "use client";
 
 import { Dialog as BaseDialog } from "@base-ui/react/dialog";
-import { createContext, useContext, useState } from "react";
+import { createContext, useContext, useLayoutEffect, useMemo, useState } from "react";
 import { useAppShell } from "./AppShell.client";
+import { CloseIcon } from "./close-icon";
 import { cn } from "./cn";
 import { PortalContainerContext } from "./portal-context";
 import type { SidebarCollapseToggleProps, SidebarCollapsibleProps, SidebarProps } from "./Sidebar";
@@ -14,11 +15,36 @@ interface SidebarContextValue {
 
 const SidebarContext = createContext<SidebarContextValue | null>(null);
 
+interface SidebarDrawerValue {
+  closeLabel: string;
+  /** Registers a close button in a `Sidebar.Header`; returns its unregister. */
+  claimClose: () => () => void;
+}
+
+/** Set inside the mobile drawer only, so the rail renders no close button. */
+const SidebarDrawerContext = createContext<SidebarDrawerValue | null>(null);
+
+function DrawerCloseButton({ label }: { label: string }) {
+  return (
+    <BaseDialog.Close className={cn("dialog-close", undefined)} aria-label={label}>
+      <CloseIcon />
+    </BaseDialog.Close>
+  );
+}
+
+/** The close button that `Sidebar.Header` ends with; nothing outside the mobile drawer. */
+export function SidebarDrawerClose() {
+  const drawer = useContext(SidebarDrawerContext);
+  useLayoutEffect(() => drawer?.claimClose(), [drawer]);
+  return drawer ? <DrawerCloseButton label={drawer.closeLabel} /> : null;
+}
+
 export function SidebarRoot({
   collapsed,
   defaultCollapsed,
   onCollapsedChange,
   drawerLabel = "Navigation",
+  drawerCloseLabel = "Close menu",
   className,
   classNames,
   children,
@@ -29,6 +55,18 @@ export function SidebarRoot({
   const portalContainer = useContext(PortalContainerContext);
   const [internalCollapsed, setInternalCollapsed] = useState(defaultCollapsed ?? false);
   const isCollapsed = collapsed ?? internalCollapsed;
+  // A drawer whose children have no Sidebar.Header gets a header holding only the close button.
+  const [headerCloses, setHeaderCloses] = useState(0);
+  const drawerValue = useMemo<SidebarDrawerValue>(
+    () => ({
+      closeLabel: drawerCloseLabel,
+      claimClose: () => {
+        setHeaderCloses((n) => n + 1);
+        return () => setHeaderCloses((n) => n - 1);
+      },
+    }),
+    [drawerCloseLabel],
+  );
   const setCollapsed = (next: boolean) => {
     if (collapsed === undefined) setInternalCollapsed(next);
     onCollapsedChange?.(next);
@@ -60,7 +98,14 @@ export function SidebarRoot({
                 }
               }}
             >
-              {children}
+              <SidebarDrawerContext.Provider value={drawerValue}>
+                {headerCloses === 0 ? (
+                  <div className={cn("sidebar-header", undefined)}>
+                    <DrawerCloseButton label={drawerCloseLabel} />
+                  </div>
+                ) : null}
+                {children}
+              </SidebarDrawerContext.Provider>
             </BaseDialog.Popup>
           </BaseDialog.Portal>
         </BaseDialog.Root>

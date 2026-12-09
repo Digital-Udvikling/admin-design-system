@@ -127,6 +127,53 @@ describe("Sidebar", () => {
     expect(drawer?.closest(adminSelector("admin-root"))).not.toBeNull();
   });
 
+  describe("drawer close button", () => {
+    it("ends the Sidebar.Header in the drawer and closes it", async () => {
+      const user = userEvent.setup();
+      const onChange = vi.fn();
+      render(
+        <AppShell hasSidebar defaultMobileDrawerOpen onMobileDrawerOpenChange={onChange}>
+          <Sidebar drawerCloseLabel="Close navigation">
+            <Sidebar.Header>Brand</Sidebar.Header>
+            <Sidebar.Item href="#a">Home</Sidebar.Item>
+          </Sidebar>
+          <AppShell.Main />
+        </AppShell>,
+      );
+      const close = await screen.findByRole("button", { name: "Close navigation" });
+      expect(close).toHaveClass("_ao-dialog-close");
+      expect(close.closest(adminSelector("sidebar-header"))).toHaveTextContent("Brand");
+      expect(screen.getAllByRole("button", { name: "Close navigation" })).toHaveLength(1);
+      await user.click(close);
+      expect(onChange).toHaveBeenLastCalledWith(false);
+    });
+
+    it("gets a header of its own when the sidebar has none", async () => {
+      render(
+        <AppShell hasSidebar defaultMobileDrawerOpen>
+          <Sidebar>
+            <Sidebar.Item href="#a">Home</Sidebar.Item>
+          </Sidebar>
+          <AppShell.Main />
+        </AppShell>,
+      );
+      const close = await screen.findByRole("button", { name: "Close menu" });
+      expect(close.closest(adminSelector("sidebar-header"))).not.toBeNull();
+    });
+
+    it("is not in the rail", () => {
+      render(
+        <AppShell hasSidebar>
+          <Sidebar>
+            <Sidebar.Header>Brand</Sidebar.Header>
+          </Sidebar>
+          <AppShell.Main />
+        </AppShell>,
+      );
+      expect(screen.queryByRole("button", { name: "Close menu" })).toBeNull();
+    });
+  });
+
   describe("collapse", () => {
     it("uncontrolled: defaultCollapsed seeds the hidden checkbox; clicking the toggle flips it", async () => {
       const user = userEvent.setup();

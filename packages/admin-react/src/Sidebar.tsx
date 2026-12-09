@@ -2,7 +2,12 @@ import type { ComponentProps, ReactNode } from "react";
 import { cn, type SlotClasses } from "./cn";
 import { renderIcon, type IconProp } from "./icon";
 import { renderAs, type RenderElement } from "./render";
-import { SidebarCollapseToggle, SidebarCollapsibleBase, SidebarRoot } from "./Sidebar.client";
+import {
+  SidebarCollapseToggle,
+  SidebarCollapsibleBase,
+  SidebarDrawerClose,
+  SidebarRoot,
+} from "./Sidebar.client";
 import { hasNode } from "./slot";
 
 export interface SidebarProps extends Omit<ComponentProps<"aside">, "onChange"> {
@@ -14,14 +19,22 @@ export interface SidebarProps extends Omit<ComponentProps<"aside">, "onChange"> 
   onCollapsedChange?: (collapsed: boolean) => void;
   /** Accessible label for the mobile drawer dialog. Default: "Navigation". */
   drawerLabel?: string;
+  /** Accessible name of the mobile drawer's close button. Default: "Close menu". */
+  drawerCloseLabel?: string;
   /** Per-slot class overrides. `className` targets the root; these target inner slots. */
   classNames?: SlotClasses<"drawer" | "drawerBackdrop">;
 }
 
 export type SidebarHeaderProps = ComponentProps<"div">;
 
-function SidebarHeader({ className, ...rest }: SidebarHeaderProps) {
-  return <div className={cn("sidebar-header", className)} {...rest} />;
+/** In the mobile drawer it ends with the drawer's close button. */
+function SidebarHeader({ className, children, ...rest }: SidebarHeaderProps) {
+  return (
+    <div className={cn("sidebar-header", className)} {...rest}>
+      {children}
+      <SidebarDrawerClose />
+    </div>
+  );
 }
 
 export type SidebarNavProps = ComponentProps<"nav">;

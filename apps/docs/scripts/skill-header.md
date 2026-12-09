@@ -146,6 +146,7 @@ Three pure-CSS, JS-free primitives — `<BarChart>`, `<StackedBar>`, `<Donut>` (
 - **Text buttons side by side in a table row.** One action is a button in `table-cell-actions`; two or more go in a row menu ([Tables › Row actions](references/components/tables.md#row-actions)).
 - **A plain `<td>` for the cell that names the row.** Make it `<th scope="row">` and put the row's link in it ([Tables › Whole-row link](references/components/tables.md#whole-row-link)).
 - **A wide table left to wrap.** A table that can outgrow its container goes in `table-scroll` and takes `table-nowrap` / `<Table nowrap>`; without it the text columns shrink to one word per line before the table scrolls ([Tables › Wide table](references/components/tables.md#wide-table)).
+- **A comma list, or two facts run together, in a table cell.** A list goes one per line in `table-list` / `<Table.List>`; a second fact goes under the first as `table-description` / `<Table.Description>`. Columns that must not move when the rows change take `table-fixed` / `<Table fixed>` ([List page](references/modules/list-page.md)).
 - **`window.confirm()`, `window.prompt()` or a hand-rolled confirm script.** React has `useConfirm()` and `usePrompt()` ([Dialog](references/components/dialog.md)). A vanilla page puts the POST form inside a `<dialog>` opened with `commandfor` ([confirm before submit](references/patterns/confirm.md)), which needs no JavaScript.
 
 ## Check your work

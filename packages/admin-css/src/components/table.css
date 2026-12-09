@@ -334,6 +334,40 @@
     @apply whitespace-nowrap;
   }
 
+  /* Columns take their widths from the <col> elements (or the first row) and keep them whatever
+     the rows hold; long text wraps inside its column. Headers wrap too, so a long one can't spill
+     into its neighbour. A long unbroken value (an address, a URL, an id) breaks inside its column
+     too. Rows align to the top, so a cell that wraps does not centre its neighbours against it.
+     table-nowrap on a fixed table spills its body cells into the next column; don't combine them. */
+  .table-fixed {
+    table-layout: fixed;
+  }
+  .table-fixed :where(th, td) {
+    overflow-wrap: break-word;
+  }
+  .table-fixed :where(tbody td, tbody th) {
+    vertical-align: top;
+  }
+  .table-fixed :where(thead th),
+  .table-fixed .table-header-cell {
+    @apply whitespace-normal;
+  }
+  /* A column without a width gets what the others leave, which is nothing on a phone. In a
+     table-scroll the table keeps a floor and scrolls instead. */
+  .table-scroll > .table-fixed {
+    min-width: var(--table-min-width, 40rem);
+  }
+
+  /* A muted second fact under the cell's main value. Normal weight under a row header. */
+  .table-description {
+    @apply block font-normal text-text-muted;
+  }
+
+  /* A list in a cell, one item per line; an item may lead with an indicator-dot. */
+  .table-list {
+    @apply m-0 p-0 list-none;
+  }
+
   /* Opt-in scroll region for wide tables, table-sticky and table-pin-col. The
      table adds none itself: it would break compositions like <details><table>. */
   .table-scroll {

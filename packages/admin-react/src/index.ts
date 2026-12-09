@@ -313,6 +313,8 @@ export {
   type TableSort,
   type TableDensity,
   type TableEmptyProps,
+  type TableDescriptionProps,
+  type TableListProps,
 } from "./Table";
 export {
   Sidebar,

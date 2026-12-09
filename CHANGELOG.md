@@ -9,6 +9,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - `app-shell-sticky` / `<AppShell stickyHeader>` keeps the navbar in view; the sidebar sticks below it at `--app-shell-header-height`. (both)
 - `table-nowrap` / `<Table nowrap>` keeps cells on one line, so a wide table overflows its `table-scroll` instead of narrowing its text. (both)
 - A `table-scroll` shows a shadow on each inline edge that has more to scroll to. (css)
+- `table-fixed` / `<Table fixed>` keeps column widths whatever the rows hold; in a `table-scroll` it scrolls below `--table-min-width`. (both)
+- `table-description` / `<Table.Description>` puts a muted second line in a cell. (both)
+- `table-list` / `<Table.List>` lists values in a cell one per line, optionally with an `indicator-dot`. (both)
 - `@aortl/admin-css/classes.json` lists every component and utility class of its version; the agent skill's `scripts/check-classes.mjs` checks a consumer's templates against it. (css)
 
 ### Changed

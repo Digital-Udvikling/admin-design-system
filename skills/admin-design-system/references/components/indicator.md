@@ -9,6 +9,7 @@
   - [Count overflow](#count-overflow)
   - [Status dot](#status-dot)
   - [Standalone status dot](#standalone-status-dot)
+  - [Status that wraps](#status-that-wraps)
   - [Placements](#placements)
   - [Multiple items](#multiple-items)
 - [Reference](#reference)
@@ -143,6 +144,78 @@ Next to its text label, the dot is decorative and takes `aria-hidden`.
 </Table>
 ```
 
+### Status that wraps
+
+Where the words can wrap (a narrow column, a phone), wrap the dot and the words in `indicator-status` (React: pass the words as `StatusDot` children). The dot hangs in the indent, so the second line starts under the first word, and the dot stays on the first line.
+
+**Example**
+
+```html
+<table class="table table-fixed">
+  <colgroup>
+    <col />
+    <col style="width: 9rem" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Order</th>
+      <th>Status</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>10432</td>
+      <td>
+        <span class="indicator-status"
+          ><span class="indicator-dot indicator-dot-success" aria-hidden="true"></span
+          >Delivered</span
+        >
+      </td>
+    </tr>
+    <tr>
+      <td>10433</td>
+      <td>
+        <span class="indicator-status"
+          ><span class="indicator-dot indicator-dot-warning" aria-hidden="true"></span>Awaiting
+          payment since Monday</span
+        >
+      </td>
+    </tr>
+  </tbody>
+</table>
+```
+
+```tsx
+<Table fixed>
+  <colgroup>
+    <col />
+    <col style={{ width: "9rem" }} />
+  </colgroup>
+  <Table.Head>
+    <Table.Row>
+      <Table.HeaderCell>Order</Table.HeaderCell>
+      <Table.HeaderCell>Status</Table.HeaderCell>
+    </Table.Row>
+  </Table.Head>
+  <Table.Body>
+    <Table.Row>
+      <Table.Cell>10432</Table.Cell>
+      <Table.Cell>
+        <StatusDot variant="success">Delivered</StatusDot>
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>10433</Table.Cell>
+      <Table.Cell>
+        <StatusDot variant="warning">Awaiting payment since Monday</StatusDot>
+      </Table.Cell>
+    </Table.Row>
+  </Table.Body>
+</Table>
+```
+
+In a [`table-list`](tables.md#list-in-a-cell), an item that leads with a dot hangs it without the wrapper.
+
 ### Placements
 
 **Example**
@@ -274,26 +347,28 @@ For a label inline with text, use a [Badge](badges.md).
 | ------------ | ------------------------------------------------------------------------ | ----------- |
 | `variant`    | `"neutral" \| "info" \| "success" \| "warning" \| "danger" \| "primary"` | `"neutral"` |
 | `aria-label` | `string`                                                                 | —           |
+| `children`   | `ReactNode`                                                              | —           |
 
-A standalone `indicator-dot`. With `aria-label` it renders `role="status"`, like a labelled `Indicator`. Without one it is `aria-hidden`, and adjacent text must carry the status.
+A standalone `indicator-dot`. With `aria-label` it renders `role="status"`, like a labelled `Indicator`. Without one it is `aria-hidden`, and adjacent text must carry the status. With children it renders an `indicator-status` holding the dot and the words.
 
 Plus native `<span>` attributes.
 
 ### Vanilla
 
-| Class / var                                                                                                         | Effect                                                                                                                                                                  |
-| ------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `indicator`                                                                                                         | Wrapper: `position: relative`, inline, shrink-wrapped to the anchor up to the available width; a form-control anchor keeps its full field width                         |
-| `indicator-item`                                                                                                    | The floating child. Absolute, `z-index: 1`, half-overflowing the top-end corner                                                                                         |
-| `indicator-start`                                                                                                   | Pin to the inline start                                                                                                                                                 |
-| `indicator-center`                                                                                                  | Centre on the inline axis                                                                                                                                               |
-| `indicator-end`                                                                                                     | Pin to the inline end (default)                                                                                                                                         |
-| `indicator-top`                                                                                                     | Pin to the top (default)                                                                                                                                                |
-| `indicator-middle`                                                                                                  | Centre on the block axis                                                                                                                                                |
-| `indicator-bottom`                                                                                                  | Pin to the bottom                                                                                                                                                       |
-| `indicator-dot`                                                                                                     | `0.5rem` round dot in the muted text colour — an empty `badge` would still be a pill. Without `indicator-item` it sits on the text's middle, `0.25rem` before its label |
-| `indicator-dot-info` `indicator-dot-success` `indicator-dot-warning` `indicator-dot-danger` `indicator-dot-primary` | Status fill for the dot                                                                                                                                                 |
-| `--indicator-offset`                                                                                                | Pixels to pull the item back toward the anchor's centre                                                                                                                 |
+| Class / var                                                                                                         | Effect                                                                                                                                                                              |
+| ------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `indicator`                                                                                                         | Wrapper: `position: relative`, inline, shrink-wrapped to the anchor up to the available width; a form-control anchor keeps its full field width                                     |
+| `indicator-item`                                                                                                    | The floating child. Absolute, `z-index: 1`, half-overflowing the top-end corner                                                                                                     |
+| `indicator-start`                                                                                                   | Pin to the inline start                                                                                                                                                             |
+| `indicator-center`                                                                                                  | Centre on the inline axis                                                                                                                                                           |
+| `indicator-end`                                                                                                     | Pin to the inline end (default)                                                                                                                                                     |
+| `indicator-top`                                                                                                     | Pin to the top (default)                                                                                                                                                            |
+| `indicator-middle`                                                                                                  | Centre on the block axis                                                                                                                                                            |
+| `indicator-bottom`                                                                                                  | Pin to the bottom                                                                                                                                                                   |
+| `indicator-dot`                                                                                                     | `0.5rem` round dot in `--color-dot-neutral` — an empty `badge` would still be a pill. Without `indicator-item` it centres on the cap height of the text, `0.25rem` before its label |
+| `indicator-status`                                                                                                  | Dot + words: the dot hangs in the indent, so wrapped lines start under the first word                                                                                               |
+| `indicator-dot-info` `indicator-dot-success` `indicator-dot-warning` `indicator-dot-danger` `indicator-dot-primary` | Status fill for the dot                                                                                                                                                             |
+| `--indicator-offset`                                                                                                | Pixels to pull the item back toward the anchor's centre                                                                                                                             |
 
 One vertical and one horizontal modifier compose, so placement is nine combinations from six classes rather than a 3×3 selector grid. Both defaults are omitted: a bare `indicator-item` is top-end.
 

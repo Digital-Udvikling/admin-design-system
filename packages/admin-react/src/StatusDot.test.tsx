@@ -22,4 +22,14 @@ describe("StatusDot", () => {
     const { container } = render(<StatusDot className="ml-1" />);
     expect(container.firstElementChild?.className).toBe("_ao-indicator-dot ml-1");
   });
+
+  it("with children, wraps the dot and the words in indicator-status", () => {
+    const { container } = render(<StatusDot variant="warning">Awaiting payment</StatusDot>);
+    const wrapper = container.firstElementChild;
+    expect(wrapper).toHaveAdminClass("indicator-status");
+    expect(wrapper).toHaveTextContent("Awaiting payment");
+    const dot = wrapper?.firstElementChild;
+    expect(dot).toHaveAdminClass("indicator-dot", "indicator-dot-warning");
+    expect(dot).toHaveAttribute("aria-hidden", "true");
+  });
 });

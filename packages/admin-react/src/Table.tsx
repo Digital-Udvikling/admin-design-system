@@ -186,10 +186,16 @@ function TableDescription({ className, ...rest }: TableDescriptionProps) {
   return <span className={cn("table-description", className)} {...rest} />;
 }
 
-export type TableListProps = ComponentProps<"ul">;
-/** A list in a cell, one `<li>` per line; an item may lead with a `StatusDot`. */
-function TableList({ className, ...rest }: TableListProps) {
-  return <ul className={cn("table-list", className)} {...rest} />;
+export interface TableListProps extends ComponentProps<"ul"> {
+  /** Indent the items without a leading `StatusDot` to the words of those with one. */
+  indent?: boolean;
+}
+/**
+ * A list in a cell, one `<li>` per line; an item may lead with a `StatusDot`, and its wrapped
+ * lines start under its words.
+ */
+function TableList({ indent, className, ...rest }: TableListProps) {
+  return <ul className={cn(["table-list", indent && "table-list-indent"], className)} {...rest} />;
 }
 
 /** A name is required: a screen reader announces the focusable region. */

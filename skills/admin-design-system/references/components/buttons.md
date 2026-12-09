@@ -439,7 +439,7 @@ An icon-only `Button` needs an `aria-label`; a Tooltip is not an accessible name
 | `btn-danger-ghost`     | Danger text, transparent fill and border, `danger-muted` fill on hover; a secondary Delete beside the primary action                                 |
 | `btn-sm`               | `text-xs`, `0.75rem`/`0.375rem` padding                                                                                                              |
 | `btn-lg`               | `text-base`, `1.25rem`/`0.625rem` padding                                                                                                            |
-| `btn-full-width`       | `width: 100%`; the label may wrap                                                                                                                    |
+| `btn-full-width`       | `width: 100%`; the label may wrap, at a 1.25 line height                                                                                             |
 | `btn-square`           | Equalises the side padding for an icon-only button                                                                                                   |
 | `btn-loading`          | Dims, blocks pointer events, and paints a `1em` spinner via `::before` in place of the first icon element                                            |
 | `btn-group`            | Joins its `btn` children into one strip: square inner corners, `1px` overlap, `currentColor` seam; horizontal labels wrap when the strip is squeezed |

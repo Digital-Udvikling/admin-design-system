@@ -116,8 +116,15 @@ export interface PropertyListValueProps extends ComponentProps<"dd"> {
   classNames?: SlotClasses<"copy">;
 }
 
+export type PropertyListDescriptionProps = ComponentProps<"span">;
+/** A muted second line in a value, under its main text. */
+function PropertyListDescription({ className, ...rest }: PropertyListDescriptionProps) {
+  return <span className={cn("property-list-description", className)} {...rest} />;
+}
+
 export const PropertyList = Object.assign(PropertyListRoot, {
   Item: PropertyListItem,
   Label: PropertyListLabel,
   Value: PropertyListValue,
+  Description: PropertyListDescription,
 });

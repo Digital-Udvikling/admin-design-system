@@ -23,9 +23,14 @@
   .property-list-label {
     @apply text-text-muted;
   }
-  /* An element in the value (avatar, button, badge) centres the value's text
-     on the row, so centre the label too. A bare <span> is wrapped text. */
-  .property-list-label:has(+ .property-list-value > :not(.property-list-copy, span:not([class]))) {
+  /* A value that is one control-height thing (a badge, a button, an avatar) centres on the row,
+     so the label centres too. Any other value, text with links or a second line included, keeps
+     the label on its first line. */
+  .property-list-label:has(
+    + .property-list-value:has(> :is(.badge, .btn, .avatar, .indicator)):not(
+        :has(> :not(.badge, .btn, .avatar, .indicator, .property-list-copy))
+      )
+  ) {
     align-content: center;
   }
   /* Preflight makes <svg> a block; keep an inline icon on the text line. */
@@ -34,10 +39,24 @@
     vertical-align: -0.125em;
   }
 
-  /* Flex row so icon + text and badge pairs keep their gap. `min-w-0` and
+  /* Text flows as one paragraph, so a link and the words after it wrap together. `min-w-0` and
      `wrap-anywhere` let unbreakable IDs and URLs wrap inside the track. */
   .property-list-value {
-    @apply flex items-center gap-2 min-w-0 wrap-anywhere;
+    @apply block min-w-0 wrap-anywhere;
+  }
+  /* A flex row where the gap matters: a leading icon, badge and button pairs, an avatar, and a
+     copyable or numeric value, whose copy button sits at one end. */
+  .property-list-value:where(
+    :has(> :is(i, svg, .badge, .btn, .avatar, .indicator)),
+    .property-list-value-copyable,
+    .property-list-value-numeric
+  ) {
+    @apply flex items-center gap-2;
+  }
+
+  /* A muted second fact under the value. */
+  .property-list-description {
+    @apply block text-text-muted;
   }
 
   .property-list-compact .property-list-title {

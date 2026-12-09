@@ -11,6 +11,7 @@
   - [Full width](#full-width)
   - [Full width, boxed](#full-width-boxed)
   - [Wrapping](#wrapping)
+  - [Long labels](#long-labels)
   - [With icons](#with-icons)
   - [Vertical orientation](#vertical-orientation)
   - [Disabled](#disabled)
@@ -322,6 +323,45 @@
     <Tabs.Panel value="a">Variant A.</Tabs.Panel>
     <Tabs.Panel value="b">Variant B.</Tabs.Panel>
     <Tabs.Panel value="c">Variant C.</Tabs.Panel>
+  </Tabs>
+</div>
+```
+
+### Long labels
+
+Without `tabs-wrap`, a label that does not fit its tab wraps inside it, and the tab grows; a one-line tab keeps its height. `tabs-wrap` keeps each label on one line and moves whole tabs to a new row instead.
+
+**Example**
+
+```html
+<div style="max-width: 20rem">
+  <div class="tabs tabs-full-width">
+    <div class="tab-list" role="radiogroup" aria-label="Section">
+      <input class="tab-input" type="radio" name="long" id="long-1" value="1" checked />
+      <label class="tab" for="long-1">Shipping and delivery</label>
+      <input class="tab-input" type="radio" name="long" id="long-2" value="2" />
+      <label class="tab" for="long-2">Payment</label>
+      <input class="tab-input" type="radio" name="long" id="long-3" value="3" />
+      <label class="tab" for="long-3">Returns and complaints</label>
+    </div>
+    <div class="tab-panel" data-value="1">Shipping.</div>
+    <div class="tab-panel" data-value="2">Payment.</div>
+    <div class="tab-panel" data-value="3">Returns.</div>
+  </div>
+</div>
+```
+
+```tsx
+<div style={{ maxWidth: "20rem" }}>
+  <Tabs defaultValue="shipping" fullWidth>
+    <Tabs.List>
+      <Tabs.Tab value="shipping">Shipping and delivery</Tabs.Tab>
+      <Tabs.Tab value="payment">Payment</Tabs.Tab>
+      <Tabs.Tab value="returns">Returns and complaints</Tabs.Tab>
+    </Tabs.List>
+    <Tabs.Panel value="shipping">Shipping.</Tabs.Panel>
+    <Tabs.Panel value="payment">Payment.</Tabs.Panel>
+    <Tabs.Panel value="returns">Returns.</Tabs.Panel>
   </Tabs>
 </div>
 ```

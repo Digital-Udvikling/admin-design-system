@@ -19,6 +19,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Changed
 
 - Visual refresh: light-mode sidebar and navbar hover sits halfway between the background and the current item; the link of a `table-row-link` row is medium weight. (css)
+- Success colours (`--color-success*`, `--color-dot-success`) are a clear green from a new `--color-emerald-*` ramp; `green-*` and `category-green` are unchanged. (css)
 
 ### Fixed
 

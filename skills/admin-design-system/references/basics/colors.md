@@ -8,7 +8,7 @@
 - [Categorical](#categorical)
 - [Palette](#palette)
 
-The palette is [Flexoki](https://stephango.com/flexoki). The system layers it as palette tones (`--color-blue-600`, `--color-base-50`, …) and semantic aliases that point at them (`--color-primary`, `--color-surface`, …) — see [Principles › Two-layer tokens](principles.md#two-layer-tokens).
+The palette is [Flexoki](https://stephango.com/flexoki), plus an emerald ramp for Success. The system layers it as palette tones (`--color-blue-600`, `--color-base-50`, …) and semantic aliases that point at them (`--color-primary`, `--color-surface`, …) — see [Principles › Two-layer tokens](principles.md#two-layer-tokens).
 
 Override either layer to reskin the system — see [Theming](theming.md).
 
@@ -150,6 +150,8 @@ For colour-coding categories that aren't states, such as event types or chart se
 
 Every Flexoki tone is a utility class and CSS variable. Tones run light→dark from `50` to `950`; the base ramp adds `paper` at the light end, `black` at the dark end, and `650`, the light-mode `--color-text-muted`.
 
+Emerald is not Flexoki: it is the green ramp's lightness and chroma at a bluer hue, and Success uses it. Green stays for categories and charts.
+
 **Base**
 
 - paper — `--color-paper`
@@ -232,6 +234,22 @@ Every Flexoki tone is a utility class and CSS variable. Tones run light→dark f
 - 850 — `--color-green-850`
 - 900 — `--color-green-900`
 - 950 — `--color-green-950`
+
+**Emerald**
+
+- 50 — `--color-emerald-50`
+- 100 — `--color-emerald-100`
+- 150 — `--color-emerald-150`
+- 200 — `--color-emerald-200`
+- 300 — `--color-emerald-300`
+- 400 — `--color-emerald-400`
+- 500 — `--color-emerald-500`
+- 600 — `--color-emerald-600`
+- 700 — `--color-emerald-700`
+- 800 — `--color-emerald-800`
+- 850 — `--color-emerald-850`
+- 900 — `--color-emerald-900`
+- 950 — `--color-emerald-950`
 
 **Cyan**
 

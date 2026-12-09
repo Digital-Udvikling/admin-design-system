@@ -87,6 +87,23 @@
   --color-green-900: #252d09;
   --color-green-950: #1a1e0c;
 
+  /* Not Flexoki: its green leans yellow (OKLCH hue 109-123°) and reads olive as a state colour.
+     Emerald takes each green step's OKLCH lightness and chroma at hue 150°, so it pairs with
+     the other ramps step for step. Success uses it; green stays for categories and charts. */
+  --color-emerald-50: #d9f4dd;
+  --color-emerald-100: #c0e9c7;
+  --color-emerald-150: #a8deb2;
+  --color-emerald-200: #92d39f;
+  --color-emerald-300: #6bba7d;
+  --color-emerald-400: #51a466;
+  --color-emerald-500: #3b9755;
+  --color-emerald-600: #298948;
+  --color-emerald-700: #20713a;
+  --color-emerald-800: #18522a;
+  --color-emerald-850: #144221;
+  --color-emerald-900: #11311a;
+  --color-emerald-950: #102014;
+
   --color-cyan-50: #ddf1e4;
   --color-cyan-100: #bfe8d9;
   --color-cyan-150: #a2dece;
@@ -234,10 +251,10 @@
   --color-danger-muted: light-dark(var(--color-red-50), var(--color-red-950));
   --color-danger-content: light-dark(var(--color-paper), var(--color-black));
 
-  /* Light success is green-700: green-600 is 3.81:1 on success-muted. */
-  --color-success: light-dark(var(--color-green-700), var(--color-green-400));
-  --color-success-hover: light-dark(var(--color-green-800), var(--color-green-300));
-  --color-success-muted: light-dark(var(--color-green-50), var(--color-green-950));
+  /* Light success is emerald-700: emerald-600 is 3.76:1 on success-muted. */
+  --color-success: light-dark(var(--color-emerald-700), var(--color-emerald-400));
+  --color-success-hover: light-dark(var(--color-emerald-800), var(--color-emerald-300));
+  --color-success-muted: light-dark(var(--color-emerald-50), var(--color-emerald-950));
   --color-success-content: light-dark(var(--color-paper), var(--color-black));
 
   /* Warning stays bright in both modes; content text is dark either way */
@@ -252,11 +269,11 @@
   --color-info-content: light-dark(var(--color-paper), var(--color-black));
 
   /* Status dot fills that differ from their state colour. A dot is a graphic (3:1 on surface)
-     told apart by colour and lightness: neutral is base-500/600 (3.7:1), success green-700/300
-     (6.2:1 / 8.0:1), 1.65× and 2.2× the neutral's luminance contrast. Warning is yellow-600 in
+     told apart by colour and lightness: neutral is base-500/600 (3.7:1), success emerald-700/300
+     (6.0:1 / 8.2:1), 1.6× and 2.2× the neutral's luminance contrast. Warning is yellow-600 in
      light, as yellow-400 is 2.4:1 on paper. */
   --color-dot-neutral: light-dark(var(--color-base-500), var(--color-base-600));
-  --color-dot-success: light-dark(var(--color-green-700), var(--color-green-300));
+  --color-dot-success: light-dark(var(--color-emerald-700), var(--color-emerald-300));
   --color-dot-warning: light-dark(var(--color-yellow-600), var(--color-yellow-400));
 
   /* Categorical: colour-codes kinds (event types, series), never states. Each is the
